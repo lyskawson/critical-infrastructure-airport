@@ -1,0 +1,84 @@
+\documentclass[tikz,border=1mm]{standalone}
+\input{style}
+% PK1 interior in terminal frame T: PK1 spans x 0..40, y 12..20 (see site.tex)
+\begin{document}
+\begin{tikzpicture}[x=0.4cm,y=0.4cm]
+  \path[zlsin] (0,9) rectangle (40,12);
+  \path[zkb] (0,12) rectangle (40,20);
+  \path[zasin] (0,20) rectangle (40,24);
+  \path[tech] (40,9) rectangle (42,24);
+  \draw[partition] (0,12) -- (4,12) (12,12) -- (40,12);
+  \draw[partition] (0,20) -- (23,20) (25,20) -- (40,20);
+  \draw[wall] (40,9) -- (40,24);
+  \draw[navy,line width=0.4pt] (23,20) -- (23,24) (25,20) -- (25,24);
+
+  % divest tables, CT scanner, reclaim
+  \draw[muted,fill=white] (5,14.6) rectangle (12.5,16.4);
+  \foreach \x in {5.5,6,...,12} {\draw[muted!60,line width=0.2pt] (\x,14.6) -- (\x,16.4);}
+  \draw[navy,fill=navy!70,line width=0.5pt] (12.5,14.67) rectangle (15.8,16.33);
+  \node[font=\sffamily\scriptsize\bfseries,text=white] at (14.15,15.5) {CT};
+  \draw[muted,fill=white] (15.8,14.6) rectangle (22,16.4);
+  \foreach \x in {16.3,16.8,...,21.8} {\draw[muted!60,line width=0.2pt] (\x,14.6) -- (\x,16.4);}
+  \draw[navy,line width=0.8pt,-{Stealth[length=4pt]}] (6,15.5) -- (21.5,15.5);
+
+  % CT operator workstation with privacy mask over the screen
+  \draw[navy,fill=white] (13,17.2) rectangle (15.6,18.3);
+  \path[pattern=north east lines,pattern color=fire] (13,17.2) rectangle (15.6,18.3);
+  \node[font=\sffamily\scriptsize,anchor=south] at (14.3,18.3) {operator CT};
+
+  % person screening, outside the scope of part III
+  \draw[muted,line width=0.6pt] (16,12.3) -- (16,13.9) (17,12.3) -- (17,13.9);
+  \node[font=\sffamily\scriptsize,text=muted,anchor=north] at (16.5,12.25) {kontrola osoby};
+
+  % secondary search with ETD
+  \draw[muted,line width=0.4pt,dash pattern=on 1pt off 1pt] (26,12.6) rectangle (38.5,19.4);
+  \draw[navy,fill=white] (28,16.8) rectangle (31,18.2);
+  \draw[navy,fill=white] (33,16.8) rectangle (36,18.2);
+  \node[font=\sffamily\scriptsize] at (29.5,17.5) {stół 1};
+  \node[font=\sffamily\scriptsize] at (34.5,17.5) {stół 2};
+  \draw[navy,fill=teal!30] (28,13.2) rectangle (30,14.8);
+  \node[font=\sffamily\scriptsize\bfseries] at (29,14) {ETD};
+  \node[font=\sffamily\scriptsize,text=muted,anchor=south east] at (38.4,12.7) {kontrola dodatkowa};
+
+  % passenger and baggage flows
+  \draw[flowbefore,rounded corners=4pt] (8,9.6) -- (8,13.2) -- (15.8,13.2);
+  \draw[flowafter,rounded corners=4pt] (17.2,13.2) -- (24,13.2) -- (24,23.4);
+  \draw[fire,line width=1pt,dash pattern=on 3pt off 1.5pt,-{Stealth[length=4pt]},rounded corners=4pt]
+    (22,15.9) -- (25,15.9) -- (25,17.5) -- (27.8,17.5);
+  \draw[teal,line width=0.9pt,dash pattern=on 3pt off 1.5pt,-{Stealth[length=4pt]},rounded corners=3pt]
+    (29.5,18.3) -- (29.5,19) -- (24.6,19) -- (24.6,20.6);
+
+  % cameras over the line and over secondary search
+  \begin{scope}
+    \clip (0,12) rectangle (40,20);
+    \fov{4.5}{19.6}{-25}{80}{19}{fovvis}
+    \fov{39.5}{19.6}{205}{80}{14}{fovvis}
+  \end{scope}
+  \node[camdot] at (4.5,19.6) {};
+  \node[camdot] at (39.5,19.6) {};
+  \node[tag,anchor=south] at (4.5,19.7) {KT09};
+  \node[tag,anchor=south east] at (39.5,19.7) {KT10};
+
+  \node[zonelabel,anchor=west] at (0.3,10.4) {Hol Z-LS};
+  \node[zonelabel,anchor=west] at (0.3,19) {PK1 (Z-KB)};
+  \node[zonelabel,anchor=west] at (0.3,22.6) {Hol Z-AS};
+  \node[tag,anchor=west,text=teal!80!black] at (25.2,23) {PATH1};
+  \node[font=\sffamily\scriptsize,anchor=north] at (8.75,14.5) {podanie tac};
+  \node[font=\sffamily\scriptsize,anchor=north] at (18.9,14.5) {odbiór};
+  \node[font=\sffamily\scriptsize,align=center,rotate=90] at (41,16.5) {część techn.};
+
+  \scalebar{30}{9.8}{5}{5}
+  \northarrow{37.5}{9.6}
+
+  \legendtable{0,8.4}{%
+    \begin{tabular}{@{}cl@{\hspace{10pt}}cl@{\hspace{10pt}}cl@{}}
+      \symline{flowbefore} & podróżny przed kontrolą &
+        \symline{navy,line width=0.8pt,-{Stealth[length=4pt]}} & taca na taśmie &
+        \symswatch{pattern=north east lines,pattern color=fire} & maska prywatności w obrazie \\
+      \symline{flowafter} & podróżny po kontroli &
+        \symline{fire,line width=1pt,dash pattern=on 3pt off 1.5pt} & bagaż wskazany do sprawdzenia &
+        \symdot{camdot}\,\tikz[baseline=-0.6ex]{\fov{0}{0}{0}{55}{8pt}{fovvis}} & kamera KT i pole widzenia \\
+      \symline{teal,line width=0.9pt,dash pattern=on 3pt off 1.5pt} & wyjście po kontroli dodatkowej & & & & \\
+    \end{tabular}}
+\end{tikzpicture}
+\end{document}

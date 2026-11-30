@@ -1,0 +1,66 @@
+\section{Zasilanie rezerwowe i czas podtrzymania}
+\lead{Nadzór ma trzy poziomy rezerwy: centralny UPS w terminalu, UPS na szynie DIN w szafach SP1 i SP2 oraz własne akumulatory SSP, SSWiN i ETD. Skaner CT nie ma podtrzymania i po zaniku sieci zatrzymuje się w kontrolowany sposób. Moc do pokrycia podaje rozdział 12.}
+
+\subsection*{Co działa po zaniku sieci}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}P{4.2cm}P{2.6cm}P{2.5cm}Y@{}}
+\toprule
+Funkcja & Źródło & Czas & Po wyczerpaniu \\
+\midrule
+N0, NAS, SOC, kamery terminalu z KT09 i KT10, KP01, kontrolery KD terminalu & centralny UPS & 45,6 min & mechaniczne wyjście, dozór patrolu \\
+KP02, KP03, PTZ1, kontroler B1 & UPS DIN w SP1, SP2 & co najmniej 30 min (wymaganie) & B1 obsługiwana ręcznie przez patrol \\
+Napęd B1 & brak & 0 & ręczne odblokowanie napędu \\
+SSP & akumulator 17 Ah & 24 h dozoru i 30 min alarmu & ewakuacja i dozór fizyczny \\
+SSWiN & akumulator 17 Ah & 24 h dozoru i 15 min alarmu & dozór fizyczny \\
+Skaner CT & brak & 0 & kontrolowane zatrzymanie PK1 \\
+ETD & bateria wewnętrzna & ok. 1 h & sprawdzenie tylko przez otwarcie bagażu \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Projekt nie zakłada agregatu ani samoczynnego załączania rezerwy. Jeżeli lotnisko ma takie źródło, UPS pokrywa czas jego uruchomienia. Cel 30 min dla UPS jest założeniem własnym. W tym czasie dyżurny przenosi nadzór na patrol i w kontrolowany sposób zamyka zapis (rozdział 16).\cite{OWN}
+
+\subsection*{Centralny UPS}
+Przykładem jest Eaton 5PX1500IRT2UG2 o mocy 1500 W z dwoma modułami baterii 5PXEBM48\allowbreak RT2UG2. Moc do pokrycia wynosi 1076 W (rozdział 12). Z krzywej producenta dla tej konfiguracji przyjęto następny wyższy punkt 1100 W i 67 min, bez interpolacji w korzystniejszą stronę. Po tolerancji producenta $-15\%$ i własnym współczynniku starzenia baterii 0,8:
+\[
+t = 67\cdot0{,}85\cdot0{,}8 = 45{,}6\ \mathrm{min} > 30\ \mathrm{min}.
+\]
+Jest to dobór z krzywej, a nie wykonana próba. Kamery KT09 i KT10 nie zmieniają wyniku, bo obwiednia N0 zawiera już pełny budżet PoE (rozdział 13). Odbiór czasu podtrzymania odbywa się przy obciążeniu projektowym, po pełnym naładowaniu baterii (rozdział 18).\cite{S-UPS,S-UPS-GUIDE}
+
+\subsection*{UPS w szafach polowych}
+Rozdział 12 wymaga UPS DIN o mocy wyjściowej co najmniej 195 W, tego samego modelu w SP1 i SP2. Model nie jest jeszcze wybrany. Orientacyjną energię baterii dla 30 min daje moc AC zasilacza 48 V, przyjęta sprawność falownika 0,85 i ten sam współczynnik starzenia 0,8:
+\[
+E = \frac{P\,t}{0{,}85\cdot0{,}8},\qquad
+E_{\mathrm{SP1}} = \frac{155{,}6\cdot0{,}5}{0{,}68} = 114\ \mathrm{Wh},\qquad
+E_{\mathrm{SP2}} = \frac{39{,}3\cdot0{,}5}{0{,}68} = 29\ \mathrm{Wh}.
+\]
+Wzór służy tylko do wstępnego doboru. Model wybiera się z krzywej czasu pracy producenta dla 156 W i z jego zakresu temperatur, bo szafy stoją na zewnątrz, a pojemność baterii spada na mrozie. Napęd B1 jest przed UPS DIN i nie obciąża baterii.\cite{OWN}
+
+Łącza SP1 i SP2 kończą się w N0. Po wyczerpaniu centralnego UPS kamery w szafach tracą połączenie z VMS i dalej zapisują na kartę SD, dopóki działa UPS DIN (rozdział 3).
+
+\subsection*{SSP i SSWiN}
+Obie centrale mają własne akumulatory 12 V / 17 Ah i nie są odbiorami UPS. Liczba elementów SSP w nowym terminalu nie jest jeszcze rozmieszczona, więc przyjęto 36 czujek, 10 ROP i 12 sygnalizatorów. SSWiN ma sześć czujek PIR w części technicznej, jak w R1. Prąd z baterii SSP uwzględnia przetwornicę centrali (24 V pętli z baterii 10,5 V przy sprawności 0,8):
+\[
+I_b = I_{\text{płyty}} + \frac{24\, I_{\text{pętli}}}{10{,}5\cdot0{,}8},\qquad
+Q_F = 1{,}25\,(24\, I_{b,d} + 0{,}5\, I_{b,a}),\qquad
+Q_I = 1{,}25\,(24\, I_d + 0{,}25\, I_a).
+\]
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lYrrr@{}}
+\toprule
+System & Odbiory & Dozór [A] & Alarm [A] & Wymagane [Ah] \\
+\midrule
+SSP & ACSP-402 0,22/0,32 A, pętla 22,7/77,7 mA & 0,285 & 0,542 & 8,89 \\
+SSWiN & VERSA 15, ETHM, manipulator, 6 PIR, syrena, nadzór & 0,325 & 0,580 & 9,93 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Oba wyniki mieszczą się w 17 Ah. Pętla 77,7 mA w alarmie jest poniżej katalogowych 200 mA na pętlę. Czas 24 h dozoru i 30 min alarmu SSP oraz 15 min alarmu SSWiN to cele własne dla stale obsadzonego SOC, a nie przytoczenie normy. Po rozmieszczeniu elementów SSP bilans trzeba powtórzyć dla rzeczywistej listy.\cite{S-FIRE,S-DMP,S-ROP,S-SND,S-SSWIN,S-ETHM,S-LCD,S-PIR,S-SIREN}
+
+Ładowanie do 80\% pojemności przy prądzie 0,8 A dla SSP i 0,35 A dla SSWiN oraz stratach ładowania 1,2 zajmuje ok. 20 h i 47 h. Są to oszacowania do sprawdzenia przy odbiorze.
+
+\subsection*{Punkt kontroli bagażu}
+Skaner CT pobiera 2,8 kVA z sieci 1-fazowej 230 V, więcej niż wynosi cała moc centralnego UPS.\cite{S-CT} Ma osobny obwód z rozdzielnicy terminalu. Przy długości ok. 50 m i prądzie $I = 2800/230 = 12{,}2$ A spadek napięcia według wzoru z rozdziału 12 wynosi 3,8\% dla 2,5 mm$^2$ i 2,4\% dla 4 mm$^2$. Przyjęto przewód 3 $\times$ 4 mm$^2$ z wyłącznikiem różnicowoprądowym 30 mA. Zabezpieczenie nadprądowe dobiera się według instrukcji instalacji producenta.\cite{OWN}
+
+Skaner nie ma podtrzymania. Kontrola bez oświetlenia, taśm i stanowiska operatora i tak nie byłaby możliwa, a UPS dla 2,8 kVA pracowałby tylko po to, by dokończyć tace w tunelu. Po zaniku sieci PK1 zatrzymuje ruch i nie przepuszcza żadnej tacy bez oceny. Tace, które były w tunelu, przechodzą badanie ponownie po powrocie zasilania. Producent musi potwierdzić, czy skaner wymaga własnego małego UPS do kontrolowanego wyłączenia komputera. ETD pracuje ok. 1 h na baterii, więc kontrola dodatkowa może dokończyć rozpoczęte sprawdzenia.\cite{S-ETD}

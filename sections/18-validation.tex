@@ -1,0 +1,33 @@
+\section{Sprawdzenie projektu i plan odbioru}
+\lead{Rozdział zbiera próby, które potwierdzą założenia projektu na obiekcie. Żadna liczba w opracowaniu nie jest wynikiem testu terenowego. Progi przyjęcia są celami własnymi.}
+
+\subsection*{Co sprawdzono w opracowaniu}
+Obliczenia części II i III są w tekście i można je powtórzyć z podanych danych: gęstość pikseli PATH1 i wzdłuż OG1, pasmo, PoE, bilans mocy, spadki napięć, czas podtrzymania, baterie SSP i SSWiN, retencja oraz przepustowość PK1. Model \texttt{data/design.json} i jego automatyczna kontrola (\texttt{make check}) opisują wcześniejszy układ R1. Z modelu korzystają nadal bibliografia, krzywa UPS i dane katalogowe central. Geometria nowego planu jest w rysunkach TikZ i nie przechodzi kontroli automatycznej.\cite{OWN}
+
+\subsection*{Próby odbiorowe}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}P{2.7cm}YY@{}}
+\toprule
+Próba & Kryterium przyjęcia & Dowód \\
+\midrule
+PATH1, KT03 do KT06 & co najmniej 250 px/m na całej długości balustrad, górna część ciała w kadrze, dzień i noc, z bagażem i w grupie & kadry z tablicą pomiarową w trzech punktach, nagrania przejść \\
+S1 do S5 & kryteria osobno dla każdego scenariusza według tabeli w rozdziale 11 & opis zbioru, liczby TP, FP, FN, opóźnienie p95, warunki pogody \\
+Zasięg KP01 i KP02 & wykrycie człowieka przekraczającego L2 w punktach co 50 m wzdłuż OG1, w dzień i w nocy, w deszczu i mgle, jeśli wystąpią & lista przejść z położeniem, wynik każdej kamery \\
+Przejęcie przez PTZ1 & PTZ1 prowadzi obiekt z KP01 automatycznie, a dla KP02 ustawia preset najbliższy alarmowi & czas od alarmu do obrazu PTZ1, nagranie, potwierdzenie parowania u producenta \\
+Linia L3 przy B1 & zdarzenie przy przejeździe bez przyznanego dostępu i przy dwóch pojazdach na jednym dostępie, brak zdarzenia przy uprawnionym przejeździe & log KD i zdarzenia KP03 z tymi samymi znacznikami czasu \\
+KD i B1 & akceptacja i odmowa na każdym przejściu, PIN w SOC i IT, praca kontrolera B1 bez łącza, ręczne odblokowanie napędu & lista prób, zapis zdarzeń buforowanych \\
+Zapis i sieć & 7 dni dla 14 kamer, odzyskanie luki z SD po przerwaniu łącza SP1, odczyt podczas odbudowy RAID & raport bitrate, dat nagrań i luk \\
+Zasilanie & co najmniej 30 min centralnego UPS i UPS DIN przy obciążeniu projektowym, wyłącznik pożarowy odłącza UPS przez RPO & rejestr czasu, mocy i napięcia, pomiary RCD i impedancji pętli \\
+SSP i SSWiN & każdy element i ROP, sygnalizacja we wszystkich pomieszczeniach, praca z baterii, sabotaż & protokół z prądami i napięciem pętli \\
+PK1 & przepustowość przy szczycie, udział tac do kontroli dodatkowej, czas kontroli dodatkowej, kontrolowane zatrzymanie przy zaniku sieci, próba ETD wzorcem & pomiar przez co najmniej godzinę szczytu, protokół zatrzymania \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Próby S1 do S5 dotyczą każdego scenariusza osobno, bo różnią się kamerą, warunkiem i reakcją. Wyłączenie jednego scenariusza nie unieważnia wyników pozostałych. Wnioski z prób PK1 korygują założenia przepustowości z rozdziału 13. Jeżeli kontrola dodatkowa trwa dłużej niż 180 s, trzeba trzeciego stołu wcześniej niż przy 260 pasażerach na godzinę.\cite{OWN}
+
+\subsection*{Przed realizacją}
+Na rzeczywistym obiekcie trzeba wykonać pomiary gruntu i istniejącego uzbrojenia, nośności posadzki pod skanerem CT, warunków akustycznych dla sygnalizatorów SSP i ochrony przeciwporażeniowej. Rozmieszczenie elementów SSP i scenariusz pożarowy uzgadniają uprawnione osoby. Niezaliczona próba oznacza jawną korektę projektu i ponowne przeliczenie zależnych bilansów.
+
+\subsection*{Eksploatacja}
+Dyżurny codziennie sprawdza alarmy, wyłączone scenariusze, ciągłość zapisu i stan zasilania. Kierownik zmiany PK1 codziennie wykonuje próby skanera i ETD według instrukcji producentów. Terminy przeglądów wynikają z instrukcji urządzeń i przepisów, dla urządzeń przeciwpożarowych nie rzadziej niż raz w roku. Każda ingerencja w centralę, baterię, przejście KD lub regułę analityki kończy się próbą tej funkcji.\cite{L-FIRE}

@@ -1,0 +1,68 @@
+\section{Zestawienie materiałów podstawowych}
+\lead{Zestawienie obejmuje główne urządzenia, licencje i kable całego projektu. Ilości wynikają z list urządzeń w rozdziałach 3 do 13 i tras z rozdziału 9. Modele są przykładami potwierdzającymi wykonalność funkcji, a nie specyfikacją zakupu.}
+
+\subsection*{Urządzenia}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}P{2.1cm}Yr P{3.2cm}@{}}
+\toprule
+Grupa & Pozycja, przykład & Ilość & Gdzie \\
+\midrule
+CCTV & kamera stała AXIS P3265-LVE z kartą microSD & 11 & KT01 do KT10, KP03 \\
+& kamera termowizyjna AXIS Q1972-E, 19 mm, z kartą microSD & 2 & KP01, KP02 \\
+& kamera PTZ AXIS Q6355-LE z kartą SD & 1 & PTZ1 \\
+& maszt 4 m z fundamentem i maszt 6 m & 3 + 1 & KP01 do KP03, PTZ1 \\
+KD & kontroler AXIS A1210 & 7 & sześć przejść terminalu, B1 \\
+& czytnik HID Signo 40K z klawiaturą & 8 & przejścia terminalu, B1 z obu stron \\
+& elektrozaczep effeff 118 z wyjściem mechanicznym & 7 & przejścia terminalu, furtka B1 \\
+& karta HID Seos, liczba według listy personelu & $n$ & personel \\
+B1 & brama przesuwna 10 m z napędem FAAC 741 i furtka & 1 & OG1 \\
+SSWiN & SATEL VERSA 15, VERSA-LCDM, ETHM-1 Plus, syrena SPW100, przycisk napadowy & 1 kpl. & część techniczna, SOC \\
+& czujka SLIM-PIR, kontaktrony na przejściach & 6 + 7 & część techniczna \\
+SSP & centrala ACSP-402 z akumulatorem 17 Ah & 1 & SOC \\
+& czujka z gniazdem, ROP-400/PL, SPP-400 (założenie z rozdziału 14) & 36 / 10 / 12 & terminal \\
+Sieć & przełącznik TP-Link SG3428MP, zapora ER605 & 1 + 1 & IT \\
+& przełącznik AXIS T8504-R, zasilacz DIN PS56, UPS DIN, szafa polowa & 2 kpl. & SP1, SP2 \\
+& moduł SFP 1000BASE-LX & 4 & N0, SP1, SP2 \\
+& ogranicznik przepięć DEHNpatch & 2 & tor KP01 \\
+Zapis i SOC & NAS Synology DS923+ z dyskami 4 $\times$ 8 TB & 1 & IT \\
+& komputer SOC z serwerem i klientem VMS, dwa monitory & 1 kpl. & SOC \\
+Zasilanie & UPS Eaton 5PX1500IRT2UG2 z dwoma 5PXEBM48RT2UG2 & 1 kpl. & IT \\
+PK1 & skaner CT HI-SCAN 6040 CTiX z algorytmem wykrywania materiałów wybuchowych i opcją iCMORE & 1 & PK1 \\
+& ETD IONSCAN 600 z zapasem wymazówek & 1 & kontrola dodatkowa \\
+& stół kontroli dodatkowej, stoły podania i odbioru z tacami & 2 + 1 kpl. & PK1 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Czytniki są tylko po stronie wejścia, bo wyjście z każdego przejścia terminalu jest mechaniczne (rozdział 4). Liczba kontaktronów zakłada nadzór sześciu przejść terminalu i furtki. Dwa stoły kontroli dodatkowej wynikają z obliczenia przepustowości w rozdziale 13. Jeżeli dobór B1 z rozdziału 4 wymaga drugiego kontrolera A1210, dochodzi jeden kontroler, jedna licencja i jeden port PoE+ w SP1.
+
+\subsection*{Licencje}
+\begin{itemize}[noitemsep]
+  \item AXIS Camera Station Pro Core Device: po jednej na każdą kamerę i każdy kontroler drzwi, razem $14+7=21$.\cite{S-ACS-LIC}
+  \item AXIS Perimeter Defender: dwie, dla KP01 i KP02, oraz PTZ Autotracking dla pary KP01 i PTZ1.\cite{S-PD,S-PDPTZ}
+  \item Object Analytics jest wbudowana w kamery P3265-LVE i nie wymaga osobnej licencji ani serwera.\cite{S-AOA}
+  \item Oprogramowanie skanera CT i ETD dostarcza producent razem z urządzeniami. Projekt nie obejmuje platformy zarządzania kontrolą.
+\end{itemize}
+
+\subsection*{Kable i roboty}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}YP{3.6cm}r@{}}
+\toprule
+Pozycja & Trasa & Zakup [m] \\
+\midrule
+Światłowód SM, dielektryczny, do rury w rowie & T1, T2 & $192 + 366 = 558$ \\
+Kabel ziemny 3 $\times$ 4 mm$^2$ & T3 do SP1 & 192 \\
+Kabel ziemny 3 $\times$ 2,5 mm$^2$ & T3 do SP2 & 366 \\
+Miedź kat.~6A zewnętrzna & T4, T6 (trzy tory), T7 & $40 + 3\cdot40 + 29 = 189$ \\
+Miedź kat.~6A wewnętrzna & 10 kamer i 6 kontrolerów w terminalu & do $16\cdot82 = 1312$ \\
+Przewód 3 $\times$ 4 mm$^2$ & obwód skanera CT & 55 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Dla T6 przyjęto najdłuższy tor 40 m trzy razy. Miedź w terminalu podano jako górną granicę: 16 torów po najdłuższym T5. Rzeczywistą ilość daje rozmieszczenie w korytach przy projekcie wykonawczym. Obwód CT ma 50 m z zapasem 10\%.\cite{OWN}
+
+Roboty obejmują rów kablowy ok. 310 m wzdłuż OG1 z osobnymi rurami dla światłowodów i kabla 230 V, przepust pod drogą serwisową, cztery studzienki, fundamenty masztów i koryta z przegrodami w terminalu (rozdział 9). SSP ma własne przewody pętli, których długość wynika z rozmieszczenia elementów.
+
+\subsection*{Poza zestawieniem}
+Projekt nie obejmuje agregatu, samoczynnego załączania rezerwy, nadajnika transmisji alarmu pożarowego, radaru D2210-VE (wariant z rozdziału 11), kontroli osoby w PK1, platformy zarządzania kontrolą ani zapasów magazynowych. Brak tych pozycji wynika z zakresu koncepcji, a nie z ukrytej rezerwy.
