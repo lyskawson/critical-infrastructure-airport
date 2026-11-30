@@ -1,40 +1,52 @@
-\section{Monitoring CCTV}
-Zastosowano \CameraCount{} kamer stałych AXIS P3265-LVE w wersji obiektywu 9 mm, 1920 $\times$ 1080 px. Zakres poziomego pola widzenia 36--100$^\circ$ umożliwia przyjęte kadry. Maksymalny pobór urządzenia wynosi 10,7 W; alokacja portu PSE klasy 3 wynosi 15,4 W. Wybrano jeden model z obudową zewnętrzną także do wnętrz, aby ograniczyć liczbę części zamiennych. Jest to referencyjny model z opublikowaną kartą, nie deklaracja bieżącej dostępności sprzedażowej. PTZ nie zastosowano: wymagane kierunki mają być dostępne jednocześnie.\cite{S-CAM}
+\section{Monitoring CCTV i rola analityki}
+Kamery stałe pokazują określone miejsca i kierunki ruchu. Termowizja sygnalizuje obecność obiektu przy granicy, a kamera obrotowa z regulacją pochylenia i zbliżenia (PTZ, \emph{pan, tilt, zoom}) pomaga operatorowi sprawdzić szczegóły. W rozdziale 8 rysunek „Plan sytuacyjny” pokazuje kamery terenowe, a rysunek „Terminal” rozmieszczenie kamer wewnątrz budynku.
 
-\CameraTable
+\subsection*{Kamery i cele obrazu}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}P{2.55cm}P{3.1cm}Y P{3.55cm}@{}}
+\toprule
+Kamery & Miejsce & Zadanie & Model odniesienia \\
+\midrule
+KT01, KT02 & Hol Z-LS & Przegląd ruchu przed kontrolą, od wejść z placu do podejścia do PK1. & AXIS P3265-LVE \\
+KT03--KT06 & PATH1 przy wyjściu z PK1 & Ujęcia z przodu, z tyłu i z obu boków. KT03 obsługuje regułę S2. & AXIS P3265-LVE \\
+KT07 & Hol Z-AS przy DT1 & Podgląd drzwi i strefy czasowej S1. & AXIS P3265-LVE \\
+KT08 & Hol Z-AS & Przegląd ruchu po kontroli, w tym w rejonie wyjścia na płytę. & AXIS P3265-LVE \\
+KP01, KP02 & Końce OG1 & Obserwacja termowizyjna i strefy detekcji dla S4 wzdłuż ogrodzenia. & AXIS Q1972-E, 19 mm \\
+KP03 & Droga serwisowa przy B1 & Obraz dla oceny przejazdów w kierunku linii L3 (S5). & AXIS P3265-LVE \\
+PTZ1 & Przy B1 & Zbliżenie obiektu podczas weryfikacji przez operatora SOC. & AXIS Q6355-LE \\
+\bottomrule
+\end{tabularx}
+\end{center}
 
-Punkty C01--C05 podano lokalnie względem T0; C06--C08 w układzie SITE. Trzeci wymiar punktu kamery oznacza wysokość montażu, a punktu celu wysokość płaszczyzny obserwacji. Azymut liczony jest od osi wschodniej przeciwnie do ruchu wskazówek zegara. Pochylenia, odległości, granice kadru i odcinki obserwacji osoby są również zapisane w rejestrze i modelu.
+P3265-LVE jest modelem odniesienia dla stałego obrazu w świetle widzialnym. Wersja z obiektywem do 9~mm pozwala dobrać szerokość kadru do holu lub przejścia i ma wbudowaną aplikację AXIS Object Analytics. Cztery kierunki na PATH1 zwiększają szansę na użyteczne ujęcie przy chwilowym zasłonięciu osoby. Rozdział 10 sprawdza gęstość obrazu KT03 pod kątem oceny sylwetki i ruchu. W regule S2 punktem odniesienia są stopy. Trzeba sprawdzić działanie reguły przy linii, także gdy stopy zasłania bagaż lub inny podróżny~\cite{S-CAM,S-AOA,S-PXD}.
 
-\subsection*{Model optyczny i kontrola punktów}
-Przyjęto projekcję prostoliniową otworkową 1920 $\times$ 1080, kwadratowe piksele i obrót obrazu 0$^\circ$. Korekcja dystorsji beczkowej jest włączona. W modelu obliczeniowym resztkowa dystorsja wynosi zero; po każdej stronie pozostawiono rezerwę 2\% całego wymiaru obrazu, czyli dopuszcza się współrzędne znormalizowane $|x|,|y|\leq0{,}96$. Jest to założenie projektowe, nie zmierzona kalibracja obiektywu. Karta producenta potwierdza zakresy HFOV 36--100$^\circ$, VFOV 20--53$^\circ$ i dostępność korekcji, a wybrane pary kątów wynikają z przyjętej projekcji. Wszystkie mieszczą się w obu zakresach.\cite{S-CAM}
+Q1972-E rejestruje kontrast cieplny także w ciemności. Obiektyw 19~mm zapewnia więcej szczegółów odległego obiektu niż wariant 10~mm, przy węższym polu widzenia. Rozdział 11 szacuje rozmiar celu w pikselach. Zasięg skutecznej detekcji wymaga osobnego sprawdzenia~\cite{S-Q1972,S-PD}.
 
-Dla poziomego pola $\alpha$, pionowego $\beta$, wektorów osi kamery $\mathbf f$ (przód), $\mathbf r$ (prawo), $\mathbf u$ (góra), punktu $P$ i kamery $C$:
+W scenariuszu S4 linie L1 i L2 są granicami odniesienia na planie. L1 wyznacza granicę dla ostrzeżenia o zbliżaniu się, a L2 biegnie wzdłuż OG1 i wyznacza granicę dla alarmu o naruszeniu. Licencjonowany AXIS Perimeter Defender zgłasza wejście do wyznaczonej strefy lub przejście przez strefy w określonej kolejności, zależnie od reguły. Przypisanie stref i reguł do ostrzeżenia i alarmu oraz zasięg detekcji pozostają do uzgodnienia w części II~\cite{S-PD}.
+
+Operator SOC ręcznie weryfikuje alarm na obrazie z kamer stałych. W razie potrzeby używa zbliżenia optycznego PTZ1 (AXIS Q6355-LE) i sam ustawia kadr lub wybiera zapamiętaną pozycję. Automatyczne prowadzenie obiektu przez licencjonowany Perimeter Defender PTZ Autotracking pozostaje wariantem do uzgodnienia w części II po sprawdzeniu warunków rozmieszczenia i parowania kamer~\cite{S-Q6355,S-PDPTZ,S-PD}.
+
+\clearpage
+\subsection*{Od detekcji do decyzji}
+Detektor klasyfikuje obiekt w obrazie, a śledzenie wiąże jego położenia w kolejnych klatkach z jednej kamery. Reguła interpretuje ten ruch w kontekście miejsca. KT07 zgłasza przekroczenie czasu przy DT1, a KT03 zgłasza przecięcie linii w kierunku PK1. Operator ocenia zgłoszenie na podstawie kadru, czasu i dostępnych danych KD~\cite{S-AOA,S-AOA2}.
+
+System zarządzania obrazem (VMS, \emph{Video Management System}) AXIS Camera Station Pro udostępnia obraz, nagrania i zdarzenia na stanowisku SOC. W scenariuszu S3 funkcja Smart search 2 filtruje nagrania po klasie obiektu, kolorze ubioru i podobieństwie wizualnym. Podobny wygląd służy do wytypowania klipów. Operator przegląda wyniki po zdarzeniu i na podstawie czasu, miejsca oraz obrazu odtwarza kolejność ujęć~\cite{S-VMS,S-SS2}.
+
+\subsection*{Zapis ciągły i retencja}
+Dla 12 kamer przyjęto siedem dni zapisu ciągłego. Zgodnie z rozdziałem 7 zapis obejmuje 10 strumieni obrazu widzialnego 1080p w H.265 po 6~Mb/s oraz dwa termowizyjne 640 $\times$ 480 po 2~Mb/s. Do objętości liczy się wyłącznie strumienie zapisu. Podgląd i odczyt obciążają łącza ujęte w osobnym bilansie pasma.
+
+Objętość $S$ to suma szybkości zapisu pomnożona przez czas i podzielona przez osiem. Dla $t=7\cdot24\cdot3600=604\,800$~s i strumienia $10\cdot6+2\cdot2=64$~Mb/s w jednostkach dziesiętnych ($1~\mathrm{TB}=10^{12}$~B) otrzymuje się
 \[
-\beta=2\arctan\left(\tan\frac{\alpha}{2}\frac{1080}{1920}\right),\qquad
-D=\mathbf f\cdot(P-C)>0,
+ S=\frac{64\cdot10^6~\mathrm{bit/s}\cdot604\,800~\mathrm{s}}{8~\mathrm{bit/B}}
+ =4{,}8384~\mathrm{TB},\qquad
+ S_{25\%}=1{,}25\,S=6{,}048~\mathrm{TB}.
 \]
-\[
-x=\frac{\mathbf r\cdot(P-C)}{D\tan(\alpha/2)},\qquad
-y=\frac{\mathbf u\cdot(P-C)}{D\tan(\beta/2)}.
-\]
-Sektor jest prostokątną piramidą w 3D, dodatkowo ograniczoną poziomą odległością promieniową near/far oraz ścianami. Nie jest płaskim wycinkiem koła. Osie i cztery promienie narożne w SITE podaje eksport rejestru. B otrzymuje także parametry poniżej; nie ustala samodzielnie innego VFOV ani pochylenia.
+Dla tego zakresu koncepcja przewiduje przydział 8~TB pojemności użytkowej na nagrania na sieciowym magazynie danych (NAS, \emph{Network Attached Storage}), po uwzględnieniu narzutu macierzy, systemu plików i pozostałych danych. Macierz dyskowa z nadmiarowością (RAID) wspiera dostępność nagrań przy awarii dysku. Materiał z incydentu wymaga odrębnej, kontrolowanej kopii.
 
-\OpticsTable
+Dwanaście kamer obejmuje terminal i teren według zestawienia. Dodatkowa kamera nad linią CT przy 6~Mb/s zwiększyłaby objętość siedmiodniowego zapisu o 0,4536~TB, czyli o 0,567~TB z rezerwą. Przy jednej lub dwóch takich kamerach potrzeba 6,615--7,182~TB. To przykłady względem wartości bazowej 6,048~TB. Liczba, profile i okres przechowywania nagrań z CT wymagają ustalenia w części III.
 
-Szerokość kadru w tabeli kamer to $w=2D\tan(\alpha/2)$ na płaszczyźnie prostopadłej do osi przez punkt celu; $1920/w$ jest gęstością w tej płaszczyźnie. Dla rzeczywistych otworów i ujęć osoby obliczono osobno rzut fizycznego odcinka poprzecznego 0,6 m, uwzględniając skośną perspektywę. Sprawdzane są oba krańce wysokości i odcinków. Własnym celem D01/D02 i PATH1 jest 250 px/m; dla przeglądu D03/D04 przyjęto 80 px/m, a G01 100 px/m. Przegląd służy powiązaniu zdarzenia z obrazem, bez obietnicy identyfikacji twarzy.
+\subsection*{Zapis przy przerwie łączności}
+P3265-LVE i Q1972-E obsługują karty microSD i zasilanie przez Ethernet (PoE) klasy 3. Q1972-E może także pracować z lokalnego zasilania 12--28~V DC. Q6355-LE ma gniazdo SD i wymaga PoE IEEE 802.3bt klasy 6. Dla PTZ1 trzeba potwierdzić zgodność portu w SP1 z tą klasą~\cite{S-CAM,S-Q1972,S-Q6355,S-T8504}.
 
-\OpticalVerificationTable
-
-D01 obejmuje wyłącznie C01: zawężono HFOV do 40$^\circ$, pochylenie do 8$^\circ$, a granicę daleką ustawiono na 10,5 m. Kontrola dotyczy całego światła drzwi 1,2 m na wysokości 1,2--2,0 m, w odległości poziomej 9,5 m. C02 jest ujęciem tyłu na PATH1 i nie jest kamerą weryfikacji D01. D02 obejmuje C04. C05 ma skorygowany kierunek 49$^\circ$, HFOV 72$^\circ$ i granicę 13 m, aby objąć pełne światła D03/D04. G01 jest widoczna z C08 w płaszczyźnie otwartej bramy; zamknięta siatka może zasłaniać osobę po drugiej stronie. Weryfikację karty i użytkownika bramy wykonuje patrol.
-
-C01--C04 obserwują prosty odcinek PATH1 w R102 z przodu, z tyłu i z obu boków. Kadry kończą się na ścianach pomieszczenia; C05 nie zapewnia obserwacji przez zamknięte D03/D04. Parking C07 daje przegląd zdarzeń, z możliwym zasłonięciem przez pojazdy. C08 obejmuje wydzielony pas dla pojazdów, a nie identyfikuje tablic. Wyłączono mikrofony, obserwację WC, stanowisk pracy i sąsiednich działek.\cite{S-AOA,L-GDPR}
-
-\subsection*{Zapis i pojemność}
-Przyjęto H.265, 25 kl./s, nominalnie 4 Mb/s i ograniczenie maksymalne do 6 Mb/s na kamerę. Bilans retencji wykorzystuje wartość maksymalną, łącznie 48 Mb/s:
-\[
-S=\frac{8\cdot6\cdot10^6}{8}\cdot7\cdot86400
-=\StorageRaw{}\ \mathrm{TB}.
-\]
-Z rezerwą 25\% potrzeba \StorageNeed{} TB. Cztery dyski HAT3300-8T po 8 TB w Synology DS923+, RAID 6, dają po odłożeniu 10\% na narzuty i wolne miejsce \StorageHave{} TB. Nagrania zapisuje AXIS Camera Station Pro na udziale SMB3; NAS nie jest drugim VMS. RAID toleruje awarię dysków, lecz nie jest kopią materiału dowodowego. Jednostki są dziesiętne. Wymagana jest próba odtwarzania podczas odbudowy macierzy.\cite{S-NAS,S-VMS}
-
-Każda kamera ma kartę 128 GB. Po odłożeniu 20\% przy 6 Mb/s bufor wynosi \SDHours{} h wobec celu 24 h. Odtworzenie luki zapisowej trzeba sprawdzić w funkcji failover recording VMS. Karta pomaga przy przerwie transmisji z zachowanym zasilaniem. Awaria przełącznika lub wyłączenie UPS usuwa także PoE i zatrzymuje zapis lokalny.
+Zapis awaryjny w VMS wymaga karty pamięci i włączenia tej funkcji. Przy utracie łączności z serwerem działająca kamera może zapisywać lokalnie, dopóki zachowuje zasilanie i miejsce na karcie. Utrata PoE zatrzymuje rejestrację kamery zasilanej wyłącznie tą drogą. SOC ustala, które źródła obrazu nadal działają, a po przywróceniu połączenia sprawdza odzyskane fragmenty i ewentualne luki. Awaria samego NAS wymaga osobnej próby, ponieważ warunkiem zapisu awaryjnego jest utrata łączności kamery z VMS~\cite{S-SS2}.

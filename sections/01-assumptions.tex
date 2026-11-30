@@ -1,15 +1,28 @@
-\section{Przedmiot i model obiektu}
-Opracowanie obejmuje CCTV, kontrolę dostępu (KD), SSWiN i SSP/SAP w fikcyjnym małym terminalu „Lotniska Północ”. Przyjęto model \ModelRevision{}, identyfikator danych \texttt{\ModelHash{}}. Wszystkie wymiary, obsada, warunki środowiskowe i przebiegi kabli są założeniami projektowymi. Nie wykonano pomiarów ani prób obiektu. Nazwa lotniska nie oznacza formalnego zaliczenia do infrastruktury krytycznej.
+\section{Założenia obiektu}
+\lead{„Lotnisko Północ” to fikcyjny port regionalny obsługujący ruch pasażerski. Koncepcja obejmuje terminal, punkt kontroli bagażu podręcznego i wybrany dostęp do terenu operacyjnego.}
 
-Teren opracowania ma 80 $\times$ 60 m (0,48 ha). Terminal T0 ma rzut 24 $\times$ 16 m, jedną kondygnację i wysokość 4,2 m. Współrzędne pomieszczeń odnoszą się do osi ścian; grubość ścian wewnętrznych wynosi 0,15 m, zewnętrznych 0,25 m. Nominalna powierzchnia rzutu to 384 m$^2$; nie jest to pomierzona powierzchnia użytkowa. Przyjęto płaski strop na wysokości 3,0 m, bez sufitu podwieszonego, pustki podłogowej, podciągów i przegród podsufitowych. Regały i szafa IT mają wysokość do 2,0 m.
+\subsection*{Terminal i strefy}
+Terminal ma 60 $\times$ 30 m. Od południa przylega do placu przed budynkiem, a od północy do płyty postojowej. Rysunek „Terminal” w rozdziale 8 pokazuje drogę pasażera od holu publicznego przez kontrolę do holu zastrzeżonego. We wschodniej części terminalu znajdują się odrębne wejście pracowników, centrum nadzoru bezpieczeństwa (SOC, \emph{Security Operations Center}), pomieszczenie informatyczne (IT) z rdzeniem sieci N0 oraz zaplecze techniczne. Drzwi DT1 łączą korytarz techniczny z holem po kontroli.
 
-Przyjęto do 60 osób w terminalu, w tym do 40 osób w holu publicznym i do 20 pracowników, oraz nie więcej niż 150 osób jednocześnie w całym fikcyjnym porcie. Ochronę stanowią dwie osoby na zmianie: dyżurny SOC i patrol. Jedno stanowisko komputerowe z dwoma monitorami obsługuje dyżurny; patrol nadzoruje także ręczny wjazd. Temperatura wnętrz wynosi 15--30$^\circ$C, wilgotność 20--75\% bez kondensacji; na zewnątrz przyjęto $-25$ do $40^\circ$C. Nie występują kuchnie, prysznice, spaliny, procesy pylące ani zagrożenie wybuchem.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lP{4.3cm}Y@{}}
+\toprule
+Oznaczenie & Strefa & Funkcja \\
+\midrule
+Z-LS & Część ogólnodostępna (\emph{landside}) & Dojście od strony lądowej, plac przed terminalem i hol przed kontrolą. \\
+Z-KB & Strefa kontroli bezpieczeństwa & Punkt PK1, w którym odbywa się kontrola podróżnych i ich bagażu podręcznego. \\
+Z-AS & Część zastrzeżona (\emph{airside}) & Hol dla pasażerów po kontroli oraz, na planie terenu, pas między ogrodzeniem a granicą obszaru operacyjnego. \\
+Z-OP & Obszar operacyjny & Płyta postojowa, droga kołowania i pas startowy. Dostęp dla uprawnionego personelu i dopuszczonych pojazdów. \\
+\bottomrule
+\end{tabularx}
+\end{center}
 
-\ModelRooms
+\subsection*{Granice i odpowiedzialność}
+\textbf{Wnętrze terminalu.} Monitoring wizyjny (CCTV) wspiera obserwację holi i wyjścia z PK1 przez PATH1. Kontrola dostępu (KD) zabezpiecza przejścia pracownicze. System sygnalizacji włamania i napadu (SSWiN) nadzoruje wejścia i zaplecze po zamknięciu oraz umożliwia wezwanie pomocy w SOC. System sygnalizacji pożarowej (SSP) wykrywa pożar i ostrzega osoby w terminalu.
 
-\subsection*{Granice ochrony}
-SSP obejmuje wszystkie siedem pomieszczeń terminalu. KD ogranicza wejście pracowników, dostęp z holu do przejścia pracowniczego, SOC oraz IT. SSWiN obejmuje obwód wejściowy i ruch po zamknięciu oraz trzy wydzielane pomieszczenia zaplecza. SOC jest stale obsadzony, dlatego nie otrzymuje czujki ruchu uzbrajanej podczas dyżuru; ma przycisk napadowy. WC nie jest obserwowane kamerą ani czujką ruchu; ochronę pożarową zapewnia czujka ciepła. CCTV obserwuje wskazane kadry wejść, przejścia, holu, parkingu i pasa wjazdowego, a nie całą powierzchnię terenu.
+\textbf{Bagaż podręczny.} W obrębie PK1 rzut terminalu wskazuje linię tomografii komputerowej (CT) i miejsce kontroli dodatkowej z detekcją śladową materiałów wybuchowych (ETD, \emph{Explosives Trace Detection}). Operator kontroli bagażu ocenia wskazania skanera i kieruje bagaż do sprawdzenia w razie potrzeby. Szczegóły stanowiska należą do opisu kontroli bagażu w części III.
 
-Parking A02 ma \ParkingCount{} miejsc, w tym miejsce dostępne. G01 jest ręcznie otwieraną bramą dwuskrzydłową o świetle 4 m, z kontrolą kartową i weryfikacją patrolu. Piesi korzystają z odrębnego otwartego dojścia o szerokości 1,5 m, poza obrysem skrzydeł. Przyjęto pięć przyjazdów na godzinę i dwie minuty obsługi pojazdu; obsługa ręczna zajmuje około 17\% godziny patrolu. Wariant automatycznego napędu wymagałby odrębnych zabezpieczeń ruchu i zasilania, więc nie został przyjęty.
+\textbf{Teren.} Rysunek „Plan sytuacyjny” w rozdziale 8 pokazuje płytę, drogę kołowania i fragment pasa startowego. Ochrona terenowa koncentruje się na odcinku ogrodzenia OG1 o długości 300~m i wjeździe służbowym B1 na drodze serwisowej. Parking na planie orientuje czytelnika w układzie dojazdów. Decyzje o dopuszczeniu ruchu na obszarze operacyjnym pozostają w gestii właściwych służb.
 
-Nie projektuje się hangaru, pasa startowego, pełnego obwodu, paliw, nawigacji ani zabezpieczeń antydronowych. Rozważono pojedynczy dostęp do części operacyjnej w kierunku pasa. W przyjętym modelu terminal nie obsługuje takiego przejazdu, dlatego nie dodano drugiej bramy ani oddalonego węzła. Rejon operacyjny A04 jest wyłącznie kontekstem. Kontrola parkingu nie stanowi ochrony pasa.
+Operator SOC ocenia zdarzenia, zestawia obraz z danymi o dostępie i w razie potrzeby kieruje patrol na miejsce. Służbie operacyjnej przekazuje potwierdzone zdarzenie lub uzasadnione podejrzenie dotyczące ruchu w strefie operacyjnej. Podział ról i obieg informacji rozwija rozdział 6.

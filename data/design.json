@@ -11730,6 +11730,14 @@
       "pinpoint": "technical specifications: 741 at 230 V 50 Hz absorbed power 500 W, current 2.2 A, leaf max 900 kg, use frequency S3 40%, -20 to +55 C; manual release",
       "access_date": "2026-11-22",
       "kind": "manufacturer"
+    },
+    {
+      "id": "S-ACS-LIC",
+      "title": "Axis Camera Station Pro, instrukcja instalacji i migracji",
+      "url": "https://help.axis.com/en-us/axis-camera-station-pro-installation-and-migration-guide#license-needs",
+      "pinpoint": "Tabela License needs, po jednej licencji na kamerę sieciową Axis i kontroler drzwi Axis",
+      "access_date": "2026-11-23",
+      "kind": "manufacturer"
     }
   ],
   "bom_accessories": [

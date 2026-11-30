@@ -1,13 +1,21 @@
-\section{Ryzyka i wymagane zachowanie}
-Podział publiczny, pracowniczy i ograniczonego dostępu służy organizacji tego modelu; nie jest formalnym podziałem lotniczych stref zastrzeżonych. Przyjęto jedną strefę pożarową SP0 i kategorię ZL III: niski budynek, bez noclegów i bez pomieszczenia dla ponad 50 osób niebędących stałymi użytkownikami. IT jest zwykłym zamykanym pomieszczeniem, bez odrębnej strefy pożarowej i systemu gaszenia.
+\section{Zagrożenia i cele ochrony}
+Każde zgłoszenie powinno wskazywać miejsce i źródło zdarzenia, aby operator mógł szybko dobrać reakcję. Poniższe zestawienie łączy obserwowalne sytuacje z działaniami personelu. Warunek czasowy S1 jest założeniem koncepcji. Szczegółowe reguły i kryteria oceny analityki podano w rozdziale 11.
 
-\begin{tabularx}{\linewidth}{@{}P{32mm}Y Y@{}}
-\toprule Zdarzenie & Ochrona i jej granica & Reakcja przy awarii\\\midrule
-Dostęp bez uprawnienia & Karta, PIN w SOC/IT, stan drzwi, przypisany obraz. Karta nie dowodzi, kto fizycznie przeszedł. & Lokalna lista uprawnień; bez sieci unieważniona karta wymaga potwierdzenia aktualizacji lub dozoru.\\
-Włamanie lub napad & Dwie strefy SSWiN, linie 2EOL i przycisk napadowy; nie projektuje się pełnego dozoru ogrodzenia. & Lokalny alarm i klawiatura; patrol zastępuje niedostępny wspólny podgląd.\\
-Pożar & Wykrywanie i sygnalizacja we wszystkich pomieszczeniach; bez opóźnienia na weryfikację obrazu. & Własna bateria CSP i mechaniczne wyjścia; LAN oraz AI nie uczestniczą w torze bezpieczeństwa.\\
-Utrata IT lub energii & UPS, lokalne listy KD i zapis kamer na kartach przy zachowanym PoE. & Po utracie PoE obraz i KD przestają działać; swobodne wyjście pozostaje.\\
-Błędny alarm analityki & Jedna reguła w jednej kamerze, ocena TP/FP/FN i czasu pracy operatora. & Wyłączenie analityki nie ogranicza SSP ani fizycznej ochrony przejść.\\\bottomrule
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}P{2.95cm}P{2.1cm}P{3.05cm}YY@{}}
+\toprule
+Zdarzenie & Miejsce & Technologia & Reakcja & Ograniczenie \\
+\midrule
+Pozostawanie ponad 120~s poza godzinami obsługi zaplecza (S1) & Hol Z-AS przy DT1 & KT07, pomiar czasu w wyznaczonym obszarze & SOC sprawdza obraz i zdarzenia KD, w razie potrzeby kieruje patrol. & Oczekiwanie w kolejce jest zwykłym zachowaniem. Reguła dotyczy sąsiedztwa drzwi technicznych. \\
+Ruch pod prąd (S2) & PATH1 w stronę PK1 & KT03, linia z kierunkiem przecięcia & SOC sprawdza ujęcia i informuje kierownika zmiany PK1. & Cofnięcie się podróżnego lub ruch personelu może wywołać zgłoszenie. \\
+Zbliżenie lub naruszenie granicy (S4) & OG1 i sąsiedni teren & KP01 i KP02, strefy detekcji z odniesieniem do granic L1 i L2 na planie & SOC obserwuje po ostrzeżeniu. Alarm weryfikuje ręcznie. Po potwierdzeniu kieruje patrol i w razie potrzeby powiadamia służbę operacyjną. & Pogoda i kontrast termiczny wpływają na detekcję. \\
+Podejrzenie nieuprawnionego ruchu (S5) & Droga za B1, linia L3 & KP03, reguła kierunkowa i zdarzenia KD & SOC porównuje obraz z zapisem dostępu. Patrol sprawdza sytuację na miejscu. & Zbieżność czasowa obrazu i zapisu KD wymaga oceny. \\
+Wymuszenie wejścia, włamanie, sabotaż lub napad & Wejścia i zaplecze, przycisk w SOC & KD, czujniki otwarcia i ruchu, nadzór sabotażu i alarm napadowy SSWiN & SOC odczytuje miejsce zdarzenia i kieruje pomoc zgodnie z procedurą ochrony. & Czujki ruchu służą do nadzoru obszarów zamkniętych. \\
+Pożar & Terminal & Czujki, ręczne ostrzegacze i sygnalizacja SSP & SSP ostrzega osoby w budynku. Personel uruchamia procedurę ewakuacji. & Obraz z kamer może uzupełnić informację o sytuacji. Dyżurny reaguje na alarm SSP od razu. \\
+Awaria sieci, rejestracji lub zasilania & Terminal lub szafa polowa & Nadzór łączności i zapisu, zgłoszenia zasilania rezerwowego & SOC ustala zakres utraty funkcji, organizuje dozór zastępczy i zawiadamia obsługę techniczną. & Czas pracy zależy od dostępnego zasilania i rodzaju awarii. \\
+\bottomrule
 \end{tabularx}
+\end{center}
 
-Przyjęte cele odbiorowe: zdarzenie KD/SSWiN z identyfikatorem w SOC do 5 s przy sprawnej sieci; siedem dni zapisu przy ograniczeniu bitrate; 30 min pracy IT/KD z UPS; 24 h dozoru i następnie 30 min alarmu SSP, a dla SSWiN 24 h i 15 min alarmu. Są to cele własne, nie przytoczone bez dostępu wymagania norm. Jedna gwiazda LAN i jeden komputer SOC pozostają pojedynczymi punktami awarii; nie deklaruje się rekonwergencji ani redundancji serwera.
+S3 służy wyjaśnianiu incydentu. Po zgłoszeniu, na przykład pozostawienia bagażu, operator szuka ujęć osoby w wybranym przedziale czasu. Kolor ubrania zawęża wyniki wyszukiwania. Ocenę zdarzenia operator opiera na zachowaniu, miejscu i przebiegu sytuacji (rozdziały 3, 10 i 11).

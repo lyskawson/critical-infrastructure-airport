@@ -1,32 +1,43 @@
 \section{Kontrola dostępu i SSWiN}
-\subsection{Wybór uwierzytelniania}
-Sam PIN można przekazać innej osobie, a jego wpisywanie spowalnia przejście. Karta umożliwia indywidualne odebranie uprawnienia, ale zgubiona lub pożyczona nie potwierdza tożsamości posiadacza. Przyjęto więc kartę kryptograficzną, a dla SOC i IT kartę z dodatkowym PIN-em. Biometria mogłaby ograniczać przekazywanie identyfikatora, lecz w tym małym obiekcie cel można osiągnąć mniej ingerującym środkiem. Nie wykazano niezbędności przetwarzania danych biometrycznych.
+\subsection*{Uwierzytelnianie i decyzja o dostępie}
+Pracownik posługuje się imienną kartą kryptograficzną. Przy wejściu do SOC i pomieszczenia IT podaje również osobisty kod (PIN, \emph{Personal Identification Number}). Dodatkowy składnik ogranicza ryzyko użycia zgubionej karty w pomieszczeniach, z których można zarządzać systemami bezpieczeństwa. Kontroler sprawdza uprawnienia do konkretnego przejścia i zapisuje wynik.
 
-Art. 22$^{1b}$ Kodeksu pracy dopuszcza biometrię m.in. wtedy, gdy jest niezbędna dla dostępu do szczególnie ważnych informacji albo pomieszczeń wymagających szczególnej ochrony. Nie oznacza to automatycznego uprawnienia dla każdego pracownika lotniska. Potrzebna byłaby także analiza przesłanek art. 9 RODO, proporcjonalności i ochrony danych. Uwzględniono tekst jednolity z 2026 r., zastępujący wskazany w notatkach tekst z 2025 r. Biometrii nie instaluje się.\cite{L-KP,L-GDPR}
+Przykładowy zestaw to karta HID Seos, czytnik HID Signo 40K z klawiaturą i kontroler AXIS A1210. Karta i czytnik wzajemnie się uwierzytelniają, a wymiana danych po radiu jest chroniona kryptograficznie. Odcinek od czytnika do kontrolera chroni osobny szyfrowany kanał OSDP Secure Channel (\emph{Open Supervised Device Protocol}). Obsługę karty i PIN-u oraz współpracę czytnika z kontrolerem trzeba zweryfikować dla wybranych wersji oprogramowania. Biometria wiązałaby dostęp z cechą osoby, lecz wymagałaby dodatkowego uzasadnienia i przetwarzania takich danych. Koncepcja przyjmuje kartę z PIN-em w miejscach wymagających dodatkowej kontroli~\cite{S-CARD,S-READER,S-KD,S-KD-WIRING}.
 
-Wybrano czytnik HID Signo 40K z kartą HID Seos 5006 i profilem SIO/AES-128. Czytnik uwierzytelnia kartę kryptograficznie; do kontrolera przesyła wynikowy identyfikator przez OSDP Secure Channel. Są to dwa różne odcinki ochrony: karta--czytnik i czytnik--kontroler. Konfiguracja wyłącza odczyt samego UID/CSN, starsze technologie i awaryjny powrót do nieszyfrowanego OSDP. Dostawa obejmuje spersonalizowany profil kluczy HID Elite; rzeczywiste klucze nie są częścią dokumentacji publicznej. Obsługa samej nazwy DESFire nie byłaby dowodem kryptograficznego odczytu aplikacji karty.\cite{S-READER,S-CARD,S-KD}
+\subsection*{Przejścia w terminalu}
+Rysunek „Terminal” w rozdziale 8 wskazuje sześć przejść KD. Tabela podaje kierunek kontroli wejścia i stronę mechanicznego wyjścia.
 
-\subsection{Przejścia i stany awaryjne}
-Zaprojektowano \AccessCount{} punktów KD: \DoorCount{} drzwi oraz ręczny wjazd G01, \ReaderCount{} czytników i pięć kontrolerów AXIS A1210, po jednym kanale na punkt. Czytniki wjazdu mają adresy 0 i 1 w jednej magistrali; pozostałe adres 0 w odrębnych magistralach. Kontroler G01 znajduje się w ogrzewanej szafie IT, ponieważ A1210 ma zakres pracy od 0$^\circ$C.\cite{S-KD}
-
-\begin{tabularx}{\linewidth}{@{}P{16mm}P{41mm}Y@{}}
-\toprule Punkt & Strony i wyposażenie & Weryfikacja oraz sposób wyjścia\\\midrule
-D01 & Plac A01 / R102; KD-01, RD-D01-IN, LK/DC/RX-D01. & Karta od zewnątrz; klamka od wewnątrz mechanicznie cofa język zamka.\\
-D02 & Hol R101 / R102; KD-02, RD-D02-IN, LK/DC/RX-D02. & Karta z holu; z R102 do holu swobodnie klamką.\\
-D03 & Hol R101 / SOC R103; KD-03, RD-D03-IN, LK/DC/RX-D03. & Karta i PIN; wyjście do holu mechaniczne.\\
-D04 & Hol R101 / IT R104; KD-04, RD-D04-IN, LK/DC/RX-D04. & Karta i PIN; wyjście do holu mechaniczne.\\
-G01 & Dojazd / parking; KD-05, RD-G01-IN/OUT, DC-G01, brama MECH-G01. & Weryfikacja karty w obie strony i decyzja patrolu. Skrzydła oraz zamek obsługiwane ręcznie; bez napędu i elektrozaczepu. Piesi omijają bramę.\\\bottomrule
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lY P{2.35cm} P{2.55cm} P{3.6cm}@{}}
+\toprule
+ID & Kierunek kontroli wejścia & Wymagania & Wyjście mechaniczne & Powiązanie z CCTV \\
+\midrule
+KD01 & Plac przed terminalem do wejścia pracowników & Karta & Na plac & Brak przypisanego kadru \\
+KD02 & Wejście pracowników do korytarza technicznego & Karta & Do wejścia pracowników & Brak przypisanego kadru \\
+KD03 & Wejście pracowników do SOC & Karta i PIN & Do wejścia pracowników & Brak przypisanego kadru \\
+KD04 & Korytarz techniczny do pomieszczenia IT z N0 & Karta i PIN & Na korytarz techniczny & Brak przypisanego kadru \\
+KD05 & Korytarz techniczny do zaplecza technicznego & Karta & Na korytarz techniczny & Brak przypisanego kadru \\
+DT1 & Korytarz techniczny do holu Z-AS & Karta z uprawnieniem do Z-AS & Z holu Z-AS na korytarz & KT07 pokazuje drzwi i strefę S1 od strony holu. \\
+\bottomrule
 \end{tabularx}
+\end{center}
 
-Każdy DPS, także DC-G01, jest nadzorowany w układzie Serial first connection z dwoma rezystorami 1 k$\Omega$ przy styku.\cite{S-KD-WIRING}
+Dostęp przez KD01 i KD02 pozwala dojść z placu do korytarza. Przejście przez DT1 do holu Z-AS wymaga odrębnego uprawnienia nadanego personelowi dopuszczonemu do tej strefy i sprawdzanego na czytniku od strony korytarza. W koncepcji ewakuacji z holu Z-AS droga przez DT1 prowadzi do korytarza, a dalej przez KD02 i KD01 na plac. Wskazane wyjścia otwiera się mechanicznie bez karty, PIN-u, zasilania ani sieci. Przebieg i kierunek ewakuacji przez DT1 wymagają potwierdzenia w scenariuszu pożarowym (rozdział 5).
 
-D01--D04 mają elektrozaczep effeff 118.13 A71, zasilany impulsowo 12 V (0,28 A), i odrębny zamek mechaniczny z klamką wewnętrzną. Odcięcie prądu blokuje wejście, ale nie blokuje klamki. Tor wyjścia to klamka--cofnięcie języka--otwarcie skrzydła; nie ma w nim przekaźnika, czytnika, karty, PIN-u ani serwera. Styk RX jedynie rejestruje użycie klamki. Nie ma rygla dodatkowego ani zamka elektromagnetycznego. Drzwi te nie są przyjęte jako oddzielenia pożarowe. E01--E03 mają mechaniczne okucia antypaniczne bez KD. Nie projektuje się elektrycznego toru zwalniania SSP, ponieważ nie ma elektrycznej blokady w kierunku ewakuacji.\cite{S-LOCK}
+Jeden kontroler A1210 obsługuje jedno z tych przejść, więc terminal potrzebuje sześciu kontrolerów i sześciu portów PoE w N0 zgodnie z rozdziałami 7 i 12. Przy utracie łączności z serwerem zasilony kontroler decyduje na podstawie lokalnie zapisanych uprawnień i buforuje zdarzenia. Kontroler sygnalizuje także wymuszone lub przedłużone otwarcie. Operator w module Secure Entry oprogramowania VMS sprawdza czas, stan drzwi i dostępny obraz. Przy DT1 może zestawić zdarzenie z widokiem KT07. Każdy kontroler Axis w VMS wymaga licencji Core Device, podobnie jak każda z kamer Axis~\cite{S-KD,S-VMS,S-ACS-LIC}.
 
-Przy awarii LAN każdy A1210 korzysta z lokalnych uprawnień i pamięci zdarzeń; katalogowa pojemność to do 250\,000 zdarzeń. Blokada zgubionej karty nie jest skuteczna na odłączonym kontrolerze do czasu potwierdzenia aktualizacji. Przy utracie PoE wejście pozostaje zablokowane, wyjście mechaniczne dostępne. Podczas pożaru stan ten nie wymaga sterowania z VMS; patrol otwiera G01 ratownikom kluczem. Dostęp przyjęto na 5 s, alarm otwarcia drzwi ponad 30 s, profil dostępności 15 s / 60 s. Zdalne funkcje blokowania nie zmieniają mechaniki klamki.\cite{S-KD,S-VMS}
+\clearpage
+\subsection*{Wjazd służbowy B1}
+B1 łączy dwa fizyczne przejścia. Brama przesuwna służy pojazdom, a furtka pieszym. W zwykłym ruchu dostęp jest sprawdzany kartą i PIN-em w obu kierunkach. Przewidziano wspólny czytnik dla bramy i furtki po każdej stronie. Czytnik uwierzytelnia użytkownika, a układ lokalny w szafie polowej SP1 musi rozpoznać, którego przejścia dotyczy żądanie. Polecenie dla napędu bramy i zwolnienie zamka furtki są odrębnymi funkcjami, z osobnym nadzorem ich stanu.
 
-\subsection{Linie i strefy SSWiN}
-Jedna VERSA 15 z ETHM-1 Plus, klawiaturą VERSA-LCDM-WH, SPW-100 i przyciskiem PNK-1 obsługuje \PirCount{} czujek SLIM-PIR. I01/I02 chronią ruch w holu po zamknięciu, I03 wejście pracownicze, I04 IT, I05 biuro, I06 magazyn. Regały magazynu i szafa N0 są zapisane jako przeszkody; detekcja odnosi się do przejść między nimi. Nie deklaruje się ochrony każdej części objętości za regałem. Przyjęto soczewkę standardową i konserwatywny sektor 90$^\circ$ przy zasięgu do 15 m.\cite{S-PIR,S-SSWIN}
+A1210 obsługuje jedno przejście przewodowe i do dwóch czytników. Przy dwóch odrębnych przejściach trzeba ustalić dobór kontrolera i sposób wyboru przejścia przy współdzieleniu czytnika. Należy sprawdzić, czy wybrany układ obsłuży odrębne uprawnienia i zdarzenia dla bramy oraz furtki również przy utracie sieci. Wariant z drugim A1210 i osobnymi czytnikami rozdziela przejścia. Względem bilansu z rozdziału 7 zajmuje dodatkowy port PoE+ w SP1 z przydziałem 30~W i zwiększa obciążenie zasilania rezerwowego~\cite{S-KD,S-KD-WIRING}.
 
-Z1--Z6: czujki ruchu, Z7--Z10: odrębne kontaktrony IC-E01, IC-E02, IC-E03 i IC-D01, Z11: pożar CSP, Z12: uszkodzenie CSP, Z13: sabotaż syreny, Z14: sabotaż obudowy centrali, Z15: przycisk napadowy. Wszystkie 15 wejść ma funkcję. Linie 2EOL/NC wykorzystują dwa rezystory po 1,1 k$\Omega$ przy urządzeniu; czujki PIR mają je wbudowane. Sabotaż i napad są nadzorowane całodobowo. Kontaktron KD DC-D01 i kontaktron włamania IC-D01 to dwa fizyczne elementy, nie dwa zaliczenia jednego styku.
+Plan zasilania w rozdziale 12 przewiduje osobne odgałęzienie dla napędu bramy (przykładowo FAAC 741) przed zasilaczem awaryjnym (UPS, \emph{Uninterruptible Power Supply}) szafy. Przy zaniku zasilania napędu patrol może otworzyć bramę po jego ręcznym odblokowaniu. Podtrzymanie zwykłej kontroli furtki zależy od zasilania kontrolera i zamka. W razie podejrzenia nieuprawnionego ruchu SOC sprawdza zdarzenia KD i obraz KP03 w rejonie linii L3. PTZ1 pozwala obejrzeć wybrany fragment terenu~\cite{S-GATE,S-KD}.
 
-IZ1 obejmuje obwód i komunikację po opuszczeniu terminalu (wejście 30 s, wyjście 60 s), IZ2 IT, biuro i magazyn (wejście bez zwłoki, wyjście 30 s). Uzbraja uprawniony dyżurny po sprawdzeniu pomieszczeń. KD nie uzbraja automatycznie strefy z obecnymi ludźmi. ETHM zapewnia lokalny interfejs serwisowy DLOADX; informacje dla operatora pokazuje KP-I01; nie zakontraktowano transmisji do zewnętrznego centrum ani LTE. Przy braku LAN pozostają lokalny manipulator, syrena i patrol.\cite{S-ETHM,S-LCD,S-SIREN}
+Kontrola przejazdu służy dopuszczaniu ruchu służbowego. Jeżeli furtka znajdzie się na drodze ewakuacyjnej, musi umożliwiać mechaniczne wyjście od strony ewakuacji bez karty, PIN-u, zasilania, sieci lokalnej (LAN, \emph{Local Area Network}) i analityki. Szczegóły przebiegu dróg wyjścia wymagają potwierdzenia dla terminalu i terenu.
+
+\subsection*{Sygnalizacja włamania, sabotażu i napadu}
+Czujniki otwarcia nadzorują wejścia pracownicze i chronione pomieszczenia. Czujki ruchu służą do dozoru zamkniętego zaplecza i korytarza po zakończeniu pracy, z uzbrojeniem odpowiednim do użytkowania pomieszczeń. Stale obsadzony SOC pozostaje poza takim dozorem ruchu. Ma przycisk napadowy pozwalający dyskretnie wezwać pomoc według procedury ochrony. Stan obudów i linii alarmowych podlega nadzorowi sabotażu.
+
+Przykładowa centrala SATEL VERSA 15 z manipulatorem w SOC pozwala wydzielić strefy dozoru. Alarm i jego lokalizację operator odczytuje z manipulatora, a przy zdarzeniu wybiera dostępny obraz z osobnego stanowiska VMS. Jeżeli obraz nie obejmuje miejsca zdarzenia, ustalenie sytuacji należy do patrolu. Centrala ma własne podtrzymanie. Dobór liczby czujek i bilans akumulatora zależą od ostatecznej listy chronionych punktów~\cite{S-SSWIN,S-PIR,S-LCD}.

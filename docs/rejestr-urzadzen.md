@@ -1,6 +1,6 @@
 # Rejestr urządzeń i połączeń - pakiet A
 
-Eksport z `data/design.json`, wersja `A-2026-10-24-R1`, SHA256 `3a0e29eaecfa59554c566d141468290e8ebef0ea96979d5b729f6c0f4bed4286`.
+Eksport z `data/design.json`, wersja `A-2026-10-24-R1`, SHA256 `0b7f0ad7c5745469a1ea9316177725793e87985d6c038302f385068c120d8205`.
 Nie edytować niezależnie; regeneracja: `make data`. Jednostki: m, W, A; punkty nie są pomiarem.
 
 ## Urządzenia
@@ -1308,3 +1308,4 @@ Zakup = ceil((rzut + pion + zapas montażowy) * (1 + odpad)). Fabryczne połącz
 - **S-RWSL** FAA, Runway Status Lights; runway entrance and takeoff hold lights switched automatically from surface surveillance; separate airport system, not CCTV analytics; https://www.faa.gov/air_traffic/technology/rwsl/pet; dostęp 2026-11-22.
 - **S-PXD** Axis, Pixel density based on IEC 62676-4:2025, white paper; IEC 62676-4:2025 operational requirements: Discern 80 px/m, Perceive 125 px/m, Characterize 250 px/m (person type, gait, behaviour), Validate 500 px/m, Scrutinize 1500 px/m (identity with high certainty); September 2026; https://whitepapers.axis.com/en-us/pixel-density-based-on-iec-62676-4-2025; dostęp 2026-11-22.
 - **S-GATE** FAAC 740/741 installation manual 732484 rev D; technical specifications: 741 at 230 V 50 Hz absorbed power 500 W, current 2.2 A, leaf max 900 kg, use frequency S3 40%, -20 to +55 C; manual release; https://faac.blob.core.windows.net/web/1/gate-automation/faac-sliding-gates/740-230v-sliding-gate-operator/740-741-732484-revd-en.pdf; dostęp 2026-11-22.
+- **S-ACS-LIC** Axis Camera Station Pro, instrukcja instalacji i migracji; Tabela License needs, po jednej licencji na kamerę sieciową Axis i kontroler drzwi Axis; https://help.axis.com/en-us/axis-camera-station-pro-installation-and-migration-guide#license-needs; dostęp 2026-11-23.
