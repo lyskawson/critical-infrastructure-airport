@@ -13,13 +13,15 @@ Część III (rozdz. 13–19) przeszła na plan z części II. Nowy rozdz. 13 op
 
 Rysunek `figures/fig-pk1.pdf` pokazuje wnętrze `PK1` w układzie T.
 
-## Liczby, które zmieniają się w częściach I i II
+## Liczby zaktualizowane w częściach I i II
+
+Zmiany naniesiono 1 grudnia 2026 w rozdz. 3, 6, 7, 8, 10, 11, 12 oraz na rysunkach sieci, architektury i terminalu.
 
 | Miejsce | Było | Jest (14 kamer) |
 |---|---|---|
 | Rozdz. 3, retencja | 6,048 TB z zapasem | 7,182 TB, mieści się w 8 TB (rozdz. 3 już podaje ten wariant) |
 | Rozdz. 6, warstwa czujników | dwanaście kamer | czternaście kamer |
-| Rozdz. 7, PoE N0 | 252 W, 314 W z zapasem | 273,4 W, 342 W z zapasem, 17 z 24 portów |
+| Rozdz. 7, PoE N0 | 252 W, 314 W z zapasem | 273 W, 341 W z zapasem, 17 z 24 portów |
 | Rozdz. 7, port NAS | 128 Mb/s, 160 z zapasem | 152 Mb/s, 190 z zapasem |
 | Rozdz. 7, port serwera VMS | 138 Mb/s, 173 z zapasem | 162 Mb/s, 203 z zapasem |
 | Rozdz. 12, centralny UPS | 1076 W | bez zmian, obwiednia N0 zawiera pełny budżet PoE |

@@ -1,10 +1,10 @@
 \section{Sieć i bilanse transmisji}
-\lead{Sieć ma jeden rdzeń N0 w pomieszczeniu IT. W terminalu jest gwiazdą miedzianą, a do szaf polowych SP1 i SP2 prowadzą osobne światłowody jednomodowe. Pasmo dwunastu kamer stanowi niewielką część łączy 1 Gb/s.}
+\lead{Sieć ma jeden rdzeń N0 w pomieszczeniu IT. W terminalu jest gwiazdą miedzianą, a do szaf polowych SP1 i SP2 prowadzą osobne światłowody jednomodowe. Pasmo czternastu kamer stanowi niewielką część łączy 1 Gb/s.}
 
 \fig{fig-network}{1}{Topologia sieci: rdzeń N0 w terminalu, dwa łącza światłowodowe do szaf polowych i podział ruchu na VLAN.}
 
 \subsection*{Topologia}
-Przełącznik N0 ma 24 porty PoE+ z budżetem 384 W i cztery gniazda SFP.\cite{S-SW} Zasila kamery KT01 do KT08, kontrolery KD terminalu i KP01. KP01 stoi 4 m od ściany terminalu, więc wystarcza mu ok. 35 m kabla miedzianego kat.~6A w powłoce zewnętrznej, z ogranicznikiem przepięć przy wejściu do budynku i przy kamerze.\cite{S-SPD}
+Przełącznik N0 ma 24 porty PoE+ z budżetem 384 W i cztery gniazda SFP.\cite{S-SW} Zasila kamery KT01 do KT10, kontrolery KD terminalu i KP01. KP01 stoi 4 m od ściany terminalu, więc wystarcza mu ok. 35 m kabla miedzianego kat.~6A w powłoce zewnętrznej, z ogranicznikiem przepięć przy wejściu do budynku i przy kamerze.\cite{S-SPD}
 
 SP1 przy B1 i SP2 na wschodnim końcu OG1 leżą ok. 170 m i 320 m od N0, poza zasięgiem 100 m kanału miedzianego. Każda szafa ma osobny kabel światłowodowy jednomodowy i moduły SFP 1000BASE-LX. Długości tras podaje rozdział 9. Według IEEE 802.3 łącze 1000BASE-LX na włóknie jednomodowym ma zasięg do 5 km, więc długość nie ogranicza projektu. Wielomodowe OM3 też by wystarczyło, ale włókno jednomodowe pozwala przedłużyć sieć wzdłuż dalszych odcinków ogrodzenia bez wymiany kabla. Kabel jest całkowicie dielektryczny, więc nie łączy potencjałów terminalu i szaf i nie wymaga ograniczników przepięć.
 
@@ -17,7 +17,7 @@ W szafach przykładem jest przemysłowy przełącznik AXIS T8504-R: cztery porty
 \toprule
 VLAN & Urządzenia & Dozwolona komunikacja \\
 \midrule
-10 & KT01 do KT08, KP01 do KP03, PTZ1 & strumienie i zdarzenia do serwera VMS, czas z serwera \\
+10 & KT01 do KT10, KP01 do KP03, PTZ1 & strumienie i zdarzenia do serwera VMS, czas z serwera \\
 20 & kontrolery KD, w tym B1 & zdarzenia i uprawnienia Secure Entry z serwerem VMS \\
 40 & serwer i klient VMS, NAS & zapis i odczyt nagrań, obsługa operatora \\
 99 & przełączniki N0, SP1, SP2, UPS & dostęp administratora tylko na czas serwisu \\
@@ -36,12 +36,12 @@ Przyjęto 6 Mb/s na strumień 1080p w H.265 i 2 Mb/s na strumień termowizyjny 6
 \midrule
 SP1 do N0 & KP03 i PTZ1: zapis $2\cdot6$, podgląd $2\cdot6$, KD poniżej 1 & 25 & 31 \\
 SP2 do N0 & KP02: zapis 2, podgląd 2 & 4 & 5 \\
-port NAS & zapis 12 kamer: $10\cdot6+2\cdot2=64$, odczyt 64 & 128 & 160 \\
-port serwera VMS & podgląd 64, odczyt z NAS 64, inne usługi 10 & 138 & 173 \\
+port NAS & zapis 14 kamer: $12\cdot6+2\cdot2=76$, odczyt 76 & 152 & 190 \\
+port serwera VMS & podgląd 76, odczyt z NAS 76, inne usługi 10 & 162 & 203 \\
 \bottomrule
 \end{tabularx}
 \end{center}
-Najbardziej obciążony port wykorzystuje ok. 17\% z 1 Gb/s. Analityka działa w kamerach, więc nie ma dodatkowych strumieni do serwera analityki.
+Najbardziej obciążony port wykorzystuje ok. 20\% z 1 Gb/s. Analityka działa w kamerach, więc nie ma dodatkowych strumieni do serwera analityki.
 
 \subsection*{Bilans PoE SP1}
 \begin{center}
@@ -60,7 +60,7 @@ Razem & & 87,2 & 120,0 \\
 \end{center}
 Karta KP03 podaje tylko moc maksymalną, więc przyjęto przydział klasy 4. Przydział z zapasem 25\% wynosi 150 W, poniżej budżetu 240 W. Czwarty port pozostaje wolny. KP02 w SP2 ma klasę 3 i przydział 15,4 W.\cite{S-Q6355,S-KD,S-CAM,S-Q1972}
 
-W N0 suma mocy maksymalnych ośmiu kamer terminalu, KP01 i sześciu kontrolerów KD wynosi $8\cdot10{,}7+12{,}95+6\cdot25{,}5=252$ W, a z zapasem 25\% 314 W, poniżej 384 W. Liczba kontrolerów wynika z listy drzwi w rozdziale 4. Bilans po stronie 230 V podaje rozdział 12.
+W N0 suma mocy maksymalnych dziesięciu kamer terminalu, KP01 i sześciu kontrolerów KD wynosi $10\cdot10{,}7+12{,}95+6\cdot25{,}5=273$ W, a z zapasem 25\% 341 W, poniżej 384 W. Liczba kontrolerów wynika z listy drzwi w rozdziale 4. Bilans po stronie 230 V podaje rozdział 12.
 
 \subsection*{Awarie}
 Gwiazda oznacza, że przecięcie jednego światłowodu odcina jedną szafę. VMS zgłasza utratę łączności z jej kamerami jako zdarzenie (rozdział 6), a kontroler B1 dalej wpuszcza według uprawnień zapisanych lokalnie.\cite{S-KD} Awaria N0 odcina całą sieć i zasilanie PoE w terminalu. SSP i mechaniczne wyjścia działają we wszystkich tych przypadkach. Pierścień SP1 i SP2 z drugim kablem wzdłuż OG1 jest wariantem, który usuwa skutki przecięcia jednego kabla, ale wymaga przełączników z protokołem pierścienia.

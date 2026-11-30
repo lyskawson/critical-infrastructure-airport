@@ -3,7 +3,7 @@
 \input{metadata}
 \usepackage{longtable,xurl}
 \input{generated/design-data}
-\fancyhead[R]{\small\color{teal}LOTNISKO / \ModelRevision}
+\fancyhead[R]{\small\color{teal}LOTNISKO / 2026-12-01}
 \begin{document}
 \hypersetup{pageanchor=false}
 \begin{titlepage}
@@ -17,9 +17,13 @@
 i ochrona wybranego dostępu do terenu operacyjnego\par}
 \end{center}
 \vfill
-\uczelnia\par
-\autorzy\par
-\prowadzacy\par
+{\small
+\begin{tabularx}{\linewidth}{@{}P{38mm}Y@{}}
+Uczelnia / wydział & \uczelnia\\
+Przedmiot & \przedmiot\\
+Autorzy, nr albumu & \autorzy\\
+Prowadzący & \prowadzacy\\
+\end{tabularx}\par}
 \end{titlepage}
 \hypersetup{pageanchor=true}
 \tableofcontents
