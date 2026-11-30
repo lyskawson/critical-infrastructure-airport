@@ -12,6 +12,7 @@ KT01, KT02 & Hol Z-LS & Przegląd ruchu przed kontrolą, od wejść z placu do p
 KT03--KT06 & PATH1 przy wyjściu z PK1 & Ujęcia z przodu, z tyłu i z obu boków. KT03 obsługuje regułę S2. & AXIS P3265-LVE \\
 KT07 & Hol Z-AS przy DT1 & Podgląd drzwi i strefy czasowej S1. & AXIS P3265-LVE \\
 KT08 & Hol Z-AS & Przegląd ruchu po kontroli, w tym w rejonie wyjścia na płytę. & AXIS P3265-LVE \\
+KT09, KT10 & PK1 & Stoły podania i odbiór przy linii CT oraz kontrola dodatkowa z ETD (rozdział 13). & AXIS P3265-LVE \\
 KP01, KP02 & Końce OG1 & Obserwacja termowizyjna i strefy detekcji dla S4 wzdłuż ogrodzenia. & AXIS Q1972-E, 19 mm \\
 KP03 & Droga serwisowa przy B1 & Obraz dla oceny przejazdów w kierunku linii L3 (S5). & AXIS P3265-LVE \\
 PTZ1 & Przy B1 & Zbliżenie obiektu podczas weryfikacji przez operatora SOC. & AXIS Q6355-LE \\
@@ -34,17 +35,17 @@ Detektor klasyfikuje obiekt w obrazie, a śledzenie wiąże jego położenia w k
 System zarządzania obrazem (VMS, \emph{Video Management System}) AXIS Camera Station Pro udostępnia obraz, nagrania i zdarzenia na stanowisku SOC. W scenariuszu S3 funkcja Smart search 2 filtruje nagrania po klasie obiektu, kolorze ubioru i podobieństwie wizualnym. Podobny wygląd służy do wytypowania klipów. Operator przegląda wyniki po zdarzeniu i na podstawie czasu, miejsca oraz obrazu odtwarza kolejność ujęć~\cite{S-VMS,S-SS2}.
 
 \subsection*{Zapis ciągły i retencja}
-Dla 12 kamer przyjęto siedem dni zapisu ciągłego. Zgodnie z rozdziałem 7 zapis obejmuje 10 strumieni obrazu widzialnego 1080p w H.265 po 6~Mb/s oraz dwa termowizyjne 640 $\times$ 480 po 2~Mb/s. Do objętości liczy się wyłącznie strumienie zapisu. Podgląd i odczyt obciążają łącza ujęte w osobnym bilansie pasma.
+Dla 14 kamer przyjęto siedem dni zapisu ciągłego. Zgodnie z rozdziałem 7 zapis obejmuje 12 strumieni obrazu widzialnego 1080p w H.265 po 6~Mb/s oraz dwa termowizyjne 640 $\times$ 480 po 2~Mb/s. Do objętości liczy się wyłącznie strumienie zapisu. Podgląd i odczyt obciążają łącza ujęte w osobnym bilansie pasma.
 
-Objętość $S$ to suma szybkości zapisu pomnożona przez czas i podzielona przez osiem. Dla $t=7\cdot24\cdot3600=604\,800$~s i strumienia $10\cdot6+2\cdot2=64$~Mb/s w jednostkach dziesiętnych ($1~\mathrm{TB}=10^{12}$~B) otrzymuje się
+Objętość $S$ to suma szybkości zapisu pomnożona przez czas i podzielona przez osiem. Dla $t=7\cdot24\cdot3600=604\,800$~s i strumienia $12\cdot6+2\cdot2=76$~Mb/s w jednostkach dziesiętnych ($1~\mathrm{TB}=10^{12}$~B) otrzymuje się
 \[
- S=\frac{64\cdot10^6~\mathrm{bit/s}\cdot604\,800~\mathrm{s}}{8~\mathrm{bit/B}}
- =4{,}8384~\mathrm{TB},\qquad
- S_{25\%}=1{,}25\,S=6{,}048~\mathrm{TB}.
+ S=\frac{76\cdot10^6~\mathrm{bit/s}\cdot604\,800~\mathrm{s}}{8~\mathrm{bit/B}}
+ =5{,}7456~\mathrm{TB},\qquad
+ S_{25\%}=1{,}25\,S=7{,}182~\mathrm{TB}.
 \]
 Dla tego zakresu koncepcja przewiduje przydział 8~TB pojemności użytkowej na nagrania na sieciowym magazynie danych (NAS, \emph{Network Attached Storage}), po uwzględnieniu narzutu macierzy, systemu plików i pozostałych danych. Macierz dyskowa z nadmiarowością (RAID) wspiera dostępność nagrań przy awarii dysku. Materiał z incydentu wymaga odrębnej, kontrolowanej kopii.
 
-Dwanaście kamer obejmuje terminal i teren według zestawienia. Dodatkowa kamera nad linią CT przy 6~Mb/s zwiększyłaby objętość siedmiodniowego zapisu o 0,4536~TB, czyli o 0,567~TB z rezerwą. Przy jednej lub dwóch takich kamerach potrzeba 6,615--7,182~TB. To przykłady względem wartości bazowej 6,048~TB. Liczba, profile i okres przechowywania nagrań z CT wymagają ustalenia w części III.
+Czternaście kamer obejmuje terminal, PK1 i teren według zestawienia. Dwie kamery nad linią CT (KT09, KT10) zwiększają objętość z rezerwą o 1,134~TB względem dwunastu kamer terminalu i terenu. Nagrania z PK1 mają ten sam profil i okres przechowywania co pozostałe (rozdział 17).
 
 \subsection*{Zapis przy przerwie łączności}
 P3265-LVE i Q1972-E obsługują karty microSD i zasilanie przez Ethernet (PoE) klasy 3. Q1972-E może także pracować z lokalnego zasilania 12--28~V DC. Q6355-LE ma gniazdo SD i wymaga PoE IEEE 802.3bt klasy 6. Dla PTZ1 trzeba potwierdzić zgodność portu w SP1 z tą klasą~\cite{S-CAM,S-Q1972,S-Q6355,S-T8504}.

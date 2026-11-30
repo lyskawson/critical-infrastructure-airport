@@ -16,7 +16,7 @@
   \def\dx{3.45}
   \def\dy{1.3}
 
-  \node[blk] (c1) at (0,0) {\blktext{KT01 do KT08}{terminal, obraz widzialny}};
+  \node[blk] (c1) at (0,0) {\blktext{KT01 do KT10}{terminal, obraz widzialny}};
   \node[blk] (c2) at (0,-\dy) {\blktext{KP01, KP02}{termowizja wzdłuż OG1}};
   \node[blk] (c3) at (0,-2*\dy) {\blktext{KP03, PTZ1}{B1, prowadzenie obiektu}};
   \node[blk] (c4) at (0,-3*\dy) {\blktext{Czytniki KD}{drzwi terminalu, B1}};
@@ -62,7 +62,7 @@
   \node[indep] (i1) at (0,\by) {\blktext{SSP, centrala CSP}{własne zasilanie, panel w SOC}};
   \node[indep] (i2) at (\dx,\by) {\blktext{SSWiN}{manipulator w SOC}};
   \node[indep] (i3) at (2*\dx,\by) {\blktext{Swobodne wyjście}{mechaniczne, bez sieci}};
-  \node[indep] (i4) at (3*\dx,\by) {\blktext{Stanowisko CT}{interfejs skanera, część III}};
+  \node[indep] (i4) at (3*\dx,\by) {\blktext{Stanowisko CT}{interfejs skanera, rozdz. 13}};
   \node[blk] (r4) at (4*\dx,\by) {\blktext{Operator bagażu}{decyzja w PK1}};
   \draw[link] (i1.south) -- ++(0,-0.3) -| node[linklabel,pos=0.25,below] {pożar, uszkodzenie: dwie linie nadzorowane} (i2.south);
   \draw[link] (i4) -- (r4);

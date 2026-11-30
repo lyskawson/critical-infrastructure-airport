@@ -5,7 +5,7 @@
 
 \subsection*{Warstwy}
 \begin{itemize}[noitemsep]
-  \item \textbf{Czujniki.} Dwanaście kamer: KT01 do KT08 w terminalu, KP01 i KP02 z termowizją na końcach OG1, KP03 przy B1 i PTZ1. Czytniki KD przy drzwiach terminalu i obu stronach B1 dobiera rozdział 4.
+  \item \textbf{Czujniki.} Czternaście kamer: KT01 do KT08 w terminalu, KT09 i KT10 w PK1, KP01 i KP02 z termowizją na końcach OG1, KP03 przy B1 i PTZ1. Czytniki KD przy drzwiach terminalu i obu stronach B1 dobiera rozdział 4.
   \item \textbf{Analityka w kamerze.} Object Analytics (S1, S2, S5) i Perimeter Defender (S4) działają na procesorze kamery. Do sieci trafiają metadane i zdarzenia, a nie obraz do analizy na serwerze.\cite{S-AOA,S-PD} PTZ1 przejmuje obiekt wskazany przez KP01.\cite{S-PDPTZ} Kontroler KD sam decyduje o otwarciu drzwi, także bez łączności z SOC.\cite{S-KD}
   \item \textbf{Sieć.} Rdzeń N0 w pomieszczeniu IT, gwiazda Ethernet w terminalu i światłowód SM do szaf polowych SP1 i SP2. Ruch CCTV, KD i zarządzania jest rozdzielony na VLAN (rozdział 7).
   \item \textbf{VMS i zapis.} AXIS Camera Station Pro z Secure Entry łączy obraz, zdarzenia analityki i zdarzenia KD na jednej mapie. Nagrania ciągłe i klipy zdarzeń trafiają na NAS. Smart search 2 przeszukuje nagrania na potrzeby S3.\cite{S-VMS,S-SS2}
@@ -53,5 +53,5 @@ Każde zdarzenie w VMS ma identyfikator urządzenia, czas i powiązany obraz. An
   \item \textbf{SSP.} Centrala CSP ma własne zasilanie i pętlę dozorową. Do SSWiN przekazuje dwiema liniami nadzorowanymi tylko wspólny sygnał pożaru i uszkodzenia. Dyżurny czyta adres pożaru z panelu CSP w SOC. Komputer SOC nie kasuje, nie blokuje i nie konfiguruje SSP.\cite{S-FIRE}
   \item \textbf{SSWiN.} Alarmy po godzinach pracy pokazuje manipulator w SOC z nazwą linii i strefą. Dyżurny sam wybiera kadr w VMS. Projekt nie zakłada integracji SSWiN z VMS.\cite{S-SSWIN}
   \item \textbf{Swobodne wyjście.} Drzwi na drogach ewakuacyjnych otwierają się mechanicznie od wewnątrz. Awaria sieci, VMS albo analityki nie zamyka żadnej drogi wyjścia (rozdział 5).
-  \item \textbf{Kontrola bagażu.} Operator bagażu pracuje na stanowisku CT z interfejsem producenta skanera. Projekt nie zakłada API między skanerem a VMS. SOC widzi PK1 w obrazie kamer, a o zdarzeniu w kontroli dowiaduje się telefonicznie lub przez radio. Brak integracji nie odbiera operatorowi lokalnego interfejsu (część III).
+  \item \textbf{Kontrola bagażu.} Operator bagażu pracuje na stanowisku CT z interfejsem producenta skanera. Projekt nie zakłada API między skanerem a VMS. SOC widzi PK1 w obrazie kamer, a o zdarzeniu w kontroli dowiaduje się telefonicznie lub przez radio. Brak integracji nie odbiera operatorowi lokalnego interfejsu (rozdział 13).
 \end{itemize}
