@@ -1,5 +1,5 @@
 \section{Zasilanie i bilans mocy}
-\lead{Terminal ma jeden centralny UPS dla rdzenia sieci, zapisu i SOC. Szafy polowe SP1 i SP2 mają własne obwody 230 V z rozdzielnicy przy N0 i lokalne UPS na szynie DIN. Rozdział podaje moc do pokrycia, a czas podtrzymania liczy rozdział 13.}
+\lead{Terminal ma jeden centralny UPS dla rdzenia sieci, zapisu i SOC. Szafy polowe SP1 i SP2 mają własne obwody 230 V z rozdzielnicy przy N0 i lokalne UPS na szynie DIN. Rozdział podaje moc do pokrycia, a czas podtrzymania liczy rozdział 14.}
 
 \fig{fig-chart-power}{0.9}{Bilans mocy: obwiednia AC centralnego UPS oraz obciążenie zasilaczy 48 V w szafach polowych z zapasem 25\%.}
 
@@ -23,7 +23,7 @@ Razem & 861,1 & z zapasem 25\%: 1076 W \\
 \end{center}
 Obwiednia N0 zakłada pełny budżet PoE 384 W, a suma mocy maksymalnych odbiorników PoE z rozdziału 7 wynosi 252 W. Różnica 132 W zostaje jako rezerwa na dodatkowe urządzenia PoE. Sprawności zasilaczy NAS, komputera i zapory są granicami przyjętymi w projekcie, a nie wartościami z kart. Monitory policzono mocą maksymalną, a nie typową.\cite{S-SW,S-NAS,S-PC,S-MON,S-FW}
 
-UPS dobrany w rozdziale 13 musi mieć moc wyjściową co najmniej 1076 W. Nie ma osobnego serwera analityki, bo analityka działa w kamerach (rozdział 6). SSP i SSWiN mają własne zasilacze z akumulatorami i nie są odbiorami UPS.\cite{S-FIRE,S-SSWIN}
+UPS dobrany w rozdziale 14 musi mieć moc wyjściową co najmniej 1076 W. Nie ma osobnego serwera analityki, bo analityka działa w kamerach (rozdział 6). SSP i SSWiN mają własne zasilacze z akumulatorami i nie są odbiorami UPS.\cite{S-FIRE,S-SSWIN}
 
 \subsection*{Szafy polowe}
 Przełącznik T8504-R pracuje z napięcia od 48 do 57 V DC. Zasila go zasilacz DIN PS56 240 W, a zasilacz pracuje z lokalnego UPS na szynie DIN.\cite{S-T8504} Karta przełącznika nie podaje poboru własnego, więc przyjęto 20 W. Odbiory PoE liczy się według przydziału portów z rozdziału 7.\cite{OWN}

@@ -1,0 +1,41 @@
+\section{Ochrona danych i cyberbezpieczeństwo}
+\lead{Projekt przetwarza obraz pasażerów i pracowników, zdarzenia KD oraz dane kontroli bagażu. Żadna funkcja nie identyfikuje osób biometrycznie. Każdy rodzaj danych ma swój cel, miejsce przechowywania i termin usunięcia.}
+
+\subsection*{Podstawa i ocena skutków}
+Przed uruchomieniem administrator określa podstawę przetwarzania według art.~6 RODO, przygotowuje informację według art.~13 i oznakowuje strefy z kamerami. Skala, stały charakter i obserwacja miejsc publicznych przemawiają za oceną skutków dla ochrony danych (DPIA) według art.~35.\cite{L-GDPR} Ocena obejmuje w szczególności:
+\begin{itemize}[noitemsep]
+  \item \textbf{Smart search 2 (S3).} Wyszukiwanie po kolorze ubrania i podobieństwie wyglądu działa na nagraniach i nie używa biometrii. Pozwala jednak odtworzyć drogę osoby przez terminal, więc korzystają z niego tylko uprawnieni operatorzy, w konkretnym zdarzeniu, a każde zapytanie trafia do dziennika.\cite{S-SS2}
+  \item \textbf{Termowizja KP01 i KP02.} Obraz pokazuje sylwetkę na tle ogrodzenia i nie pozwala rozpoznać osoby (rozdział 11). Rozpoznanie zapewnia dopiero PTZ1 w świetle widzialnym, sterowany po alarmie.
+  \item \textbf{KP03 i PTZ1 przy B1.} Obraz obejmuje kierowców i pracowników przejeżdżających przez bramę. Dla pracowników obowiązuje art.~22$^2$ Kodeksu pracy: określony cel monitoringu, informowanie pracowników i ograniczenia dla pomieszczeń sanitarnych, szatni i stołówek.\cite{L-KP}
+  \item \textbf{KT09 i KT10 w PK1.} Kamery widzą otwierany bagaż i rzeczy osobiste. Maska zakrywa monitor operatora CT. Nagranie służy wyjaśnieniu zdarzeń w kontroli, a nie ocenie pracy kontrolerów.
+\end{itemize}
+Nie ma kamer w toaletach, pomieszczeniach socjalnych ani skierowanych na stanowiska pracy SOC. Nie projektuje się rozpoznawania twarzy, emocji ani śledzenia osoby na żywo między kamerami (rozdział 10). Karta z PIN-em zamiast biometrii w KD ogranicza dane szczególnej kategorii.
+
+\subsection*{Retencja}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}P{3.6cm}P{3.6cm}Y@{}}
+\toprule
+Dane & Miejsce & Termin \\
+\midrule
+Nagrania ciągłe 14 kamer & NAS & 7 dni, nadpisywanie \\
+Materiał z incydentu & kopia eksportu z sumą kontrolną & do zamknięcia sprawy, osobny cel \\
+Zdarzenia KD i VMS & serwer VMS & 90 dni, założenie własne \\
+Obrazy skanera CT & skaner, według ustawień producenta & ustala nadzór lotniska \\
+Wyniki ETD & pamięć ETD, do 250\,000 próbek & ustala nadzór lotniska \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Siedem dni wynika z przyjętego czasu zgłaszania incydentów i bilansu zapisu, a nie z jednego przepisu. Administrator uzasadnia każdy termin. Obrazy ze skanera i wyniki ETD nie trafiają do VMS ani na NAS.\cite{S-ETD}
+
+\subsection*{Sieć i urządzenia}
+\begin{itemize}[noitemsep]
+  \item Każda osoba ma własne konto. Role rozdzielają podgląd, wyszukiwanie, eksport, nadawanie kart i administrację.
+  \item VLAN rozdzielają ruch, a zapora przepuszcza tylko opisane usługi (rozdział 7). Sam VLAN nie zapewnia poufności, dlatego tam, gdzie urządzenia to obsługują, stosuje się HTTPS, SMB3 i OSDP Secure Channel.\cite{S-VMS,S-READER,S-FW}
+  \item Kamery na masztach przy OG1 i B1 mają port sieciowy dostępny z zewnątrz budynku. Nieużywane porty T8504-R są wyłączone, a port kamery przyjmuje tylko jej adres. Utrata łącza kamery jest zdarzeniem w VMS (rozdział 6). Szafy polowe są zamknięte na klucz.
+  \item Sieć nie ma dostępu z Internetu. UPnP, P2P i usługi chmurowe są wyłączone. Dostęp administracyjny jest czasowy i rejestrowany.
+  \item Skaner CT i ETD nie są w sieci CCTV. Producent skanera opisuje utwardzony system, zaporę na urządzeniu, kontrolę integralności plików, szyfrowanie danych i osobne certyfikaty dostępu serwisu. Serwis łączy się tylko lokalnie lub w oknie zatwierdzonym przez administratora.\cite{S-CT}
+\end{itemize}
+
+\subsection*{Konfiguracja i aktualizacje}
+Kopia konfiguracji powstaje po każdej zatwierdzonej zmianie i leży na szyfrowanym nośniku poza NAS z nagraniami. Hasła i klucze nie trafiają do repozytorium projektu. Aktualizację kamer, kontrolerów i VMS poprzedza próba zgodności i możliwość powrotu do poprzedniej wersji. Zmiana reguły analityki S1 do S5 wymaga ponownej oceny według rozdziału 11. Oprogramowania SSP nie zmienia się z konta administratora IT.

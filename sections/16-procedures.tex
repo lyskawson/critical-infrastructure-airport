@@ -1,0 +1,60 @@
+\section{Procedury reakcji i przywrócenia}
+\lead{Każda procedura podaje wyzwalacz, osoby odpowiedzialne, działania i warunek przywrócenia. Role są te same co w rozdziale 6: operator SOC, patrol, służba operacyjna lotniska, kierownik zmiany PK1 z operatorami kontroli bagażu i administrator systemów.}
+
+\subsection*{Pożar lub uruchomienie ROP}
+\textbf{Wyzwalacz:} dowolny alarm centrali SSP. \textbf{Odpowiedzialni:} dyżurny SOC, patrol, kierownik zmiany PK1.
+
+SSP alarmuje bez oczekiwania na obraz. Dyżurny odczytuje adres z panelu CSP, wzywa pomoc pod numerem 112 i uruchamia ewakuację. Patrol prowadzi ewakuację i udostępnia dojazd. Kierownik zmiany PK1 wstrzymuje podawanie tac i kieruje podróżnych do wyjść. Podróżni z holu Z-AS nie wracają przez PK1, tylko wychodzą drogami ewakuacji tej strefy. Bagaż w tunelu i na stołach zostaje na miejscu. Przyczyny nie potwierdza się obrazem z kamer przed reakcją.
+
+\textbf{Przywrócenie:} po zgodzie kierującego działaniami, usunięciu przyczyny i sprawdzeniu sterowań. ROP kasuje się kluczem, a CSP lokalnie. Komputer SOC nie kasuje alarmu pożarowego. Przed ponownym otwarciem PK1 cały bagaż pozostawiony w strefie przechodzi kontrolę od nowa.\cite{S-FIRE-USER}
+
+\subsection*{Naruszenie OG1 (S4) i ruch przez B1 (S5)}
+\textbf{Wyzwalacz:} alarm L2 z KP01 lub KP02 albo zdarzenie L3 z KP03. \textbf{Odpowiedzialni:} operator SOC, patrol, służba operacyjna.
+
+Przebieg obsługi S4 pokazuje rysunek torów w rozdziale 11: VMS pokazuje miejsce na mapie, PTZ1 prowadzi obiekt, operator potwierdza go w ciągu 60 s i wysyła patrol. Przy S5 operator porównuje obraz KP03 z wpisem KD z czytnika B1. Jeżeli obiekt zmierza ku L3 albo przejazd nie miał uprawnienia, operator powiadamia służbę operacyjną, która sama decyduje o ruchu w Z-OP. Patrol nie zatrzymuje ruchu statków powietrznych.
+
+\textbf{Przywrócenie:} po sprawdzeniu terenu przez patrol i zapisaniu zdarzenia. Uszkodzone ogrodzenie lub brama pozostaje pod dozorem patrolu do naprawy. Fałszywy alarm z jasną przyczyną (zwierzę, pogoda) trafia do rejestru strojenia scenariusza.
+
+\subsection*{Zdarzenia w terminalu (S1, S2)}
+\textbf{Wyzwalacz:} pozostawanie ponad 120 s przy DT1 albo ruch pod prąd przez PATH1. \textbf{Odpowiedzialni:} operator SOC, kierownik zmiany PK1.
+
+Przy S1 operator ogląda kadr KT07 i ostatnie wpisy KD z DT1. W razie wątpliwości kieruje patrol. Przy S2 powiadamia kierownika zmiany PK1, który decyduje, czy osoba wraca do ponownej kontroli. Personel PK1 przechodzący pod prąd nie jest zwolniony z oceny obrazu. \textbf{Przywrócenie:} zamknięcie zdarzenia w VMS z opisem oceny.
+
+\subsection*{Alarm w kontroli bagażu}
+\textbf{Wyzwalacz:} alarm skanera CT, którego operator nie wyjaśnia na obrazie, albo wynik ETD. \textbf{Odpowiedzialni:} operator CT, kontroler kontroli dodatkowej, kierownik zmiany PK1.
+
+Operator kieruje tacę do kontroli dodatkowej. Kontroler sprawdza bagaż w obecności właściciela i w razie potrzeby pobiera próbkę do ETD. Jeżeli sprawdzenie wyjaśnia alarm, podróżny wychodzi PATH1. Jeżeli nie wyjaśnia albo ETD potwierdza ślad, kontroler nie dotyka dalej przedmiotu, zatrzymuje bagaż i wzywa kierownika zmiany. Kierownik zgłasza zdarzenie do SOC, a SOC oznacza nagranie KT09 i KT10, kieruje patrol i powiadamia właściwe służby według procedury lotniska. Przy podejrzeniu materiału wybuchowego kierownik wstrzymuje linię i oddala ludzi od stołu.
+
+\textbf{Przywrócenie:} po decyzji właściwych służb, oczyszczeniu stołu i próbie ETD wzorcem kontrolnym. Wynik ETD i opis zdarzenia trafiają do rejestru PK1.\cite{S-ETD}
+
+\subsection*{Pozostawiony bagaż i wyszukiwanie osoby (S3)}
+\textbf{Wyzwalacz:} zgłoszenie pozostawionego bagażu lub prośba służb o odtworzenie drogi osoby. \textbf{Odpowiedzialni:} operator SOC, patrol.
+
+Patrol zabezpiecza miejsce i nie przenosi bagażu. Operator ustala czas pozostawienia na nagraniu, zaznacza osobę i wyszukuje ją w nagraniach KT01 do KT10 przez Smart search 2. Każdy wynik weryfikuje ręcznie, bo podobny wygląd nie potwierdza tożsamości. \textbf{Przywrócenie:} po decyzji o bagażu. Potwierdzone klipy eksportuje uprawniona osoba według zasad na końcu rozdziału.\cite{S-SS2}
+
+\subsection*{Włamanie, napad, sabotaż i KD}
+\textbf{Wyzwalacz:} alarm SSWiN, przycisk napadowy, sabotaż kamery lub obudowy, wymuszone lub zbyt długo otwarte przejście, zgubiona karta. \textbf{Odpowiedzialni:} dyżurny SOC, patrol, administrator KD.
+
+Dyżurny odczytuje linię z manipulatora, wybiera kamerę i kieruje patrol bez narażania go na bezpośredni kontakt z napastnikiem. W razie potrzeby wzywa służby. Brak obrazu nie oznacza fałszywego alarmu. Po zgłoszeniu utraty karty administrator unieważnia ją i sprawdza, że zmiana dotarła do wszystkich siedmiu kontrolerów, także B1. Kontroler bez łączności wymaga lokalnej aktualizacji albo dozoru patrolu.
+
+\textbf{Przywrócenie:} po fizycznym sprawdzeniu przejścia, naprawie i próbie sabotażu. Dla karty: próba odmowy zgubionej karty, akceptacji właściwej karty z PIN-em i swobodnego wyjścia. Blokowanie wyjść nie jest sposobem reagowania na zgubioną kartę.
+
+\subsection*{Zanik zasilania}
+\textbf{Wyzwalacz:} komunikat UPS, UPS DIN lub centrali o utracie sieci. \textbf{Odpowiedzialni:} dyżurny SOC, kierownik zmiany PK1, serwis elektryczny.
+
+Dyżurny zapisuje czas zaniku i sprawdza, które systemy pracują z rezerwy (rozdział 14). Kierownik PK1 wstrzymuje podawanie tac i zatrzymuje podróżnych przed kontrolą. Nikt nie przechodzi do Z-AS bez zakończonej kontroli. ETD kończy rozpoczęte sprawdzenia na baterii. Patrol przejmuje B1 i odblokowuje napęd ręcznie, gdy trzeba przepuścić pojazd. Jeżeli po 20 min nie ma prognozy powrotu sieci, dyżurny zabezpiecza nagrania i rozpoczyna kontrolowane wyłączenie NAS i komputera SOC, najpóźniej przy alarmie niskiej baterii. Po wyłączeniu PoE dozór terminalu prowadzi patrol, a wyjścia pozostają mechaniczne.
+
+\textbf{Przywrócenie:} stabilna sieć, naładowane baterie, próba zapisu, uprawnień KD i central. Skaner CT przechodzi test startowy według instrukcji producenta, a tace z tunelu są badane ponownie. Po zadziałaniu wyłącznika pożarowego UPS uruchamia się lokalnie po zgodzie kierującego działaniami.
+
+\subsection*{Utrata sieci, VMS, NAS lub łącza szafy}
+\textbf{Wyzwalacz:} zdarzenie utraty urządzenia, przerwa zapisu, brak obrazu z SP1 lub SP2. \textbf{Odpowiedzialni:} administrator IT, dyżurny SOC.
+
+Kamery z zachowanym PoE zapisują na karty SD, a kontrolery KD pracują lokalnie. Dyżurny korzysta z paneli SSP i SSWiN. Przy przecięciu światłowodu do szafy patrol obserwuje odcinek OG1 bez obrazu. Awaria N0 odcina także PoE w terminalu, więc wtedy nie ma bufora SD. Skaner CT i ETD działają, bo nie są w sieci CCTV. \textbf{Przywrócenie:} kontrola łączy, czasu i strumieni, odzyskanie luk z kart SD i próba odtworzenia nagrań z NAS. Świecący port nie wystarcza do odwołania zastępczego dozoru.
+
+\subsection*{Cyberincydent i awaria analityki}
+\textbf{Wyzwalacz:} nieznane konto, zmiana konfiguracji, nietypowy ruch w sieci albo seria fałszywych zdarzeń jednego scenariusza. \textbf{Odpowiedzialni:} administrator z dyżurnym SOC.
+
+Administrator izoluje dany segment, zachowuje dzienniki i konfigurację. Wyłącza tylko scenariusz, który obciąża operatora, na przykład S4 na KP02 we mgle, a pozostałe scenariusze S1 do S5 działają dalej. Na czas wyłączenia dyżurny wyznacza zastępczy dozór tego miejsca. Odcięcie sieci nie dotyczy SSP ani mechanicznych wyjść. \textbf{Przywrócenie:} ustalona przyczyna, zatwierdzona konfiguracja, zmiana haseł i kluczy po podejrzeniu ujawnienia, sprawdzenie ról. Scenariusz wraca po ponownej ocenie na nagraniach według kryteriów z rozdziału 11.
+
+\subsection*{Zapis i materiał dowodowy}
+Każdy wpis incydentu zawiera czas, identyfikator urządzenia lub scenariusza, działania, osobę odpowiedzialną i warunek zamknięcia. Materiał dowodowy eksportuje uprawniona osoba z sumą kontrolną, na przykład SHA-256. Kopia ma własny cel i termin usunięcia (rozdział 17).

@@ -1,6 +1,6 @@
 # Rejestr urządzeń i połączeń - pakiet A
 
-Eksport z `data/design.json`, wersja `A-2026-10-24-R1`, SHA256 `0b7f0ad7c5745469a1ea9316177725793e87985d6c038302f385068c120d8205`.
+Eksport z `data/design.json`, wersja `A-2026-10-24-R1`, SHA256 `d78762530330c5410f55eb3e87b7ae166a7763fe1d3e74068d72ae57192f10f6`.
 Nie edytować niezależnie; regeneracja: `make data`. Jednostki: m, W, A; punkty nie są pomiarem.
 
 ## Urządzenia
@@ -788,9 +788,9 @@ Zakup = ceil((rzut + pion + zapas montażowy) * (1 + odpad)). Fabryczne połącz
         "camera": "C05",
         "minimum_ppm": 80,
         "visible": true,
-        "max_abs_x": 0.7653690630534241,
-        "max_abs_y": 0.20726411084641733,
-        "min_ppm": 146.94273644640356,
+        "max_abs_x": 0.7653690630534243,
+        "max_abs_y": 0.20726411084641727,
+        "min_ppm": 146.9427364464039,
         "min_radius_m": 9.7082439194738,
         "max_radius_m": 9.962429422585638,
         "samples": 6
@@ -800,10 +800,10 @@ Zakup = ceil((rzut + pion + zapas montażowy) * (1 + odpad)). Fabryczne połącz
         "camera": "C05",
         "minimum_ppm": 80,
         "visible": true,
-        "max_abs_x": 0.11146458037300215,
+        "max_abs_x": 0.11146458037300236,
         "max_abs_y": 0.2640476066422455,
         "min_ppm": 80.80376191709567,
-        "min_radius_m": 11.800423721205947,
+        "min_radius_m": 11.800423721205945,
         "max_radius_m": 12.419742348374221,
         "samples": 6
       },
@@ -813,10 +813,10 @@ Zakup = ceil((rzut + pion + zapas montażowy) * (1 + odpad)). Fabryczne połącz
         "minimum_ppm": 100,
         "visible": true,
         "max_abs_x": 0.5842011053328537,
-        "max_abs_y": 0.875895688806359,
+        "max_abs_y": 0.8758956888063589,
         "min_ppm": 116.59687871992243,
         "min_radius_m": 10.0,
-        "max_radius_m": 10.770329614269007,
+        "max_radius_m": 10.77032961426901,
         "samples": 6
       }
     ],
@@ -839,8 +839,8 @@ Zakup = ceil((rzut + pion + zapas montażowy) * (1 + odpad)). Fabryczne połącz
         "max_abs_x": 0.7341788055374832,
         "max_abs_y": 0.8370362899606093,
         "min_ppm": 309.14206097741663,
-        "min_radius_m": 2.716615541441224,
-        "max_radius_m": 6.859300255857005,
+        "min_radius_m": 2.7166155414412243,
+        "max_radius_m": 6.859300255857004,
         "samples": 576
       },
       {
@@ -868,13 +868,13 @@ Zakup = ceil((rzut + pion + zapas montażowy) * (1 + odpad)). Fabryczne połącz
     ],
     "ai_roi": {
       "visible": true,
-      "max_abs_x": 0.7729250212570143,
+      "max_abs_x": 0.7729250212570145,
       "max_abs_y": 0.9059606578577736,
       "min_ppm": 143.93004813736314,
       "min_radius_m": 3.1999999999999993,
-      "max_radius_m": 8.765842800324451,
+      "max_radius_m": 8.76584280032445,
       "samples": 2040,
-      "min_person_height_px": 212.25986069853866
+      "min_person_height_px": 212.2598606985387
     },
     "ai_line": {
       "visible": true,
@@ -973,16 +973,16 @@ Zakup = ceil((rzut + pion + zapas montażowy) * (1 + odpad)). Fabryczne połącz
       "connections": 23
     },
     "AC": {
-      "plan_m": 50.96997688750552,
+      "plan_m": 50.969976887505524,
       "vertical_m": 25.300000000000004,
-      "installed_m": 79.76997688750552,
+      "installed_m": 79.76997688750554,
       "purchase_m": 92,
       "connections": 7
     },
     "AC-UPS": {
-      "plan_m": 8.16333076527839,
+      "plan_m": 8.163330765278392,
       "vertical_m": 3.6000000000000005,
-      "installed_m": 12.26333076527839,
+      "installed_m": 12.263330765278393,
       "purchase_m": 14,
       "connections": 1
     },
@@ -1001,7 +1001,7 @@ Zakup = ceil((rzut + pion + zapas montażowy) * (1 + odpad)). Fabryczne połącz
       "connections": 2
     },
     "USB": {
-      "plan_m": 11.16333076527839,
+      "plan_m": 11.163330765278392,
       "vertical_m": 4.300000000000001,
       "installed_m": 16.463330765278393,
       "purchase_m": 17,
@@ -1044,7 +1044,7 @@ Zakup = ceil((rzut + pion + zapas montażowy) * (1 + odpad)). Fabryczne połącz
     }
   },
   "cable_purchase_m": 1882,
-  "cable_installed_m": 1666.8429136943769,
+  "cable_installed_m": 1666.8429136943766,
   "link_lengths": {
     "NET-C01": 21.963330765278393,
     "NET-C02": 29.963330765278393,
@@ -1055,14 +1055,14 @@ Zakup = ceil((rzut + pion + zapas montażowy) * (1 + odpad)). Fabryczne połącz
     "NET-KD-01": 30.063330765278394,
     "NET-KD-02": 21.76333076527839,
     "NET-KD-03": 17.163330765278396,
-    "NET-KD-04": 12.163330765278394,
+    "NET-KD-04": 12.163330765278396,
     "NET-NAS-0": 8.826661530556782,
-    "NET-SOC-0": 16.06333076527839,
+    "NET-SOC-0": 16.063330765278394,
     "NET-FW-0": 8.226661530556783,
     "NET-IP-I01": 10.863330765278391,
     "NET-C07": 59.26333076527839,
     "NET-C08": 86.2633307652784,
-    "NET-KD-05": 5.526661530556781
+    "NET-KD-05": 5.526661530556782
   },
   "max_copper_channel_m": 91.2633307652784,
   "voltage_checks": [
@@ -1211,9 +1211,9 @@ Zakup = ceil((rzut + pion + zapas montażowy) * (1 + odpad)). Fabryczne połącz
       "required_v": 11.4
     }
   ],
-  "poe_pd_w": 213.1,
-  "poe_pse_w": 273.2,
-  "poe_with_margin_w": 341.5,
+  "poe_pd_w": 213.10000000000002,
+  "poe_pse_w": 273.20000000000005,
+  "poe_with_margin_w": 341.50000000000006,
   "ups_load_w": 861.1,
   "ups_design_w": 1076.375,
   "ups_curve_point": [
@@ -1225,10 +1225,10 @@ Zakup = ceil((rzut + pion + zapas montażowy) * (1 + odpad)). Fabryczne połącz
   "storage_required_tb": 4.536,
   "storage_available_tb": 14.4,
   "sd_hours": 37.92592592592593,
-  "loop_standby_a": 0.00801,
+  "loop_standby_a": 0.008010000000000003,
   "loop_alarm_a": 0.04105,
-  "loop_length_m": 244.0,
-  "loop_resistance_ohm": 13.980170201192088,
+  "loop_length_m": 243.9999999999999,
+  "loop_resistance_ohm": 13.980170201192081,
   "loop_far_voltage_v": 19.826114013241064,
   "banks": [
     {
@@ -1243,7 +1243,7 @@ Zakup = ceil((rzut + pion + zapas montażowy) * (1 + odpad)). Fabryczne połącz
     {
       "id": "BANK-I",
       "standby_a": 0.32500000000000007,
-      "alarm_a": 0.5800000000000001,
+      "alarm_a": 0.5800000000000002,
       "required_ah": 9.931250000000002,
       "selected_ah": 17,
       "charge_a": 0.35,
@@ -1251,7 +1251,7 @@ Zakup = ceil((rzut + pion + zapas montażowy) * (1 + odpad)). Fabryczne połącz
     }
   ],
   "fire_supply_with_charge_a": 1.1684166666666667,
-  "intrusion_supply_with_charge_a": 0.93,
+  "intrusion_supply_with_charge_a": 0.9300000000000002,
   "network_mbps": 192.5,
   "fire_standby_battery_a": 0.2428857142857143,
   "fire_alarm_battery_a": 0.4372857142857143,
@@ -1309,3 +1309,6 @@ Zakup = ceil((rzut + pion + zapas montażowy) * (1 + odpad)). Fabryczne połącz
 - **S-PXD** Axis, Pixel density based on IEC 62676-4:2025, white paper; IEC 62676-4:2025 operational requirements: Discern 80 px/m, Perceive 125 px/m, Characterize 250 px/m (person type, gait, behaviour), Validate 500 px/m, Scrutinize 1500 px/m (identity with high certainty); September 2026; https://whitepapers.axis.com/en-us/pixel-density-based-on-iec-62676-4-2025; dostęp 2026-11-22.
 - **S-GATE** FAAC 740/741 installation manual 732484 rev D; technical specifications: 741 at 230 V 50 Hz absorbed power 500 W, current 2.2 A, leaf max 900 kg, use frequency S3 40%, -20 to +55 C; manual release; https://faac.blob.core.windows.net/web/1/gate-automation/faac-sliding-gates/740-230v-sliding-gate-operator/740-741-732484-revd-en.pdf; dostęp 2026-11-22.
 - **S-ACS-LIC** Axis Camera Station Pro, instrukcja instalacji i migracji; Tabela License needs, po jednej licencji na kamerę sieciową Axis i kontroler drzwi Axis; https://help.axis.com/en-us/axis-camera-station-pro-installation-and-migration-guide#license-needs; dostęp 2026-11-23.
+- **S-CT** Smiths Detection, HI-SCAN 6040 CTiX, product highlight; p1: 3D X-ray images in real time, automatic explosives detection, optional iCMORE, belt 0.2 m/s, no removal of electronics and liquids with ECAC EDS CB C3; p2: single-phase 120/230 V, 2.8 kVA, integration with Checkpoint.Evoplus, centralised screening; p3: ECAC EDS CB C3, OS hardening, host-based firewall, TripWire integrity monitoring, encryption, technician certificates; https://www.smithsdetection.com/media/m5imgzeg/hi-scan-6040-ctix.pdf; dostęp 2026-11-30.
+- **S-CTWEB** Smiths Detection, HI-SCAN 6040 CTiX, product page; Technical Specification: tunnel 620 x 420 mm, dimensions 3300 x 1670 x 1670 mm, weight approx. 2450 kg; https://www.smithsdetection.com/products/hi-scan-6040-ctix/; dostęp 2026-11-30.
+- **S-ETD** Smiths Detection, IONSCAN 600, technical information 95595158; p1: non-radioactive IMS source, no nuclear licensing, single-use swabs, hot-swappable batteries; p2: analysis 6.5 to 10 s, warm-up under 10 min, battery 1 h full operation, Ethernet and 4 USB, storage 250000 samples, 100 to 240 V AC, -10 to +50 C, substances depend on detector version and regulator; https://www.smithsdetection.com/media/jczfzvkd/ionscan600-datasheet.pdf; dostęp 2026-11-30.

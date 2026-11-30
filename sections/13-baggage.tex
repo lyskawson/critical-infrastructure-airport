@@ -1,0 +1,98 @@
+\section{Kontrola bagażu podręcznego}
+\lead{PK1 ma jedną linię tomografii komputerowej (CT) i dwa stoły kontroli dodatkowej z detektorem śladów materiałów wybuchowych (ETD). O każdej tacy decyduje operator kontroli bagażu na stanowisku producenta skanera. SOC widzi PK1 tylko w obrazie kamer.}
+
+\fig{fig-pk1}{1}{Wnętrze PK1: obieg tacy przez linię CT, droga podróżnego przed kontrolą i po niej, kontrola dodatkowa z ETD oraz kamery KT09 i KT10. Współrzędne w układzie T (rozdział 8).}
+
+\subsection*{Obieg bagażu}
+\begin{enumerate}[noitemsep]
+  \item \textbf{Podanie.} Podróżny wchodzi z holu Z-LS i wkłada bagaż oraz okrycie do tac na stołach podania. Taca jedzie taśmą do skanera.
+  \item \textbf{Badanie.} Skaner wykonuje obraz 3D. Algorytm wykrywania materiałów wybuchowych oznacza podejrzany obszar, a opcjonalny iCMORE wskazuje przedmioty zabronione, na przykład broń.\cite{S-CT}
+  \item \textbf{Decyzja.} Operator ocenia obraz i zwalnia tacę albo kieruje ją do sprawdzenia.
+  \item \textbf{Odbiór.} Zwolniona taca trafia na odbiór. Podróżny zabiera bagaż i wychodzi przejściem PATH1 do holu Z-AS.
+  \item \textbf{Kontrola dodatkowa.} Kontroler przenosi wskazany bagaż na stół i otwiera go w obecności właściciela. Sprawdza miejsce wskazane na obrazie i w razie potrzeby pobiera próbkę wymazówką do ETD. Po wyjaśnieniu podróżny wychodzi tym samym przejściem PATH1.
+\end{enumerate}
+Podróżny i jego bagaż rozdzielają się przy stołach podania i spotykają dopiero na odbiorze albo przy stole kontroli dodatkowej. Nic, co przeszło kontrolę, nie wraca do części przed kontrolą. Kontrolę osoby (bramka do wykrywania metali lub skaner osobowy) zaznaczono orientacyjnie. Nie należy do tego opracowania.
+
+\subsection*{RTG czy CT}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}P{3.0cm}YY@{}}
+\toprule
+Cecha & Klasyczne RTG & CT, przykład HI-SCAN 6040 CTiX \\
+\midrule
+Obraz & płaski, z jednego lub dwóch kierunków & trójwymiarowy, w czasie rzeczywistym \\
+Elektronika i płyny & zwykle wyjmowane do osobnej tacy & producent podaje, że przy zatwierdzeniu ECAC EDS CB C3 nie trzeba ich wyjmować \\
+Wykrywanie automatyczne & zależne od modelu & materiały wybuchowe, opcjonalnie iCMORE dla przedmiotów zabronionych \\
+Instalacja & mniejsze urządzenie, mniejszy pobór & 3,3 $\times$ 1,67 m, ok. 2450 kg, zasilanie 1-fazowe 230 V, 2,8 kVA \\
+Taśma i tunel & zależne od modelu & 0,2 m/s, tunel 620 $\times$ 420 mm \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Wybrano CT. Mniej rzeczy wyjętych z bagażu to mniej tac i krótsze rozpakowywanie, a obraz 3D ogranicza liczbę otwieranych bagaży. Ceną jest złożoność. Masa ok. 2,5 t wymaga sprawdzenia nośności posadzki, skaner potrzebuje własnego obwodu zasilania (rozdział 14), serwisu producenta i szkolenia operatorów z oceny obrazu 3D. To, czy dany podróżny może zostawić płyny w bagażu, ustalają aktualne przepisy i nadzór lotniska, a nie karta urządzenia.\cite{S-CT,S-CTWEB}
+
+\subsection*{Trzy metody, trzy pytania}
+\begin{itemize}[noitemsep]
+  \item \textbf{Obrazowanie CT} pokazuje kształt i gęstość przedmiotów. Na pytanie, co jest w bagażu, odpowiada operator.
+  \item \textbf{Algorytmy w skanerze} wskazują obszar podejrzany o materiał wybuchowy lub przedmiot z listy kategorii. Nie zwalniają tacy i nie zatrzymują jej same. Oznaczają miejsce do oceny.
+  \item \textbf{ETD} analizuje cząstki zebrane wymazówką z powierzchni bagażu lub rąk metodą spektrometrii ruchliwości jonów (IMS). Wynik daje po 6,5 do 10 s i dotyczy tylko substancji z zaprogramowanej listy materiałów wybuchowych i narkotyków. Nie mówi, co jest w środku walizki, i nie zastępuje jej otwarcia. Źródło jonizacji nie jest promieniotwórcze, więc urządzenie nie wymaga zezwolenia dozoru jądrowego.\cite{S-ETD}
+\end{itemize}
+Kamery KT09 i KT10 nie analizują substancji ani zawartości bagażu. Rejestrują, kto podał tacę, kto ją odebrał i jak przebiegła kontrola dodatkowa.
+
+\subsection*{Przepustowość}
+Obliczenie pokazuje, który element PK1 ogranicza ruch. Wszystkie wartości poza prędkością taśmy i czasem analizy ETD są założeniami własnymi do sprawdzenia przy odbiorze.\cite{OWN,S-CT,S-ETD}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lrY@{}}
+\toprule
+Wielkość & Wartość & Podstawa \\
+\midrule
+Natężenie szczytowe $N$ & 200 pasażerów/h & założenie dla portu regionalnego \\
+Tace na pasażera $k$ & 1,5 & założenie \\
+Odstęp tac na taśmie $a$ & 1,0 m & założenie \\
+Czas decyzji operatora $t_o$ & 6 s na tacę & założenie, średnia \\
+Udział tac do sprawdzenia $p$ & 0,10 & założenie \\
+Czas kontroli dodatkowej $t_k$ & 180 s na bagaż & założenie, w tym analiza ETD do 10 s \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\[
+\lambda = kN = 300\ \mathrm{tac/h},
+\]
+\[
+C_{\text{taśma}} = \frac{3600\,v}{a} = \frac{3600\cdot0{,}2}{1{,}0} = 720\ \mathrm{tac/h},\qquad
+C_{\text{operator}} = \frac{3600}{t_o} = 600\ \mathrm{tac/h}.
+\]
+\[
+n_k = \frac{\lambda\, p\, t_k}{3600} = \frac{300\cdot0{,}10\cdot180}{3600} = 1{,}5\ \text{stołu}\ \Rightarrow\ 2\ \text{stoły, wykorzystanie po 75\%}.
+\]
+Taśma i operator mają zapas, a ograniczeniem jest kontrola dodatkowa. Dwa stoły obsługują $2\cdot3600/180=40$ bagaży/h, czyli przy $p=0{,}10$ do 400 tac/h i ok. 260 pasażerów/h. Powyżej tej wartości trzeba trzeciego stołu albo mniejszego udziału alarmów. Operator ogranicza linię dopiero przy ok. 400 pasażerach/h, a powyżej tej wartości potrzebna jest druga linia CT. Przerwy i zmiany operatorów planuje kierownik zmiany PK1.
+
+\subsection*{Kamery w PK1}
+KT09 wisi na ścianie północnej PK1 w punkcie $(4{,}5;\ 19{,}6)$ układu T i patrzy w kierunku 335$^\circ$ na stoły podania, wejście do skanera i odbiór. KT10 wisi w punkcie $(39{,}5;\ 19{,}6)$ i patrzy w kierunku 205$^\circ$ na stoły kontroli dodatkowej i ETD. Obie są tego samego typu co pozostałe kamery terminalu (AXIS P3265-LVE). Maska prywatności zakrywa monitor operatora CT, więc obraz ze skanera nie trafia do VMS.\cite{S-CAM}
+
+Dwie kamery po 6 Mb/s zmieniają bilanse części I i II tak:
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lrrY@{}}
+\toprule
+Bilans & 12 kamer & 14 kamer & Ocena \\
+\midrule
+Zapis 7 dni z zapasem 25\% & 6,048 TB & 7,182 TB & mieści się w 8 TB na NAS (rozdział 3) \\
+PoE N0, z zapasem 25\% & 314 W & 342 W & poniżej budżetu 384 W, 17 z 24 portów \\
+Port NAS, zapis i odczyt & 128 Mb/s & 152 Mb/s & ok. 19\% łącza 1 Gb/s z zapasem \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Obwiednia AC przełącznika N0 w rozdziale 12 zakłada już pełny budżet PoE, więc moc centralnego UPS się nie zmienia.\cite{S-SW}
+
+\subsection*{Integracja z SOC}
+Operator bagażu pracuje na stanowisku skanera z interfejsem producenta. Producent opisuje integrację skanera z platformą zarządzania kontrolą, na przykład Checkpoint.Evo\textsuperscript{plus}, która zbiera dane operacyjne i pozwala oceniać obrazy z centralnego stanowiska. Jest to platforma kontroli bezpieczeństwa, a nie VMS, i projekt jej nie zakłada.\cite{S-CT} Projekt nie zakłada też API między skanerem, ETD i VMS. Skaner i ETD nie są podłączone do sieci CCTV.
+
+Informacja płynie więc przez ludzi:
+\begin{enumerate}[noitemsep]
+  \item Sprawdzenie nie wyjaśnia alarmu, na przykład ETD potwierdza ślad albo w bagażu jest przedmiot zabroniony.
+  \item Kontroler zatrzymuje bagaż i wzywa kierownika zmiany PK1. Podróżny zostaje przy stole.
+  \item Kierownik zgłasza zdarzenie do SOC telefonem lub radiem.
+  \item Operator SOC wyświetla KT09 i KT10, oznacza fragment nagrania i w razie potrzeby kieruje patrol oraz powiadamia właściwe służby według procedury lotniska (rozdział 16).
+\end{enumerate}
+Brak integracji nie odbiera operatorowi lokalnego interfejsu. Skaner i ETD działają przy awarii sieci CCTV, VMS i SOC.
