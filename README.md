@@ -12,6 +12,8 @@ The model covers an 80 × 60 m site with a 24 × 16 m terminal, seven rooms, and
 
 Part II (chapters 6 to 12, branch `part-2`) uses a new airport layout: terminal, apron, 300 m fence section with a service gate, twelve cameras, fibre to two field cabinets and five analytics scenarios. Its plan and the handoff notes for parts I and III are in `docs/plan-czesc-ii.md`, `docs/przekazanie-czesc-i.md` and `docs/przekazanie-czesc-iii.md`.
 
+Part III (chapters 13 to 19) adds a hand-baggage checkpoint with one CT line, trace detection and two cameras over the line, then covers backup power, materials, procedures, data protection, acceptance tests and sources on the same layout. Its notes for parts I and II are in `docs/przekazanie-z-czesci-iii.md`.
+
 Geometry, device specifications, cable routes, material quantities, and calculation inputs are defined in `data/design.json`. The report includes storage and bandwidth budgets, PoE allocation, battery sizing, voltage drop, UPS runtime, and incident-response procedures. The design is an academic model; its dimensions and operating targets are stated assumptions rather than site measurements.
 
 ## Build
