@@ -15,7 +15,7 @@
 \usepackage[most]{tcolorbox}
 \usepackage{titlesec,fancyhdr,lastpage,caption}
 \usepackage[hidelinks,unicode]{hyperref}
-\hypersetup{pdftitle={Systemy bezpieczeństwa fikcyjnego lotniska regionalnego},pdfauthor={Zespół projektowy},colorlinks=true,linkcolor=navy,urlcolor=teal}
+\hypersetup{pdftitle={Systemy bezpieczeństwa fikcyjnego lotniska regionalnego},pdfauthor={Zespół projektowy},colorlinks=true,linkcolor=black,urlcolor=teal}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5.5pt}
 \setlength{\emergencystretch}{2em}
@@ -25,20 +25,17 @@
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \setlist[itemize]{leftmargin=1.4em,itemsep=3pt,topsep=3pt}
 \setlist[enumerate]{leftmargin=1.6em,itemsep=3pt,topsep=3pt}
-\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection\quad}{0pt}{}
-\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection\quad}{0pt}{}
+\titleformat{\section}{\Large\bfseries\color{black}}{\thesection\quad}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{black}}{\thesubsection\quad}{0pt}{}
 \titlespacing*{\section}{0pt}{0pt}{10pt}
 \titlespacing*{\subsection}{0pt}{9pt}{3pt}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{muted}INFRASTRUKTURA KRYTYCZNA}
-\fancyhead[R]{\small\color{teal}LOTNISKO / KONCEPCJA 0.1}
-\fancyfoot[L]{\footnotesize\color{muted}Obiekt fikcyjny\enspace\textbullet\enspace projekt dydaktyczny}
-\fancyfoot[R]{\footnotesize\color{navy}\thepage\,/\,\pageref*{LastPage}}
-\renewcommand{\headrulewidth}{0.3pt}
+\fancyfoot[R]{\footnotesize\thepage\,/\,\pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
 \captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false,skip=6pt,hypcap=false}
-\newtcolorbox{note}[1]{colback=mist,colframe=mist,boxrule=0pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,title={#1},coltitle=navy,colbacktitle=mist,fonttitle=\bfseries}
+\newtcolorbox{note}[1]{colback=mist,colframe=mist,boxrule=0pt,arc=2mm,left=3mm,right=3mm,top=2mm,bottom=2mm,title={#1},coltitle=black,colbacktitle=mist,fonttitle=\bfseries}
 \newcommand{\lead}[1]{{\large\color{muted}#1}\par\vspace{5pt}}
 \newcommand{\fig}[3]{\begin{center}\includegraphics[width=#2\linewidth]{figures/#1}\captionof{figure}{#3}\end{center}}
 \newcommand{\src}[1]{{\footnotesize\color{muted}Podstawa: #1.}\par}
-\newcommand{\tagline}[1]{{\footnotesize\bfseries\color{teal}#1}\par}
+\newcommand{\tagline}[1]{{\footnotesize\bfseries\color{black}#1}\par}
 \setcounter{tocdepth}{1}

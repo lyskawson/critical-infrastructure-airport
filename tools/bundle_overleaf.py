@@ -7,6 +7,7 @@ root = Path(__file__).resolve().parents[1]
 dest = root / 'output/lotnisko-overleaf.zip'
 dest.parent.mkdir(exist_ok=True)
 files = [root / n for n in ('main.tex', 'preamble.tex', 'metadata.tex', 'Makefile', 'README.md')]
+files.append(root / 'images' / 'logo-pwr.png')
 for directory, pattern in (('sections','*.tex'), ('generated','*.tex'), ('data','*.json'), ('tools','*.py'), ('figures','*.pdf'), ('figures/src','*.tex')):
     files.extend((root / directory).glob(pattern))
 files.extend(root / 'docs' / n for n in ('ustalenia-projektowe.md', 'rejestr-urzadzen.md'))
