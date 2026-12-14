@@ -1,33 +1,45 @@
+% Układ wspólny dla stron prezentacyjnych w rozdziałach 1–5.
+\newcommand{\stronarysunku}[2]{%
+  \clearpage
+  \phantomsection\label{#1}%
+  {\Large\bfseries #2\par}%
+  \vspace{10pt}%
+}
+\newcommand{\duzyrysunek}[1]{%
+  \noindent\includegraphics[width=\linewidth]{#1}\par
+  \vspace{9pt}%
+}
+\newcommand{\odsylografiki}[2]{\hyperref[#1]{\underline{#2}}}
+\newenvironment{opisrysunku}{\large\hypersetup{citecolor=black}}{\par}
+
 \section{Założenia obiektu}
-\lead{„Lotnisko Północ” to koncepcja ochrony fikcyjnego portu regionalnego. Obejmuje terminal pasażerski, kontrolę bagażu podręcznego oraz wybrany odcinek ogrodzenia z wjazdem służbowym.}
+\label{plan:teren}
+\begin{opisrysunku}
+\duzyrysunek{figures/fig-orientacja-lotnisko.pdf}
 
-\begin{center}
-\includegraphics[width=0.93\linewidth]{images/airport-cover.png}
-\captionof*{figure}{Ilustracja poglądowa fikcyjnego lotniska. Układ przyjęty w projekcie przedstawiają rzuty na następnej stronie.}
-\end{center}
+„Lotnisko Północ” to fikcyjny port regionalny. Koncepcja obejmuje terminal pasażerski, kontrolę bagażu podręcznego oraz chroniony odcinek ogrodzenia (OG1) z wjazdem służbowym (B1). Płyta postojowa łączy terminal z drogą kołowania i pasem startowym.
 
-\subsection*{Kto podejmuje decyzję?}
-\begin{itemize}
-  \item \textbf{Dyżurny ochrony} pracuje w centrum nadzoru bezpieczeństwa (SOC). Na podstawie obrazu i zapisów dostępu ocenia zgłoszenia i w razie potrzeby wysyła patrol.
-  \item \textbf{Operator kontroli bagażu} ocenia obraz ze skanera i decyduje, czy bagaż wymaga dodatkowego sprawdzenia. Przebieg kontroli opisuje rozdział 13.
-  \item \textbf{Służba operacyjna lotniska} decyduje o ruchu w rejonie płyty postojowej i drogi kołowania. Dyżurny ochrony przekazuje jej informacje o zdarzeniach w tym rejonie.
-\end{itemize}
+Ruch pasażera pokazuje \odsylografiki{plan:terminal}{rzut terminalu}. Przebieg stref i współrzędne obiektów podaje rozdział~8.
+\end{opisrysunku}
 
-Podział ról i przepływ informacji rozwija rozdział 6.
+\stronarysunku{plan:terminal}{Droga pasażera przez terminal}
+\begin{opisrysunku}
+\duzyrysunek{figures/fig-orientacja-terminal.pdf}
 
-\clearpage
-\subsection*{Lotnisko z góry}
+Pasażer wchodzi z placu do holu ogólnodostępnego. W punkcie kontroli bezpieczeństwa (PK1) oddaje bagaż podręczny do sprawdzenia i odbiera go po kontroli. Przejściem za kontrolą (PATH1) trafia do holu zastrzeżonego, a stamtąd wychodzi na płytę postojową. Obieg tacy i decyzję operatora opisuje \hyperlink{section.13}{\underline{rozdział 13}}.
 
-\begin{center}
-\includegraphics[width=\linewidth,height=73mm,keepaspectratio]{figures/fig-orientacja-lotnisko.pdf}
-\captionof*{figure}{Uproszczony plan terenu. Zakres ochrony przy granicy obejmuje wskazany odcinek ogrodzenia i wjazd służbowy.}
-\end{center}
+Pracownicy wchodzą z placu przez osobne wejście. Przejście z korytarza technicznego do holu po kontroli wymaga odrębnego uprawnienia. Pokazują je \odsylografiki{plan:dostep}{rzut przejść pracowniczych} i \odsylografiki{plan:drzwi}{zbliżenie drzwi technicznych}.
+\end{opisrysunku}
 
-\begin{center}
-\includegraphics[width=\linewidth,height=94mm,keepaspectratio]{figures/fig-orientacja-terminal.pdf}
-\captionof*{figure}{Uproszczony rzut terminalu. Strzałki pokazują drogę pasażera od wejścia do wyjścia na płytę postojową.}
-\end{center}
+\stronarysunku{plan:ilustracja}{Ilustracja poglądowa lotniska}
+\begin{opisrysunku}
+\duzyrysunek{images/airport-cover.png}
 
-\textbf{Droga pasażera.} Z placu wchodzi do ogólnodostępnego holu. Po kontroli przechodzi do holu zastrzeżonego, a stamtąd wychodzi na płytę postojową. Pracownicy mają osobne wejście. Drzwi między ich korytarzem a holem po kontroli wymagają odrębnego uprawnienia.
+Rozmieszczenie obiektów w koncepcji pokazują \odsylografiki{plan:teren}{plan lotniska} i \odsylografiki{plan:terminal}{rzut terminalu}.
 
-Szczegółowe rzuty i oznaczenia znajdują się w rozdziale 8. Punkt kontroli bezpieczeństwa oznaczono tam jako PK1, drzwi techniczne jako DT1, wjazd służbowy jako B1, a odcinek ogrodzenia jako OG1.
+\textbf{Dyżurny ochrony} pracuje w centrum nadzoru bezpieczeństwa (SOC). Ocenia obraz i zapisy dostępu, a w razie potrzeby kieruje patrol.
+
+\textbf{Operator kontroli bagażu} ocenia obraz ze skanera i decyduje, czy bagaż wymaga dodatkowego sprawdzenia.
+
+\textbf{Służba operacyjna lotniska} decyduje o ruchu w rejonie płyty postojowej i drogi kołowania. O zdarzeniach w tej strefie informuje ją dyżurny ochrony. Przepływ informacji rozwija rozdział~6.
+\end{opisrysunku}

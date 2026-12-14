@@ -1,41 +1,35 @@
-\section{Kontrola dostępu i SSWiN}
-\lead{Pracownik otwiera kartą tylko te przejścia, na które ma uprawnienie. Przy wejściu do centrum nadzoru lub pomieszczenia IT wpisuje dodatkowo kod PIN. W kierunku wyjścia drzwi można otworzyć mechanicznie.}
+\section{Kontrola dostępu i wykrywanie włamania}
+\label{plan:dostep}
+\begin{opisrysunku}
+\duzyrysunek{figures/fig-orientacja-dostep.pdf}
 
-\subsection*{Jak działa wejście do holu po kontroli?}
-Pracownik może wejść z placu przez wejście pracownicze do korytarza technicznego. Jeżeli chce dalej wejść do holu po kontroli, przykłada kartę do czytnika \textbf{od strony korytarza}. Kontroler otwiera drzwi tylko osobie z odrębnym uprawnieniem do holu. Od strony holu drzwi otwierają się mechanicznie w kierunku korytarza.
+Sześć przejść w terminalu ma własne kontrolery. Wejście do centrum nadzoru bezpieczeństwa (SOC) i pomieszczenia informatycznego (IT) wymaga karty oraz kodu PIN. Przy \odsylografiki{plan:drzwi}{drzwiach technicznych (DT1)} karta musi dawać odrębne uprawnienie do holu po kontroli. Wyjście przez drzwi odbywa się mechanicznie.
 
-W terminalu przewidziano sześć kontrolowanych przejść. Dwa prowadzą od placu do korytarza, dwa do centrum nadzoru i pomieszczenia informatycznego (karta i PIN), a pozostałe do zaplecza i do holu po kontroli. Rzut terminalu w rozdziale 8 pokazuje te przejścia. Zasady ewakuacji opisuje rozdział 5.
+Przykładowy zestaw obejmuje kartę HID Seos, czytnik HID Signo 40K i kontroler AXIS A1210. Wymiana danych jest szyfrowana. Przy przerwie w połączeniu z serwerem zasilony kontroler sprawdza zapisane uprawnienia i zachowuje zdarzenia~\cite{S-CARD,S-READER,S-KD,S-KD-WIRING,S-VMS}.
 
-\textbf{Jak dobrano sprzęt?} Przykładowy zestaw to imienna karta HID Seos, czytnik HID Signo 40K z klawiaturą i kontroler AXIS A1210. Każde z sześciu przejść ma własny kontroler. Wymiana danych jest szyfrowana. Przy utracie połączenia z serwerem zasilony kontroler nadal sprawdza zapisane uprawnienia i zachowuje zdarzenia. Gdy drzwi do holu są otwarte za długo, dyżurny może porównać wpis z obrazem kamery~\cite{S-CARD,S-READER,S-KD,S-KD-WIRING,S-VMS}.
+System sygnalizacji włamania i napadu (SSWiN) korzysta z czujników otwarcia, czujek ruchu na zapleczu i przycisku napadowego w centrum nadzoru. Panel centrali wskazuje miejsce alarmu. Dyżurny sprawdza obraz lub kieruje patrol~\cite{S-SSWIN,S-PIR,S-LCD}.
+\end{opisrysunku}
 
-\subsection*{Wjazd służbowy: brama i furtka}
-Brama służy pojazdom, furtka pieszym. Przy zwykłym ruchu wymagane są karta i PIN po obu stronach. Projekt przewiduje osobne sterowanie napędem bramy i zamkiem furtki. Sposób wyboru jednego z dwóch przejść przy wspólnym czytniku oraz działanie układu bez sieci wymagają ustalenia. Wariant z drugim kontrolerem i osobnymi czytnikami zwiększa zapotrzebowanie na port i moc w szafie przy bramie (rozdziały 7 i 12). Po zaniku zasilania napęd bramy można ręcznie odblokować~\cite{S-GATE,S-KD}.
+\stronarysunku{plan:drzwi}{Drzwi techniczne (DT1) z obu stron}
+\begin{opisrysunku}
+\duzyrysunek{figures/fig-orientacja-drzwi.pdf}
 
-Jeśli furtka znajdzie się na drodze ewakuacji, od strony wyjścia musi otwierać się mechanicznie.
+\textbf{Z korytarza do holu.} Czytnik po stronie korytarza przyjmuje kartę. Kontroler wpuszcza pracownika, jeśli karta daje odrębne uprawnienie do holu, i zapisuje zdarzenie. Kartę z dostępem wyłącznie do zaplecza odrzuca. Przy zbyt długim otwarciu dyżurny porównuje wpis z obrazem kamery.
 
-\subsection*{Co się dzieje, gdy ktoś forsuje drzwi?}
-System sygnalizacji włamania i napadu (SSWiN) korzysta z czujników otwarcia, czujek ruchu i przycisku napadowego w centrum nadzoru. Czujki ruchu chronią zaplecze po zamknięciu. Panel centrali, np. SATEL VERSA 15, wskazuje miejsce alarmu. Dyżurny sprawdza dostępny obraz na osobnym stanowisku lub wysyła patrol~\cite{S-SSWIN,S-PIR,S-LCD}.
+\textbf{Z holu do korytarza.} Użytkownik otwiera drzwi mechanicznie, także po zaniku zasilania. Próbę odmowy wejścia kartą i próbę swobodnego wyjścia wykonuje się osobno.
 
-\clearpage
-\subsection*{Te same drzwi, dwie różne zasady}
+\odsylografiki{plan:dostep}{Położenie drzwi w terminalu} \quad
+\odsylografiki{plan:ewakuacja}{Przebieg koncepcyjny drogi wyjścia}
+\end{opisrysunku}
 
-\lead{Przejście między korytarzem technicznym a holem po kontroli ma chronić strefę zastrzeżoną i pozostawić możliwość swobodnego wyjścia z holu. Każdy kierunek ma inną funkcję.}
+\stronarysunku{plan:brama}{Wjazd służbowy (B1) — brama i furtka}
+\begin{opisrysunku}
+\duzyrysunek{figures/fig-orientacja-brama.pdf}
 
-\begin{center}
-\includegraphics[width=\linewidth]{figures/fig-orientacja-drzwi.pdf}
-\captionof*{figure}{Drzwi techniczne między holem po kontroli a korytarzem, oznaczone na szczegółowym rzucie jako DT1.}
-\end{center}
+Brama przesuwna służy pojazdom, a furtka pieszym. Przy zwykłym ruchu karta i kod PIN są wymagane po obu stronach. Projekt zakłada oddzielne sterowanie napędem bramy i zamkiem furtki. Sposób wyboru przejścia przy wspólnym czytniku oraz działanie bez sieci trzeba potwierdzić. Wariant z osobnymi czytnikami i drugim kontrolerem zwiększa zapotrzebowanie na port i moc w szafie przy bramie~\cite{S-GATE,S-KD}.
 
-\begin{center}
-\begin{tabularx}{\linewidth}{@{}P{5.5cm}Y@{}}
-\toprule
-\textbf{Sytuacja} & \textbf{Co robi system?} \\
-\midrule
-Pracownik ma dostęp do korytarza & Kontroler na podstawie odczytu karty sprawdza osobne uprawnienie do holu. Sam dostęp do korytarza nie wystarcza. \\
-Pracownik ma uprawnienie do holu & Kontroler akceptuje kartę i zapisuje zdarzenie. Zasilony kontroler może sprawdzić zapisane uprawnienia także podczas przerwy w łączności z serwerem. \\
-Osoba wychodzi z holu & Od strony holu drzwi otwierają się mechanicznie, także podczas zaniku zasilania. \\
-\bottomrule
-\end{tabularx}
-\end{center}
+Po zaniku zasilania napęd bramy można ręcznie odblokować. Jeśli furtka znajdzie się na drodze ewakuacji, od strony wyjścia przewiduje się otwarcie mechaniczne.
 
-\textbf{Co warto sprawdzić przy odbiorze?} Próba wejścia do holu z kartą dającą dostęp tylko do zaplecza powinna zakończyć się odmową. Osobna próba po odłączeniu zasilania powinna potwierdzić, że wyjście z holu w stronę korytarza nadal jest możliwe. Przebieg całej drogi ewakuacji wymaga potwierdzenia w scenariuszu pożarowym (rozdział 5).
+\odsylografiki{plan:teren}{Położenie wjazdu na planie lotniska} \quad
+\odsylografiki{plan:zagrozenia-teren}{Obserwowany odcinek za bramą}
+\end{opisrysunku}

@@ -1,0 +1,31 @@
+\documentclass[tikz,border=1mm]{standalone}
+\input{style}
+\input{orientacja-uklad}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \path[zlsin] (0,0) rectangle (16.6,5.67);
+  \path[zasin] (0,5.67) rectangle (16.6,11.4);
+  \path[paved] (3.4,0) rectangle (9.1,11.4) (10.7,0) rectangle (12.55,11.4);
+  \draw[teal!85!black,line width=2.6pt] (0,5.67) -- (3.4,5.67)
+    (9.1,5.67) -- (10.7,5.67) (12.55,5.67) -- (16.6,5.67);
+  \draw[navy,line width=4pt,line cap=round] (3.4,5.67) -- (9.1,5.67) (10.7,5.67) -- (12.55,5.67);
+  \draw[przebieg] (6.25,4.1) -- (6.25,7.05);
+  \draw[przebieg] (11.62,4.1) -- (11.62,7.05);
+
+  \node[podpis,biale] at (6.25,8.25) {Brama przesuwna};
+  \node[podpis,biale] at (12.1,8.25) {Furtka};
+  \node[etykieta,biale] at (6.25,3.52) {Pojazdy};
+  \node[etykieta,biale] at (11.62,3.52) {Piesi};
+  \node[etykieta,biale] at (2.5,5.67) {Ogrodzenie\\(OG1)};
+
+  \node[kod,anchor=west] at (0.5,10.15) {Od strony strefy zastrzeżonej};
+  \node[kod,anchor=west] at (0.5,1.2) {Od strony ogólnodostępnej};
+  \node[przejscie] at (13.35,6.45) {};
+  \node[przejscie] at (13.35,4.89) {};
+  \draw[wskazanie] (13.35,6.45) -- (14,6.45);
+  \draw[wskazanie] (13.35,4.89) -- (14,4.89);
+  \node[etykieta,anchor=west,align=left] at (14,6.45) {Karta\\i PIN};
+  \node[etykieta,anchor=west,align=left] at (14,4.89) {Karta\\i PIN};
+\end{tikzpicture}
+\end{document}

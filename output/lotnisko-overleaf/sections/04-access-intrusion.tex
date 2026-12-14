@@ -1,0 +1,32 @@
+\section{Kontrola dostępu i SSWiN}
+\subsection{Wybór uwierzytelniania}
+Sam PIN można przekazać innej osobie, a jego wpisywanie spowalnia przejście. Karta umożliwia indywidualne odebranie uprawnienia, ale zgubiona lub pożyczona nie potwierdza tożsamości posiadacza. Przyjęto więc kartę kryptograficzną, a dla SOC i IT kartę z dodatkowym PIN-em. Biometria mogłaby ograniczać przekazywanie identyfikatora, lecz w tym małym obiekcie cel można osiągnąć mniej ingerującym środkiem. Nie wykazano niezbędności przetwarzania danych biometrycznych.
+
+Art. 22$^{1b}$ Kodeksu pracy dopuszcza biometrię m.in. wtedy, gdy jest niezbędna dla dostępu do szczególnie ważnych informacji albo pomieszczeń wymagających szczególnej ochrony. Nie oznacza to automatycznego uprawnienia dla każdego pracownika lotniska. Potrzebna byłaby także analiza przesłanek art. 9 RODO, proporcjonalności i ochrony danych. Uwzględniono tekst jednolity z 2026 r., zastępujący wskazany w notatkach tekst z 2025 r. Biometrii nie instaluje się.\cite{L-KP,L-GDPR}
+
+Wybrano czytnik HID Signo 40K z kartą HID Seos 5006 i profilem SIO/AES-128. Czytnik uwierzytelnia kartę kryptograficznie; do kontrolera przesyła wynikowy identyfikator przez OSDP Secure Channel. Są to dwa różne odcinki ochrony: karta--czytnik i czytnik--kontroler. Konfiguracja wyłącza odczyt samego UID/CSN, starsze technologie i awaryjny powrót do nieszyfrowanego OSDP. Dostawa obejmuje spersonalizowany profil kluczy HID Elite; rzeczywiste klucze nie są częścią dokumentacji publicznej. Obsługa samej nazwy DESFire nie byłaby dowodem kryptograficznego odczytu aplikacji karty.\cite{S-READER,S-CARD,S-KD}
+
+\subsection{Przejścia i stany awaryjne}
+Zaprojektowano \AccessCount{} punktów KD: \DoorCount{} drzwi oraz ręczny wjazd G01, \ReaderCount{} czytników i pięć kontrolerów AXIS A1210, po jednym kanale na punkt. Czytniki wjazdu mają adresy 0 i 1 w jednej magistrali; pozostałe adres 0 w odrębnych magistralach. Kontroler G01 znajduje się w ogrzewanej szafie IT, ponieważ A1210 ma zakres pracy od 0$^\circ$C.\cite{S-KD}
+
+\begin{tabularx}{\linewidth}{@{}P{16mm}P{41mm}Y@{}}
+\toprule Punkt & Strony i wyposażenie & Weryfikacja oraz sposób wyjścia\\\midrule
+D01 & Plac A01 / R102; KD-01, RD-D01-IN, LK/DC/RX-D01. & Karta od zewnątrz; klamka od wewnątrz mechanicznie cofa język zamka.\\
+D02 & Hol R101 / R102; KD-02, RD-D02-IN, LK/DC/RX-D02. & Karta z holu; z R102 do holu swobodnie klamką.\\
+D03 & Hol R101 / SOC R103; KD-03, RD-D03-IN, LK/DC/RX-D03. & Karta i PIN; wyjście do holu mechaniczne.\\
+D04 & Hol R101 / IT R104; KD-04, RD-D04-IN, LK/DC/RX-D04. & Karta i PIN; wyjście do holu mechaniczne.\\
+G01 & Dojazd / parking; KD-05, RD-G01-IN/OUT, DC-G01, brama MECH-G01. & Weryfikacja karty w obie strony i decyzja patrolu. Skrzydła oraz zamek obsługiwane ręcznie; bez napędu i elektrozaczepu. Piesi omijają bramę.\\\bottomrule
+\end{tabularx}
+
+Każdy DPS, także DC-G01, jest nadzorowany w układzie Serial first connection z dwoma rezystorami 1 k$\Omega$ przy styku.\cite{S-KD-WIRING}
+
+D01--D04 mają elektrozaczep effeff 118.13 A71, zasilany impulsowo 12 V (0,28 A), i odrębny zamek mechaniczny z klamką wewnętrzną. Odcięcie prądu blokuje wejście, ale nie blokuje klamki. Tor wyjścia to klamka--cofnięcie języka--otwarcie skrzydła; nie ma w nim przekaźnika, czytnika, karty, PIN-u ani serwera. Styk RX jedynie rejestruje użycie klamki. Nie ma rygla dodatkowego ani zamka elektromagnetycznego. Drzwi te nie są przyjęte jako oddzielenia pożarowe. E01--E03 mają mechaniczne okucia antypaniczne bez KD. Nie projektuje się elektrycznego toru zwalniania SSP, ponieważ nie ma elektrycznej blokady w kierunku ewakuacji.\cite{S-LOCK}
+
+Przy awarii LAN każdy A1210 korzysta z lokalnych uprawnień i pamięci zdarzeń; katalogowa pojemność to do 250\,000 zdarzeń. Blokada zgubionej karty nie jest skuteczna na odłączonym kontrolerze do czasu potwierdzenia aktualizacji. Przy utracie PoE wejście pozostaje zablokowane, wyjście mechaniczne dostępne. Podczas pożaru stan ten nie wymaga sterowania z VMS; patrol otwiera G01 ratownikom kluczem. Dostęp przyjęto na 5 s, alarm otwarcia drzwi ponad 30 s, profil dostępności 15 s / 60 s. Zdalne funkcje blokowania nie zmieniają mechaniki klamki.\cite{S-KD,S-VMS}
+
+\subsection{Linie i strefy SSWiN}
+Jedna VERSA 15 z ETHM-1 Plus, klawiaturą VERSA-LCDM-WH, SPW-100 i przyciskiem PNK-1 obsługuje \PirCount{} czujek SLIM-PIR. I01/I02 chronią ruch w holu po zamknięciu, I03 wejście pracownicze, I04 IT, I05 biuro, I06 magazyn. Regały magazynu i szafa N0 są zapisane jako przeszkody; detekcja odnosi się do przejść między nimi. Nie deklaruje się ochrony każdej części objętości za regałem. Przyjęto soczewkę standardową i konserwatywny sektor 90$^\circ$ przy zasięgu do 15 m.\cite{S-PIR,S-SSWIN}
+
+Z1--Z6: czujki ruchu, Z7--Z10: odrębne kontaktrony IC-E01, IC-E02, IC-E03 i IC-D01, Z11: pożar CSP, Z12: uszkodzenie CSP, Z13: sabotaż syreny, Z14: sabotaż obudowy centrali, Z15: przycisk napadowy. Wszystkie 15 wejść ma funkcję. Linie 2EOL/NC wykorzystują dwa rezystory po 1,1 k$\Omega$ przy urządzeniu; czujki PIR mają je wbudowane. Sabotaż i napad są nadzorowane całodobowo. Kontaktron KD DC-D01 i kontaktron włamania IC-D01 to dwa fizyczne elementy, nie dwa zaliczenia jednego styku.
+
+IZ1 obejmuje obwód i komunikację po opuszczeniu terminalu (wejście 30 s, wyjście 60 s), IZ2 IT, biuro i magazyn (wejście bez zwłoki, wyjście 30 s). Uzbraja uprawniony dyżurny po sprawdzeniu pomieszczeń. KD nie uzbraja automatycznie strefy z obecnymi ludźmi. ETHM zapewnia lokalny interfejs serwisowy DLOADX; informacje dla operatora pokazuje KP-I01; nie zakontraktowano transmisji do zewnętrznego centrum ani LTE. Przy braku LAN pozostają lokalny manipulator, syrena i patrol.\cite{S-ETHM,S-LCD,S-SIREN}

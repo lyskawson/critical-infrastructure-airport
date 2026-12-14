@@ -1,0 +1,30 @@
+\documentclass[tikz,border=1mm]{standalone}
+\input{style}
+\input{orientacja-uklad}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \path[use as bounding box] (0,0) rectangle (16.6,14.4);
+  \path[ramka,fill=fire!13] (0.1,11.5) rectangle (7.85,14.3)
+    (8.75,11.5) rectangle (16.5,14.3);
+  \node[podpis] at (3.975,13.42) {Czujka automatyczna};
+  \node[etykieta] at (3.975,12.43) {Wykrywa dym lub wzrost temperatury};
+  \node[podpis] at (12.625,13.42) {Ręczny ostrzegacz};
+  \node[etykieta] at (12.625,12.43) {Osoba zgłasza zagrożenie};
+
+  \path[ramka,fill=mist] (3.05,6.8) rectangle (13.55,9.85);
+  \node[podpis] at (8.3,8.86) {Centrala pożarowa};
+  \node[etykieta] at (8.3,7.69) {Wskazuje rejon alarmu\\i uruchamia sygnalizatory};
+  \draw[przebieg] (3.975,11.5) -- (5.5,9.85);
+  \draw[przebieg] (12.625,11.5) -- (11.1,9.85);
+
+  \path[ramka,fill=fire!13] (0.1,0.1) rectangle (7.85,4.35);
+  \path[ramka,fill=mist] (8.75,0.1) rectangle (16.5,4.35);
+  \node[podpis] at (3.975,3.35) {Sygnalizatory};
+  \node[etykieta] at (3.975,1.87) {Ostrzegają osoby\\w terminalu};
+  \node[podpis] at (12.625,3.35) {Dyżurny i personel};
+  \node[etykieta] at (12.625,1.87) {Wezwanie pomocy\\i rozpoczęcie ewakuacji};
+  \draw[przebieg] (5.5,6.8) -- (3.975,4.35);
+  \draw[przebieg] (11.1,6.8) -- (12.625,4.35);
+\end{tikzpicture}
+\end{document}

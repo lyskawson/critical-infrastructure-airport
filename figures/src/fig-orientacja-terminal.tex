@@ -1,43 +1,34 @@
 \documentclass[tikz,border=1mm]{standalone}
 \input{style}
+\input{orientacja-uklad}
 
 \begin{document}
-\begin{tikzpicture}[x=0.265cm,y=0.207cm,
-  podpis/.style={font=\sffamily\small\bfseries,text=black,align=center,inner sep=2pt},
-  pokoj/.style={podpis,font=\sffamily\footnotesize}]
-  % Proporcje stref i położenie przejść według układu T w site.tex.
-  \path[paved] (0,-6) rectangle (60,0) (0,30) rectangle (60,38);
-  \path[zlsin] (0,0) rectangle (40,12);
-  \path[zkb] (0,12) rectangle (40,20);
-  \path[zasin] (0,20) rectangle (40,30);
-  \path[tech] (40,0) rectangle (60,30);
-  \draw[wall] (0,0) -- (8,0) (12,0) -- (26,0) (30,0) -- (41,0) (43,0) -- (60,0)
-    -- (60,30) -- (10,30) (6,30) -- (0,30) -- (0,0);
-  \draw[partition] (0,12) -- (4,12) (12,12) -- (40,12);
-  \draw[partition] (0,20) -- (23,20) (25,20) -- (40,20);
-  \draw[partition] (40,0) -- (40,24) (40,25.2) -- (40,30);
-  \draw[partition] (44,0) -- (44,7) (44,8) -- (44,10);
-  \draw[partition] (40,10) -- (41,10) (43,10) -- (60,10);
-  \draw[partition] (50,10) -- (50,14) (50,15) -- (50,24) (50,25) -- (50,30);
-  \draw[partition] (50,18) -- (60,18);
+\begin{tikzpicture}[x=0.273cm,y=0.273cm]
+  \path[paved] (0,-7) rectangle (60,0) (0,30) rectangle (60,37);
+  \RzutOrientacyjnyTerminalu
+  \draw[ruch] (10,-5) -- (10,5) -- (8,8) -- (8,14) -- (24,14) -- (24,18.3);
+  \draw[ruch] (24,18.3) -- (24,26.8) -- (8,26.8) -- (8,34.8);
+  \PunktDrzwi
 
-  \draw[teal!85!black,line width=1.25pt,rounded corners=3pt,-{Stealth[length=5pt]}]
-    (10,-3) -- (10,8) -- (8,10) -- (8,15.2) -- (24,15.2)
-    -- (24,28) -- (8,28) -- (8,35);
-  \node[podpis] at (25,35) {Płyta postojowa};
-  \node[podpis] at (12,23.2) {Hol po kontroli};
-  \node[podpis] at (14,17.8) {Kontrola bezpieczeństwa};
-  \node[podpis] at (26,5) {Hol publiczny};
-  \node[podpis] at (26,-3) {Plac przed terminalem};
+  \node[kod] at (26,33.6) {Płyta postojowa};
+  \node[kod] at (11.4,22.7) {Hol po kontroli\\(Z-AS)};
+  \node[kod] at (14.3,17.4) {Punkt kontroli (PK1)};
+  \node[kod] at (22,5.9) {Hol ogólnodostępny\\(Z-LS)};
+  \node[kod] at (25,-3.6) {Plac przed terminalem};
+  \node[etykieta] at (45,18.1) {Korytarz\\techniczny};
+  \node[etykieta] at (54,25) {Zaplecze};
+  \node[etykieta] at (52,4.7) {Centrum\\nadzoru};
 
-  \node[pokoj] at (45,17) {Korytarz\\techniczny};
-  \node[pokoj] at (52,5) {Stanowisko\\ochrony};
-  \node[pokoj] at (55,14.2) {Pomieszczenie\\informatyczne};
-  \node[pokoj] at (55,24) {Zaplecze\\techniczne};
-  \draw[navy!70] (42,0) -- (42,-2) -- (44,-2);
-  \node[pokoj,anchor=west] at (44,-2) {Wejście pracowników};
-  \fill[navy] (40,24.6) circle[radius=2pt];
-  \draw[navy!70] (40,24.6) -- (44,34.2) -- (46,34.2);
-  \node[pokoj,anchor=west] at (46,34.2) {Drzwi techniczne};
+  \draw[wskazanie] (42,0) -- (44,-8.7);
+  \node[etykieta,below] at (45,-8.7) {Wejście pracowników};
+  \draw[wskazanie] (40,24.6) -- (47,31.8);
+  \node[etykieta,above] at (48,32) {Drzwi techniczne\\(DT1)};
+  \draw[wskazanie] (25,22) -- (29.2,22);
+  \node[etykieta,anchor=west,align=left] at (29.2,22) {Przejście\\(PATH1)};
+
+  \draw[ruch] (1,-13.7) -- (6,-13.7);
+  \node[etykieta,anchor=west] at (7,-13.7) {Ruch pasażera};
+  \path[zkb,draw=fire!55] (30,-14.5) rectangle (32.7,-12.9);
+  \node[etykieta,anchor=west] at (33.4,-13.7) {Strefa kontroli (Z-KB)};
 \end{tikzpicture}
 \end{document}

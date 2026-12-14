@@ -1,0 +1,37 @@
+\documentclass[tikz,border=1mm]{standalone}
+\input{style}
+\input{orientacja-uklad}
+
+\begin{document}
+\begin{tikzpicture}[x=0.273cm,y=0.273cm,
+  kartaipin/.style={przejscie,fill=navy,circle,minimum size=11pt}]
+  \path[paved] (0,-6) rectangle (60,0);
+  \RzutOrientacyjnyTerminalu
+  \node[kod] at (16,24.3) {Hol po kontroli};
+  \node[kod] at (16,16) {Punkt kontroli};
+  \node[kod] at (16,6) {Hol ogólnodostępny};
+  \node[kod] at (18,-3) {Plac};
+  \node[etykieta] at (52,4.5) {Centrum\\nadzoru (SOC)};
+  \node[etykieta] at (55.3,14) {Pom.\\IT};
+  \node[etykieta] at (55,21.5) {Zaplecze};
+  \node[etykieta] at (45,17.1) {Korytarz\\techniczny};
+  \draw[wskazanie] (40,24.6) -- (42.5,31.8);
+  \node[podpis,anchor=south] at (42.5,31.8) {Drzwi techniczne (DT1)};
+  \draw[wskazanie] (42,0) -- (44.5,-6.8);
+  \node[etykieta,below] at (45,-6.8) {Wejście pracowników};
+
+  \foreach \x/\y in {42/0,42/10,50/24.5}
+    \node[przejscie] at (\x,\y) {};
+  \foreach \x/\y in {44/7.5,50/14.5}
+    \node[kartaipin] at (\x,\y) {};
+  \PunktDrzwi
+
+  \node[przejscie] at (1.3,-13.6) {};
+  \node[etykieta,anchor=west] at (3.3,-13.6) {Karta};
+  \node[kartaipin] at (22,-13.6) {};
+  \node[etykieta,anchor=west] at (24,-13.6) {Karta i kod PIN};
+  \node[przejscie,rotate=45] at (1.3,-18) {};
+  \node[etykieta,anchor=west] at (3.3,-18) {Karta z odrębnym uprawnieniem do holu};
+  \node[etykieta,anchor=west] at (0,-22.4) {IT — pomieszczenie informatyczne};
+\end{tikzpicture}
+\end{document}

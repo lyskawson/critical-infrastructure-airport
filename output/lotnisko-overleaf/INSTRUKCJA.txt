@@ -1,0 +1,1 @@
+Pakiet A: main.tex, pdfLaTeX. Bieżące tabele generated/ są włączone. Dawne rysunki wyłączone; nowe rysunki wektorowe wykonuje B. data/design.json jest jedynym modelem; lokalnie make data, make check, make pdf. Po B uzupełnić pakiet o aktualne rysunki i ich źródła.

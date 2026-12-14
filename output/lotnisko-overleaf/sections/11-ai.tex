@@ -1,0 +1,19 @@
+\section{Jeden przypadek analityki ML/AI}
+Przyjęto AI1: wykrycie osoby przekraczającej linię w kierunku parkingu w pasie pojazdów. C08 znajduje się w SITE $(63,20,3)$ przy północno-zachodnim narożniku pasa, od strony jego wnętrza. Ustawienie wynosi: azymut 292$^\circ$, pochylenie 25$^\circ$, HFOV 72$^\circ$, VFOV około 44,46$^\circ$, obraz 1920 $\times$ 1080 bez obrotu i cyfrowego przycięcia. Włączono WDR i korekcję dystorsji; obowiązuje projekcja i rezerwa brzegowa określona w rozdziale CCTV.\cite{S-CAM,S-AOA}
+
+Linia zdarzenia biegnie od $(63{,}3,15{,}5)$ do $(66{,}7,15{,}5)$, z kierunkiem południe--północ. Obszar punktów detekcji przy stopach ma $x=63{,}3$--66,7 oraz $y=12{,}5$--16,5. Skrajne pasy po 0,3 m przy siatce są poza deklaracją AI; pozostają pod nadzorem patrolu. Obszar kontekstowy całego pasa $x=63$--67, $y=10$--20 nie jest obszarem analizy. Odrębne dojście piesze leży poza nim. Zdarzenie oznacza ruch osoby w określonym miejscu, bez oceny intencji, uprawnienia ani tożsamości.
+
+Punkt detekcji człowieka w Object Analytics jest przy stopach. Dlatego sprawdzono $z=0$, a także obwiednię całej osoby do wysokości 2 m, po 0,3 m w każdą stronę w rzucie. Kontrola obejmuje oba końce i całą linię oraz narożniki i siatkę 0,25 m obszaru. Obwiednia i promienie od kamery pozostają wewnątrz wypukłego pasa $x=63$--67, $y=10$--20: nie przecinają bocznej siatki ani zamkniętej G01 na $y=10$; dolna krawędź obwiedni na $y=12{,}2$ omija także otwarte skrzydła kończące się na $y=12$. Pojazd lub inna osoba nadal mogą czasowo zasłonić cel.\cite{S-AOA}
+
+Dla minimalnej wysokości osoby 1,4 m najmniejsza obliczona wysokość obrazu wynosi \AIHeightPx{} px wobec zalecanych 8\% wysokości obrazu, czyli 86,4 px. Obiekt idący z prędkością do 1,5 m/s ma przed linią 3 m widocznego toru, a więc co najmniej 2 s obecności w scenie. To projektowe ograniczenie scenariusza; nie obiecuje się tej samej skuteczności dla biegu ani osób niższych. W eksporcie zapisano wielokąt stóp również we współrzędnych obrazu do ustawienia reguły.\cite{S-AOA}
+
+AXIS Object Analytics klasyfikuje człowieka i śledzi przekroczenie linii na DLPU kamery C08 (ARTPEC-8). Wejście wideo ma 25 kl./s, analiza działa ciągle w kamerze. Producent nie publikuje gwarantowanej częstości inferencji dla tej sceny, dlatego nie utożsamia się 25 kl./s z 25 analizami/s. Rzeczywiste opóźnienie zdarzenia i spadki obciążenia mierzy się podczas odbioru. Nie przewidziano drugiego serwera AI ani ośmiu strumieni analitycznych.\cite{S-CAM,S-AOA}
+
+Zdarzenie natywne Axis trafia do reguły VMS na SOC-0, wywołuje kadr C08 i oznacza klip 10 s przed / 20 s po zdarzeniu. Dyżurny potwierdza obsługę i wzywa patrol po ocenie obrazu. Dla powtarzającego się obiektu przyjmuje się scalenie zdarzeń w okresie 10 s. Analityka nie steruje drzwiami, bramą ani SSP. Brak obrazu nie powoduje automatycznego odwołania alarmu innego systemu.
+
+Odbiór przewiduje co najmniej 100 scenariuszy dodatnich, 100 ujemnych i 40 kamerogodzin, w różnych dniach i warunkach oświetlenia. Zbiór strojenia oddziela się od testowego według dni. Niezależny obserwator oznacza przekroczenie i czas; przypadki nieocenialne opisuje się osobno, nie usuwa z raportu bez wyjaśnienia.
+\[
+\mathrm{precision}=\frac{TP}{TP+FP},\qquad
+\mathrm{recall}=\frac{TP}{TP+FN}.
+\]
+Cele własne wynoszą: precision i recall co najmniej 0,90, najwyżej 0,1 fałszywego zdarzenia na kamerogodzinę oraz opóźnienie p95 do 2 s od przecięcia linii do pojawienia się alarmu w SOC. Przy 60 s obsługi fałszywego zdarzenia cel ten odpowiada 0,1 min pracy operatora na godzinę. Osobno raportuje się rzeczywiste zdarzenia i łączne obciążenie dyżuru. Raport zawiera mianowniki TP/FP/FN, przedziały niepewności, warunki pogody, zasłonięcia i utratę zdarzeń podczas awarii sieci. Żaden z tych progów nie jest wynikiem przeprowadzonego eksperymentu.

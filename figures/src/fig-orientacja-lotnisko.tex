@@ -1,32 +1,42 @@
 \documentclass[tikz,border=1mm]{standalone}
 \input{style}
 \input{site}
+\input{orientacja-uklad}
 
 \begin{document}
-\begin{tikzpicture}[x=0.024cm,y=0.024cm,
-  podpis/.style={font=\sffamily\small\bfseries,text=black,align=center},
-  wskazanie/.style={draw=navy!75,line width=0.65pt}]
+\begin{tikzpicture}[x=0.024cm,y=0.024cm]
   \SiteZones
   \SitePavement
   \SiteTerminalOutline
+  \OdcinekIOtworBramy
 
-  \draw[densely dashed,muted] (0,50) -- (180,50) (540,50) -- (700,50);
-  \draw[teal!85!black,line width=1.5pt] (240,50) -- (355,50) (369,50) -- (540,50);
-  \fill[navy] (362,50) circle[radius=2.4pt];
+  \node[kod,biale,inner sep=5pt] at (380,237.5) {Pas startowy (fragment)};
+  \node[etykieta] at (375,193) {Droga kołowania};
+  \node[kod] at (175,103) {Płyta\,postojowa};
+  \node[etykieta] at (95,31) {Parking};
+  \draw[wskazanie] (208,24) -- (208,-19);
+  \node[kod,below] at (208,-19) {Terminal pasażerski};
+  \draw[wskazanie] (568,7) -- (568,-19);
+  \node[etykieta,below] at (568,-19) {Droga dojazdowa};
+  \node[kod] at (456,145) {Strefa operacyjna (Z-OP)};
 
-  \node[podpis,runway,text=white,inner sep=3pt] at (375,237.5) {Fragment pasa startowego};
-  \node[podpis,paved,inner sep=2pt] at (367,177.5) {Droga kołowania};
-  \node[podpis] at (174,92) {Płyta postojowa};
-  \node[podpis] at (92,30) {Parking};
-  \node[podpis,font=\sffamily\footnotesize] at (210,34) {Terminal};
+  \draw[wskazanie] (360,50) -- (330,116) -- (316,116);
+  \node[kod,biale,anchor=west] at (310,120) {Wjazd służbowy (B1)};
+  \draw[wskazanie] (490,50) -- (554,83);
+  \node[kod,biale,anchor=west] at (486,93) {Ogrodzenie (OG1)};
+  \node[etykieta] at (439,65) {Pas Z-AS};
+  \node[etykieta] at (488,26) {Teren ogólnodostępny (Z-LS)};
 
-  \draw[wskazanie] (362,51) -- (385,100) -- (421,100);
-  \node[podpis,anchor=west] at (421,100) {Wjazd służbowy};
-  \draw[wskazanie] (473,50) -- (473,61);
-  \node[podpis,anchor=south] at (473,61) {Chronione ogrodzenie};
-  \node[podpis,road,font=\sffamily\footnotesize\bfseries,inner sep=1.5pt] at (580,6) {Droga dojazdowa};
+  \draw[przebieg] (657,114) -- (657,147);
+  \node[kod,above] at (657,147) {N};
 
-  \draw[navy,-{Stealth[length=4pt]}] (672,117) -- (672,137);
-  \node[podpis,anchor=south,inner sep=1pt] at (672,137) {N};
+  \path[zas] (0,-73) rectangle (700,-44);
+  \node[etykieta,anchor=west,inner sep=6pt] at (0,-58.5)
+    {Pas zastrzeżony (Z-AS) między ogrodzeniem a strefą operacyjną};
+  \draw[teal!85!black,line width=2.2pt] (8,-89) -- (55,-89);
+  \node[etykieta,anchor=west,inner sep=5pt] at (55,-89)
+    {Chroniony odcinek ogrodzenia};
+  \draw[fencefar,line width=1pt] (395,-89) -- (442,-89);
+  \node[etykieta,anchor=west,inner sep=5pt] at (442,-89) {Dalsze ogrodzenie};
 \end{tikzpicture}
 \end{document}

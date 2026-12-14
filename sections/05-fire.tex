@@ -1,18 +1,22 @@
 \section{System sygnalizacji pożarowej}
-\lead{Gdy w terminalu pojawi się dym, trzeba szybko ostrzec ludzi i wskazać personelowi miejsce zdarzenia. System sygnalizacji pożarowej (SSP) ma własną centralę i zasilanie rezerwowe. Działa również podczas awarii sieci komputerowej i monitoringu.}
+\label{plan:pozar}
+\begin{opisrysunku}
+\duzyrysunek{figures/fig-orientacja-pozar.pdf}
 
-\begin{enumerate}
-  \item \textbf{Wykrycie.} Pożar może wykryć automatyczna czujka dymu lub temperatury. Osoba, która zauważy zagrożenie, może uruchomić alarm z ręcznego ostrzegacza na drodze wyjścia.
-  \item \textbf{Alarm.} Centrala wskazuje rejon zdarzenia na panelu i uruchamia sygnalizatory. Dyżurny odczytuje miejsce alarmu, rozpoczyna procedurę ewakuacji i wzywa pomoc.
-  \item \textbf{Wyjście.} Na wyznaczonych drogach ewakuacyjnych drzwi otwierają się mechanicznie bez karty, kodu i zasilania. Utrata obrazu z kamer nie odbiera tej możliwości.
-\end{enumerate}
+System sygnalizacji pożarowej (SSP) obejmuje oba hole, punkt kontroli i część techniczną. Centrala wskazuje rejon alarmu i uruchamia sygnalizatory. Dyżurny odczytuje miejsce alarmu, wzywa pomoc i inicjuje procedurę ewakuacji. Personel kieruje ludzi do wyjść. Typ czujki dobiera się do warunków w pomieszczeniu~\cite{S-FIRE,S-DMP,S-ROP,S-SND,S-FIRE-USER}.
 
-\subsection*{Co chronimy i jak dobieramy sprzęt?}
-System obejmuje hol przed kontrolą, stanowiska kontroli, hol po kontroli i część techniczną. Dobór czujki zależy od warunków w pomieszczeniu. Sygnalizacja ma ostrzegać osoby przebywające w chronionych obszarach. Przykładowy zestaw SATEL ACSP z centralą ACSP-402, czujkami, ręcznymi ostrzegaczami i sygnalizatorami pozwala powiązać zgłoszenie z miejscem w budynku~\cite{S-FIRE,S-DMP,S-ROP,S-SND,S-FIRE-USER}.
+Centrala ma własne zasilanie rezerwowe i działa także podczas awarii sieci komputerowej i monitoringu. Przy sygnale usterki dyżurny sprawdza zakres i wzywa obsługę techniczną. Bilans podtrzymania opisuje rozdział~14.
 
-\subsection*{Droga wyjścia z holu po kontroli}
-Koncepcja przewiduje wyjście przez drzwi techniczne do korytarza i dalej przez wejście pracowników na plac. Włączenie tej drogi do ewakuacji, kierunki otwierania drzwi i przepustowość trzeba potwierdzić w scenariuszu pożarowym. Na drogach ewakuacyjnych zasada swobodnego wyjścia obejmuje zarówno przejścia z kontrolą dostępu, jak i pozostałe drzwi.
+\odsylografiki{plan:ewakuacja}{Koncepcyjny rzut drogi z holu na plac}
+\end{opisrysunku}
 
-\begin{note}{Gdy wystąpi usterka}
-Centrala sygnalizuje uszkodzenie obwodu lub zasilania. Po utracie zasilania podstawowego korzysta z własnej rezerwy. Dyżurny sprawdza zakres usterki i wzywa obsługę techniczną. Bilans podtrzymania opisuje rozdział 14.
-\end{note}
+\stronarysunku{plan:ewakuacja}{Droga wyjścia z holu po kontroli na plac}
+\begin{opisrysunku}
+\duzyrysunek{figures/fig-orientacja-ewakuacja.pdf}
+
+\textbf{Przebieg koncepcyjny do potwierdzenia w scenariuszu pożarowym.} Strzałka prowadzi z holu po kontroli przez \odsylografiki{plan:drzwi}{drzwi techniczne (DT1)}, korytarz i wejście pracowników na plac. Włączenie tej drogi do ewakuacji, kierunki otwierania drzwi i przepustowość wymagają potwierdzenia.
+
+Na wyznaczonej drodze ewakuacyjnej osoby wychodzą bez użycia karty lub kodu. Swobodne wyjście trzeba potwierdzić dla wszystkich drzwi na trasie, także po utracie zasilania.
+
+\odsylografiki{plan:pozar}{Schemat sygnalizacji pożarowej i reakcji personelu}
+\end{opisrysunku}

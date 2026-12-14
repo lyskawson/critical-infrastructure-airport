@@ -1,0 +1,43 @@
+% Warstwy prezentacyjne o geometrii zgodnej z site.tex.
+\tikzset{
+  etykieta/.style={font=\sffamily\large,text=black,align=center,inner sep=2pt},
+  podpis/.style={etykieta,font=\sffamily\Large\bfseries},
+  kod/.style={etykieta,font=\sffamily\large\bfseries},
+  biale/.style={fill=white,rounded corners=2pt},
+  wskazanie/.style={draw=navy!80,line width=0.85pt},
+  ruch/.style={draw=teal!85!black,line width=2.1pt,line cap=round,
+    rounded corners=3pt,-{Stealth[length=8pt,width=7pt]}},
+  powrot/.style={ruch,draw=fire!90!black},
+  przejscie/.style={rectangle,fill=teal!88!black,draw=white,
+    line width=0.8pt,minimum size=10pt,inner sep=0pt},
+  przebieg/.style={draw=navy,line width=1.5pt,-{Stealth[length=8pt,width=7pt]}},
+  ramka/.style={draw=navy!55,line width=0.8pt,rounded corners=5pt},
+}
+
+\newcommand{\RzutOrientacyjnyTerminalu}{%
+  \path[zlsin] (0,0) rectangle (40,12);
+  \path[zkb] (0,12) rectangle (40,20);
+  \path[zasin] (0,20) rectangle (40,30);
+  \path[tech] (40,0) rectangle (60,30);
+  \draw[wall] (0,0) -- (8,0) (12,0) -- (26,0) (30,0) -- (41,0) (43,0) -- (60,0)
+    -- (60,30) -- (10,30) (6,30) -- (0,30) -- cycle;
+  \draw[partition] (0,12) -- (4,12) (12,12) -- (40,12);
+  \draw[partition] (0,20) -- (23,20) (25,20) -- (40,20);
+  \draw[partition] (40,0) -- (40,24) (40,25.2) -- (40,30);
+  \draw[partition] (44,0) -- (44,7) (44,8) -- (44,10);
+  \draw[partition] (40,10) -- (41,10) (43,10) -- (60,10);
+  \draw[partition] (50,10) -- (50,14) (50,15) -- (50,24) (50,25) -- (50,30);
+  \draw[partition] (50,18) -- (60,18);
+  \draw[partition] (23,20) -- (23,25) (25,20) -- (25,25);}
+
+\newcommand{\StrefaPrzyDrzwiach}{%
+  \path[fill=amber!48,draw=amber!80!black,densely dashed,line width=1pt]
+    (36.5,22.4) rectangle (40,27);}
+
+\newcommand{\OdcinekIOtworBramy}{%
+  \draw[fencefar] (0,50) -- (180,50) (540,50) -- (700,50);
+  \draw[teal!85!black,line width=2.2pt] (240,50) -- (355,50) (369,50) -- (540,50);
+  \draw[navy,line width=1.25pt] (355,50) -- (365,50) (366,50) -- (369,50);}
+
+\newcommand{\PunktDrzwi}{%
+  \node[przejscie,rotate=45] at (40,24.6) {};}

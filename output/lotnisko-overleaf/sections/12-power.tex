@@ -1,0 +1,22 @@
+\section{Zasilanie i ochrona obwodów}
+\subsection{Przypisanie odbiorników}
+UPS-0 zasila SW-0, NAS-0, SOC-0, MON-01/02 i FW-0. Kamery, kontrolery, czytniki i zaczepy są odbiorami pośrednimi PoE i nie są ponownie dodawane do poboru AC przełącznika. SSP i SSWiN mają własne zasilacze z bateriami; nie są odbiorami UPS IT. Karty SD i dyski są wewnątrz odpowiednich urządzeń, a ich poboru nie dolicza się ponownie do obwiedni tych urządzeń.
+
+\PowerTable
+
+Dla SW użyto największego opublikowanego poboru AC 478,6 W wraz z pełnymi 384 W PD. To konserwatywna obwiednia większa niż pobór oczekiwany dla rzeczywiście obsadzonych portów. Dla NAS przyjęto 100 W mocy wyjściowej zasilacza i własne minimum sprawności 0,8, stąd 125 W AC. Analogicznie zasilacz PC 90 W daje 112,5 W, a zasilacz zapory 12 W -- 15 W. Nie są to wyniki pomiarów ani opublikowane minimalne sprawności tych zasilaczy; są jawnie przyjętymi granicami projektowymi do próby obciążenia. Monitory uwzględniono po 65 W maksymalnie, nie według poboru typowego.\cite{S-SW,S-NAS,S-PC,S-MON,S-FW}
+
+Suma wynosi \UPSLoad{} W, a po rezerwie 25\% \UPSDesign{} W. Nie dodano oddzielnego serwera AI. Centrala SSP ma granicę wejściową 0,3 A przy 230 V (69 VA) wraz z jej fabrycznym ładowaniem. Transformator SSWiN ma 40 VA. W bilansie granicy zasilania nie sumuje się ponownie ich prądów DC i ładowania.
+
+\subsection{Rozdział AC i PWP}
+Przyjęto istniejącą instalację TN-S 230 V z rozdzielnicą RSEC i ochroną przepięciową typu 2 na granicy opracowania. W modelu określono funkcjonalny interfejs istniejącego PWP przy E01, $(4{,}8,0,1{,}4)$ lokalnie; odrębny bezpotencjałowy styk NC jest doprowadzony do RSEC:PWP-NC. Jego obwód jest elektrycznie oddzielony od obwodów sieciowych.
+
+Q0: dedykowany SSP przed PWP, B6 1P+N, NHXH-J 3 $\times$ 1,5 mm$^2$ na systemie E90. Q1: UPS po PWP, C16 1P+N, dedykowany RCD typu A 30 mA i YDY 3 $\times$ 2,5 mm$^2$. Q2: SSWiN po PWP, B6 1P+N i YDY 3 $\times$ 1,5 mm$^2$. Przyjęto obciążalność po korektach co najmniej 18 A dla przewodu UPS i 13 A dla pozostałych przewodów. Maksymalne wejście wybranego UPS wynosi 10 A; nie zasilamy z niego innych gniazd budynku. Dobór RCD wymaga sprawdzenia rzeczywistego prądu upływu całego zestawu i próby bez niepożądanych zadziałań.
+
+Przy PWP odłącza się wejście AC UPS oraz fizycznie otwiera jego wejście RPO. Kabel PWP-RPO jest ujęty oddzielnie. Konfiguracja UPS: funkcja RPO, stan aktywny otwarty, opóźnienie 0 s; ustawienie fabryczne bez przypisanej funkcji byłoby niewystarczające. Dedykowany styk zatrzaskuje się, pozostaje aktywny ponad 250 ms i nie łączy się z napięciem sieciowym. Po RPO powrót wymaga odblokowania PWP i lokalnego uruchomienia UPS. Zwykły zanik sieci nie otwiera styku RPO, więc umożliwia podtrzymanie.\cite{S-UPS-GUIDE}
+
+SSP z Q0 pozostaje zasilony; niezależnie dysponuje własną baterią. SSWiN po odłączeniu Q2 może nadal pracować z baterii w obwodach SELV. Nie ma zasilania zwrotnego instalacji ogólnej z UPS. Nie przewidziano agregatu ani SZR: skala i przyjęty cel podtrzymania nie uzasadniają ich dodania.
+
+Dla obwodów B6 sprawdzenie SWZ wymaga $Z_s\leq230/(5\cdot6)=7{,}67\ \Omega$, a dla C16 przy granicy $10I_n$ -- $Z_s\leq1{,}44\ \Omega$. To granice obliczeniowe dla przyjętych charakterystyk, nie zmierzone impedancje i nie pełne sprawdzenie selektywności. Przy pracy UPS z baterii ograniczony prąd zwarcia wymaga także próby ochrony jego obwodów wyjściowych; nie wolno wyprowadzać jej skuteczności z samego warunku wejściowego TN-S.
+
+Granica zasilania z rezerwą, sprawnością UPS co najmniej 0,9, dodatkiem 300 W na jego ładowanie i obwiedniami SSP/SSWiN wynosi około \BoundaryVA{} VA. Dodatek ładowania UPS jest własnym ograniczeniem do sprawdzenia; nie zastępuje maksymalnego wejścia katalogowego 10 A. Rzeczywiste impedancje, uziemienie, RCD i charakterystyki zabezpieczeń podlegają pomiarom przed uruchomieniem.

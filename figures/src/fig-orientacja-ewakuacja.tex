@@ -1,0 +1,26 @@
+\documentclass[tikz,border=1mm]{standalone}
+\input{style}
+\input{orientacja-uklad}
+
+\begin{document}
+\begin{tikzpicture}[x=0.273cm,y=0.273cm]
+  \path[paved] (0,-8) rectangle (60,0);
+  \RzutOrientacyjnyTerminalu
+
+  \draw[ruch] (20,24.6) -- (42,24.6) -- (42,11);
+  \draw[ruch] (42,11) -- (42,-5.7);
+  \node[kod] at (16.5,27.5) {Hol po kontroli};
+  \node[etykieta] at (19,16) {Punkt kontroli};
+  \node[etykieta] at (19,6) {Hol ogólnodostępny};
+  \node[kod] at (27,-4) {Plac};
+
+  \draw[wskazanie] (40,24.6) -- (44.7,32.2);
+  \node[kod,above] at (44.7,32.2) {Drzwi techniczne (DT1)};
+  \node[etykieta,biale,align=left,anchor=west] at (43.15,17.3) {Korytarz\\techniczny};
+  \draw[wskazanie] (43,0) -- (46.5,-9.2);
+  \node[etykieta,below] at (45,-9.2) {Wejście pracowników};
+
+  \draw[ruch] (0.7,-16) -- (5.3,-16);
+  \node[kod,anchor=west] at (6.4,-16) {Przebieg koncepcyjny do potwierdzenia};
+\end{tikzpicture}
+\end{document}

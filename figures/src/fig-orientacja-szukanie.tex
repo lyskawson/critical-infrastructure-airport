@@ -1,0 +1,27 @@
+\documentclass[tikz,border=1mm]{standalone}
+\input{style}
+\input{orientacja-uklad}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \path[use as bounding box] (0,0) rectangle (16.6,15.9);
+  \path[ramka,fill=mist] (0.3,12.5) rectangle (16.3,15.5);
+  \node[podpis] at (8.3,14.54) {Zgłoszenie zdarzenia};
+  \node[etykieta] at (8.3,13.52) {Przykład z pozostawionym bagażem};
+
+  \path[ramka,fill=mist] (0.3,8.35) rectangle (16.3,11.35);
+  \node[podpis] at (8.3,10.38) {Dyżurny wybiera materiał do przeszukania};
+  \node[etykieta] at (8.3,9.35) {Wzorcowy klip, czas zdarzenia i kamery terminalu};
+
+  \path[ramka,fill=teal!13] (0.3,4.2) rectangle (16.3,7.2);
+  \node[podpis] at (8.3,6.23) {System wyszukuje podobne ujęcia};
+  \node[etykieta] at (8.3,5.2) {Lista klipów z miniaturami według podobieństwa};
+
+  \path[ramka,fill=mist] (0.3,0.05) rectangle (16.3,3.05);
+  \node[podpis] at (8.3,2.1) {Dyżurny weryfikuje wyniki};
+  \node[etykieta] at (8.3,1.08) {Porównuje ujęcia i odtwarza trasę osoby};
+
+  \foreach \y in {12.5,8.35,4.2}
+    \draw[przebieg] (8.3,\y) -- (8.3,{\y-1.15});
+\end{tikzpicture}
+\end{document}

@@ -1,39 +1,31 @@
-\section{Monitoring CCTV i rola analityki}
-\lead{Monitoring wizyjny (CCTV) daje operatorowi obraz potrzebny do oceny zdarzenia. W holu przydaje się szeroki widok, przy przejściu kilka kierunków obserwacji, a wzdłuż ogrodzenia możliwość wykrywania po zmroku.}
+\section{Monitoring wizyjny i analityka obrazu}
+\label{plan:monitoring}
+\begin{opisrysunku}
+\duzyrysunek{figures/fig-orientacja-monitoring.pdf}
 
-\subsection*{Która kamera do którego zadania?}
+W terminalu pracuje \textbf{10 kamer stałych w świetle widzialnym}. Dwie kamery nad punktem kontroli bezpieczeństwa (PK1) rejestrują obsługę tac i kontrolę dodatkową. Decyzję o bagażu podejmuje operator przy skanerze. Stanowiska i obieg tacy opisuje \hyperlink{section.13}{\underline{rozdział 13}}.
 
-\begin{center}
-\begin{tabularx}{\linewidth}{@{}P{3.55cm}Y@{}}
-\toprule
-Zadanie & Dobór sprzętu \\
-\midrule
-\textbf{Zobaczyć sytuację w terminalu i przy bramie} & \textbf{11 kamer stałych w świetle widzialnym.} Przykładowa AXIS P3265-LVE ma regulowany kąt widzenia. Dwie z tych kamer pokazują przebieg obsługi tac i kontroli dodatkowej (rozdział 13)~\cite{S-CAM}. \\
-\textbf{Dostrzec ruch wzdłuż ogrodzenia po ciemku} & \textbf{2 kamery termowizyjne.} AXIS Q1972-E wykorzystuje różnice temperatur. Dla odcinka ogrodzenia przyjęto węższy kąt widzenia, żeby zachować więcej szczegółów z daleka. Zasięg analityki wymaga potwierdzenia w próbach~\cite{S-Q1972,S-PD}. \\
-\textbf{Sprawdzić szczegóły po alarmie} & \textbf{1 kamera obrotowa ze zbliżeniem.} Operator kieruje kamerę AXIS Q6355-LE na wskazane miejsce i wybiera kadr. Automatyczne prowadzenie obiektu wymaga potwierdzenia położenia kamer i ich współpracy~\cite{S-Q6355,S-PDPTZ}. \\
-\bottomrule
-\end{tabularx}
-\end{center}
+Algorytm działa na żywo w kamerze. Kamera przy drzwiach technicznych (KT07) mierzy czas pobytu w wyznaczonym polu. Kamera patrząca od przodu na wyjście z kontroli (KT03) wykrywa przekroczenie linii w niewłaściwą stronę. Dyżurny sprawdza obraz, kontekst i w razie potrzeby inne ujęcie. Po zdarzeniu może uruchomić \odsylografiki{plan:szukanie}{wyszukiwanie w zapisanych klipach}~\cite{S-AOA,S-AOA2,S-CAM}.
 
-\subsection*{Dlaczego cztery ujęcia przy wyjściu z kontroli?}
-W przejściu jedna osoba może zasłonić drugą albo walizka może zasłonić część sylwetki. Cztery kamery stałe oglądają to samo przejście z przodu, z tyłu i z obu boków. Gdy jedno ujęcie jest nieczytelne, operator może sięgnąć po inne. Rozdział 10 pokazuje rzut tego przejścia i obliczenie wymaganej szczegółowości obrazu~\cite{S-PXD}.
+\odsylografiki{plan:scenariusze}{Scenariusze w terminalu} \quad
+\odsylografiki{plan:ujecia}{Cztery kierunki ujęć} \quad
+\odsylografiki{plan:monitoring-teren}{Kamery na terenie}
+\end{opisrysunku}
 
-\begin{center}
-\includegraphics[width=0.88\linewidth]{figures/fig-orientacja-ujecia.pdf}
-\captionof*{figure}{Cztery ujęcia tego samego przejścia. Strzałka pokazuje zwykły kierunek ruchu.}
-\end{center}
+\stronarysunku{plan:monitoring-teren}{Kamery przy ogrodzeniu i drodze serwisowej}
+\begin{opisrysunku}
+\duzyrysunek{figures/fig-orientacja-monitoring-teren.pdf}
 
-\clearpage
-\subsection*{Co robi algorytm, a co operator?}
-\begin{note}{Przykład: osoba wraca w kierunku kontroli}
-Kamera wykrywa osobę i śledzi jej ruch we własnym kadrze. Ustawiona reguła nadaje temu ruchowi znaczenie. Gdy osoba przecina wirtualną linię w kierunku stanowisk kontroli, dyżurny dostaje zgłoszenie wraz z obrazem. To dyżurny ocenia ujęcie i w razie potrzeby kontaktuje się z kierownikiem zmiany~\cite{S-AOA,S-AOA2}.
-\end{note}
+Dwie kamery termowizyjne (KP01 i KP02) wykrywają ruch przecinający linie wzdłuż ogrodzenia. Kamera stała za bramą (KP03) wykrywa ruch w stronę strefy operacyjnej. Dyżurny sprawdza ujęcia i wpisy dostępu, a kamerą obrotową ze zbliżeniem (PTZ1) ogląda szczegóły. Współpracę kamer przy alarmie trzeba potwierdzić podczas prób~\cite{S-Q1972,S-PD,S-Q6355,S-PDPTZ}. \odsylografiki{plan:zagrozenia-teren}{Linie ostrzeżenia i alarmu na rzucie terenu}.
 
-\textbf{Na żywo} analiza działa w kamerze. Obserwacja czasu albo kierunku ruchu daje sygnał do sprawdzenia. Tłok lub osoba zasłonięta przez bagaż utrudniają działanie reguły. Dla ogrodzenia reguły odnoszą się do stref wyznaczonych w obrazie. Rozdział 11 pokazuje ich działanie i kryteria prób~\cite{S-PD}.
+\textbf{14 kamer, 7 dni ciągłego zapisu.} Jedenaście kamer stałych, jedna obrotowa i dwie termowizyjne dają łącznie 76 Mb/s. Tydzień nagrań zajmuje 5,7456 TB, a po doliczeniu 25\% rezerwy 7,182 TB. Projekt przydziela 8 TB użytkowych. Zasilona kamera może po utracie łączności nagrywać na kartę pamięci, jeśli włączono zapis awaryjny~\cite{S-SS2}.
+\end{opisrysunku}
 
-\textbf{Po zdarzeniu} dyżurny przeszukuje zapis. W AXIS Camera Station Pro można zawęzić wyniki według czasu, koloru ubrania i podobieństwa wyglądu. Podobny ubiór jest wskazówką. Operator porównuje ujęcia, ocenia, czy widzi tę samą osobę, i układa klipy w kolejności, żeby odtworzyć przebieg zdarzenia~\cite{S-VMS,S-SS2}.
+\stronarysunku{plan:ujecia}{Cztery kierunki ujęć przy wyjściu z kontroli}
+\begin{opisrysunku}
+\duzyrysunek{figures/fig-orientacja-ujecia.pdf}
 
-\subsection*{Ile nagrań trzeba pomieścić?}
-Projekt zakłada \textbf{7 dni zapisu ciągłego z 14 kamer}. Dwanaście strumieni obrazu widzialnego po 6 Mb/s i dwa termowizyjne po 2 Mb/s dają razem 76 Mb/s. W ciągu tygodnia powstaje 5,7456 TB nagrań, czyli \textbf{7,182 TB z rezerwą 25\%}. Stąd przydział \textbf{8 TB użytkowych} na nagrania. Szczegółowy bilans łączy znajduje się w rozdziale 7.
+Przy \odsylografiki{plan:scenariusze}{ruchu pod prąd (S2)} zgłoszenie powstaje w kamerze frontowej (KT03). Gdy tłum albo bagaż zasłania moment przecięcia linii, dyżurny może porównać nagrania z pozostałych kierunków. Geometrię i wymaganą szczegółowość obrazu opisuje rozdział~10~\cite{S-PXD}.
 
-Po przerwaniu łączności z serwerem zasilona kamera może nagrywać na kartę pamięci, jeśli włączono zapis awaryjny. Utrata zasilania zatrzymuje zapis. Samą awarię magazynu nagrań trzeba sprawdzić osobno~\cite{S-SS2}.
+\odsylografiki{plan:monitoring}{Położenie czterech kamer w terminalu}
+\end{opisrysunku}

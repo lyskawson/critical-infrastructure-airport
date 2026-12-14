@@ -1,0 +1,53 @@
+\documentclass[tikz,border=1mm]{standalone}
+\input{style}
+\input{site}
+\input{orientacja-uklad}
+
+\begin{document}
+\begin{tikzpicture}[x=0.040cm,y=0.040cm,
+  termiczna/.style={camdot,fill=fire!85!black,minimum size=9pt,line width=0.8pt},
+  widzialna/.style={camdot,minimum size=9pt,line width=0.8pt},
+  obrotowa/.style={ptzdot,minimum size=10pt,line width=0.8pt},
+  termokierunek/.style={ruch,draw=fire!90!black,line width=1.5pt},
+  stalykierunek/.style={ruch,draw=navy,line width=1.5pt},
+  obrotkierunek/.style={ruch,draw=amber!85!black,line width=1.5pt,densely dashed}]
+  \begin{scope}
+    \clip (148,12) rectangle (555,137);
+    \SiteZones
+    \SitePavement
+    \SiteTerminalOutline
+    \OdcinekIOtworBramy
+  \end{scope}
+  \node[kod] at (192,111) {Płyta\\postojowa};
+  \node[kod,biale] at (210,34) {Terminal};
+  \node[kod] at (404,126) {Strefa operacyjna};
+  \node[etykieta] at (466,26) {Ogrodzenie (OG1)};
+  \draw[wskazanie] (479,34) -- (479,50);
+  \node[etykieta] at (313,24) {Brama (B1)};
+  \draw[wskazanie] (336,29) -- (360,50);
+
+  \draw[termokierunek] (244,54) -- ++(53,0);
+  \draw[termokierunek] (536,54) -- ++(-51,0);
+  \draw[stalykierunek] (368,62) -- ++(0,30);
+  \draw[obrotkierunek] (370,54) -- ++(63,0);
+  \node[termiczna] at (244,54) {};
+  \node[termiczna] at (536,54) {};
+  \node[widzialna] at (368,62) {};
+  \node[obrotowa] at (370,54) {};
+  \draw[wskazanie] (244,54) -- (272,75);
+  \node[kod,biale] at (279,78) {KP01};
+  \draw[wskazanie] (536,54) -- (528,75);
+  \node[kod,biale] at (528,80) {KP02};
+  \draw[wskazanie] (368,83) -- (400,88);
+  \node[kod,biale] at (410,89) {KP03};
+  \draw[wskazanie] (373,53) -- (394,36);
+  \node[kod,biale] at (400,33) {PTZ1};
+
+  \node[termiczna] at (157,-4) {};
+  \node[etykieta,anchor=west] at (173,-4) {Kamery termowizyjne (KP01, KP02)};
+  \node[widzialna] at (157,-20) {};
+  \node[etykieta,anchor=west] at (173,-20) {Kamera stała na drogę serwisową (KP03)};
+  \node[obrotowa] at (157,-36) {};
+  \node[etykieta,anchor=west] at (173,-36) {Kamera obrotowa (PTZ1), kierunek spoczynkowy};
+\end{tikzpicture}
+\end{document}

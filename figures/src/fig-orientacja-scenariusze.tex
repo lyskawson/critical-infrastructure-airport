@@ -1,0 +1,33 @@
+\documentclass[tikz,border=1mm]{standalone}
+\input{style}
+\input{orientacja-uklad}
+
+\begin{document}
+\begin{tikzpicture}[x=0.273cm,y=0.273cm]
+  \RzutOrientacyjnyTerminalu
+  \StrefaPrzyDrzwiach
+  \PunktDrzwi
+  \node[kod] at (11,23.2) {Hol po\\kontroli};
+  \node[kod] at (17,15.9) {Punkt kontroli (PK1)};
+  \node[kod] at (20,6) {Hol ogólnodostępny};
+  \node[etykieta] at (46.6,16.9) {Korytarz\\techniczny};
+
+  \draw[fire!90!black,line width=1.5pt,dash pattern=on 2pt off 1pt] (22.6,23.6) -- (25.4,23.6);
+  \draw[powrot] (24,27.7) -- (24,21);
+  \draw[wskazanie] (21.5,32.4) -- (24,28.2);
+  \node[podpis,anchor=south] at (16,32.4) {Ruch pod prąd (S2)};
+  \draw[wskazanie] (39,27) -- (44.5,32.4);
+  \node[podpis,anchor=south] at (44.3,32.4) {Pobyt przy drzwiach (S1)};
+  \draw[wskazanie] (40,24.6) -- (43,22.9);
+  \node[etykieta,anchor=west,biale,align=left] at (43,22.9) {Drzwi techniczne\\(DT1)};
+
+  \draw[wskazanie] (25.4,23.6) -- (28.1,23.6);
+  \node[etykieta,anchor=west,biale,align=left] at (28.1,23.6) {Linia\\w kadrze};
+
+  \path[fill=amber!48,draw=amber!80!black,densely dashed,line width=1pt]
+    (0.7,-6.8) rectangle (3.3,-4.6);
+  \node[etykieta,anchor=west] at (4.4,-5.7) {Obszar obserwacji w holu};
+  \draw[powrot] (33,-5.7) -- (37,-5.7);
+  \node[etykieta,anchor=west] at (37.9,-5.7) {Z holu do kontroli};
+\end{tikzpicture}
+\end{document}

@@ -1,21 +1,27 @@
-\documentclass[tikz,border=2mm]{standalone}
+\documentclass[tikz,border=1mm]{standalone}
 \input{style}
+\input{orientacja-uklad}
 
 \begin{document}
-\begin{tikzpicture}[x=1cm,y=1cm,
-  podpis/.style={font=\sffamily\small\bfseries,text=black,align=center},
-  opis/.style={font=\sffamily\footnotesize,text=black,align=center},
-  kierunek/.style={draw=teal!85!black,line width=1.3pt,-{Stealth[length=6pt]}}]
-  \path[fill=teal!14,rounded corners=3pt] (0,0) rectangle (7,3.8);
-  \path[fill=muted!14,rounded corners=3pt] (7.4,0) rectangle (14.4,3.8);
-  \node[podpis] at (3.4,3.4) {Hol po kontroli};
-  \node[podpis] at (11,3.4) {Korytarz techniczny};
-  \draw[navy!75,line width=1.25pt] (7.2,0) -- (7.2,0.45) (7.2,2.9) -- (7.2,3.8);
-  \draw[kierunek] (11.8,2.3) -- (2.6,2.3);
-  \node[opis,anchor=south] at (7.2,2.33) {Wejście po sprawdzeniu uprawnienia};
-  \draw[kierunek] (2.6,0.95) -- (11.8,0.95);
-  \node[opis,anchor=north] at (7.2,0.92) {Mechaniczne wyjście};
-  \fill[navy!80] (8,1.73) circle[radius=2.2pt];
-  \node[opis,anchor=west] at (8.1,1.73) {Czytnik od strony korytarza};
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \path[zasin] (0,0) rectangle (8.3,11.9);
+  \path[tech] (8.3,0) rectangle (16.6,11.9);
+  \draw[wall,line width=2.2pt] (8.3,0) -- (8.3,2.5) (8.3,8.5) -- (8.3,11.9);
+  \node[podpis] at (4.15,11.05) {Hol po kontroli};
+  \node[podpis] at (12.45,11.05) {Korytarz techniczny};
+  \node[podpis,biale] at (8.3,9.56) {Drzwi techniczne (DT1)};
+  \draw[wskazanie] (8.3,9.2) -- (8.3,8.5);
+
+  \draw[ruch] (14.63,6.7) -- (1.97,6.7);
+  \node[kod,biale] at (8.3,7.52) {Wejście na kartę};
+  \node[przejscie,minimum size=13pt] at (8.8,8.55) {};
+  \draw[wskazanie] (8.8,8.55) -- (10,8.55);
+  \node[etykieta,anchor=west,align=left] at (10,8.55) {Czytnik od strony korytarza};
+
+  \draw[przebieg,line width=2.1pt] (1.97,3.55) -- (14.63,3.55);
+  \node[kod,biale] at (8.3,4.42) {Mechaniczne wyjście};
+  \fill[navy] (8.07,2.55) circle[radius=0.1];
+  \draw[wskazanie] (8.07,2.55) -- (7.2,1.55);
+  \node[etykieta,anchor=east] at (7.2,1.55) {Klamka od strony holu};
 \end{tikzpicture}
 \end{document}

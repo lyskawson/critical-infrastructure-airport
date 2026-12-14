@@ -1,0 +1,21 @@
+\section{Geometria terenu i lokalizacje}
+Układ SITE ma początek w południowo-zachodnim narożniku prostokąta 80 $\times$ 60 m. Oś $x$ wskazuje umowny wschód, $y$ północ, $z$ wysokość nad poziomem terenu lub posadzki. Poziom posadzki przyjęto równy terenowi. Lokalny układ T0 ma początek w punkcie SITE $(20,25,0)$, bez obrotu:
+\[
+x_{\mathrm{SITE}}=20+x_{\mathrm{T0}},\quad
+ y_{\mathrm{SITE}}=25+y_{\mathrm{T0}},\quad z_{\mathrm{SITE}}=z_{\mathrm{T0}}.
+\]
+
+Obrys T0 to SITE $(20,25)$--$(44,41)$. Plac wejściowy A01 zajmuje $(20,15)$--$(44,25)$, parking A02 $(48,20)$--$(74,50)$, pas wjazdowy i stanowisko C08 w A03 $(63,10)$--$(69,20)$, a A04 $(0,52)$--$(80,60)$ jest wyłącznie kontekstem operacyjnym. Współrzędne wszystkich miejsc parkingowych, pasa manewrowego, dostępnego miejsca i dojścia pieszego są zapisane w modelu. Drzwi zewnętrzne istnieją jawnie; dawny rzut z samymi drzwiami wewnętrznymi został wyłączony.
+
+\OpeningTable
+
+Brama G01 znajduje się w SITE $(65,10)$, ma dwa ręczne skrzydła i strefę otwarcia $x=63$--67, $y=10$--12 m. Pas dla pojazdów ma 4 m szerokości i łączy się z alejką $y=25$--38. Usunięto P04 i P05, które go przecinały; pozostaje \ParkingCount{} miejsc z zachowanymi ID i dostępnym P01. Wolny korytarz ma $x=63$--67 aż do $y=28$. Istniejące ogrodzenie parkingu łączy boki bramy z granicami A02; jego łamana i otwarta przerwa piesza są w modelu. Nie jest to projekt całego ogrodzenia lotniska. Dojście piesze ma szerokość 1,5 m, prowadzi zachodnim brzegiem parkingu do otwartej przerwy $(48,30)$ i dalej przez $(46{,}5,30)$, $(46{,}5,23{,}5)$, $(40,23{,}5)$ do D01. Nie przecina pasa wjazdowego G01. Wyjścia E03 i E02 prowadzą na otwarte place A05/A06 po wschodniej i zachodniej stronie terminalu. Założono wejścia bez stopnia, progi do 0,02 m i miejsce obrotu 1,5 m.
+
+\subsection*{Sprawdzenie przejazdu przy zajętych miejscach}
+Pojazd obliczeniowy to własny model samochodu 4,5 $\times$ 1,8 m: rozstaw osi 2,7 m, zwisy po 0,9 m, minimalny promień toru tylnej osi 5 m i maksymalny kąt skrętu 30$^\circ$. Przyjęto prędkość do 5 km/h. Tor tylnej osi biegnie od $(65,5)$ do $(65,28)$, następnie po ćwiartce okręgu o środku $(59,28)$ i promieniu 6 m do $(59,34)$, dalej do $(55,34)$. Kąt skrętu wynosi $\arctan(2{,}7/6)=24{,}23^\circ$.
+
+Sprawdzono obwiednię nadwozia z marginesem 0,2 m przy każdym z 368 położeń w każdym kierunku; krok tylnej osi wynosi najwyżej 0,1 m. Granica przemieszczenia narożnika między próbkami 0,15 m jest mniejsza od marginesu. Wszystkie pozostałe obrysy stanowisk traktowano jako zajęte przeszkody. Obwiednia pozostaje w wolnym korytarzu lub alejce, nie przecina stanowisk, pasa pieszego, studzienek ani podstawy C08. Wjazd wymaga pełnego otwarcia i ustalenia skrzydeł G01. Jest to kontrola modelu przyjętego pojazdu i toru; nie jest próbą terenową ani analizą ciężarówek czy parkowania w każdym stanowisku.
+
+Szafa N0 znajduje się w R104 przy $(6{,}8,14{,}8)$ lokalnie, z obrysem przeszkody OB-RACK i wolnym przejściem serwisowym od strony wschodniej. CSP w R103 ma punkt obsługi $(1,11)$ na wysokości 1,5 m; KP-I01 jest obok na $(2{,}2,11)$, a stanowisko SOC przy $(3,13)$. Urządzenia zewnętrzne to C06 na elewacji, C07 na słupie 4 m oraz C08 na słupie 3 m przy $(63,20)$; podstawa słupa leży poza pasem przy $(62{,}8,20)$, a uchwyt odsuwa środek optyczny o 0,2 m do strony wnętrza pasa. Ich rzeczywiste współrzędne montażu, a nie symbole zespołów, znajdują się w tabeli kamer i rejestrze.
+
+W tej wersji nie włącza się dawnych rysunków planu, terminalu, architektury, AI ani zasilania: przedstawiają poprzedni model czterech budynków. Dane geometryczne i tabele są dokumentacją pośrednią do odtworzenia aktualnych rysunków wektorowych; nie przedstawia się archiwalnej ilustracji jako aktualnego rzutu.

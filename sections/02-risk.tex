@@ -1,44 +1,32 @@
 \section{Zagrożenia i cele ochrony}
-\lead{Operator zaczyna od konkretnego pytania: co się wydarzyło i czy trzeba zareagować? Samo wykrycie ruchu może oznaczać zwykłe zachowanie albo incydent. Znaczenie nadają mu miejsce i okoliczności.}
+\label{plan:scenariusze}
+\begin{opisrysunku}
+\duzyrysunek{figures/fig-orientacja-scenariusze.pdf}
 
-\subsection*{W terminalu}
+\textbf{Dłuższy pobyt przy drzwiach technicznych (S1).} Poza godzinami obsługi zaplecza kamera oznacza fragment nagrania, gdy ta sama osoba pozostaje dłużej niż 120 sekund w polu po stronie holu przy drzwiach technicznych (DT1). Dyżurny widzi kadr, stan drzwi i ostatnie wpisy dostępu. Sprawdza obraz i w razie wątpliwości kieruje na miejsce patrol lub personel. Próg 120 sekund podlega próbom.
 
-\textbf{Ktoś długo stoi przy drzwiach technicznych (S1).} Poza godzinami obsługi zaplecza kamera zgłasza pobyt dłuższy niż dwie minuty w wyznaczonym miejscu. Dyżurny sprawdza obraz i zapis otwarć drzwi. Może poprosić patrol, żeby podszedł na miejsce. Dwie minuty to próg przyjęty w koncepcji do sprawdzenia w próbach.
+\textbf{Ruch pod prąd (S2).} Zgłoszenie powstaje, gdy osoba przekracza wirtualną linię od holu po kontroli w stronę stanowisk. Dyżurny widzi dwa ujęcia i klip od 10 sekund przed zdarzeniem do 20 sekund po nim. Jeśli pasażer idzie dalej pod prąd, dyżurny powiadamia kierownika zmiany punktu kontroli bezpieczeństwa (PK1). Kierownik decyduje o zatrzymaniu i ponownej kontroli. Przy zasłoniętym przejściu pomaga \odsylografiki{plan:ujecia}{widok z boku}.
+\end{opisrysunku}
 
-\textbf{Ktoś idzie pod prąd w stronę kontroli (S2).} Kamera zgłasza ruch z holu po kontroli w kierunku stanowisk kontroli. Dyżurny sprawdza, czy to krótkie cofnięcie się pasażera, przejście pracownika czy zdarzenie wymagające reakcji. W razie potrzeby powiadamia kierownika zmiany.
+\stronarysunku{plan:zagrozenia-teren}{Zdarzenia przy ogrodzeniu i wjeździe}
+\begin{opisrysunku}
+\duzyrysunek{figures/fig-orientacja-scenariusze-teren.pdf}
 
-\subsection*{Przy ogrodzeniu i wjeździe służbowym}
+\textbf{Naruszenie ogrodzenia (S4).} Termowizja wykrywa człowieka lub pojazd. Po przekroczeniu linii ostrzeżenia (L1) dyżurny widzi wpis o niskim priorytecie. Przy przekroczeniu linii alarmu (L2) widzi lokalizację na mapie i obraz z kamery obrotowej. Potwierdza obiekt i wysyła patrol. Jeśli obiekt zmierza ku strefie operacyjnej, powiadamia służbę operacyjną lotniska.
 
-\textbf{Ktoś zbliża się do ogrodzenia albo je przekracza (S4).} Termowizja pomaga dostrzec człowieka również po zmroku. Ostrzeżenie zwraca uwagę dyżurnego na fragment ogrodzenia. Przy alarmie sprawdza on obraz i po potwierdzeniu kieruje patrol na miejsce. Jeżeli sytuacja dotyczy ruchu w rejonie płyty lub drogi kołowania, przekazuje informację służbie operacyjnej.
+\textbf{Nieuprawniony przejazd (S5).} Dyżurny dostaje kadr i wpis kontroli dostępu, gdy obiekt przekracza linię za bramą (L3) przy zamkniętej bramie albo gdy przecinają ją kolejno dwa pojazdy przy jednym przyznanym dostępie. Dyżurny porównuje kadr z wpisem i kieruje patrol do kierowcy. Po stwierdzeniu braku uprawnienia przechodzi do procedury naruszenia ogrodzenia (S4).
 
-\textbf{Za bramą pojawia się pojazd bez wyraźnego potwierdzenia wjazdu (S5).} Dyżurny porównuje ujęcie z drogi serwisowej z zapisem dostępu. Rozbieżność sprawdza patrol. Zgodność godzin ułatwia weryfikację, a wątpliwości ocenia człowiek.
+\odsylografiki{plan:monitoring-teren}{Kamery terenowe} \quad
+\odsylografiki{plan:brama}{Brama i furtka}
+\end{opisrysunku}
 
-\begin{note}{Po incydencie}
-Po zgłoszeniu pozostawionego bagażu dyżurny może przejrzeć nagrania z danego miejsca i czasu. Wyszukiwanie podobnego wyglądu pomaga znaleźć kolejne ujęcia do sprawdzenia. W projekcie jest to scenariusz analizy nagrania (S3).
-\end{note}
+\stronarysunku{plan:szukanie}{Wyszukiwanie w nagraniach po zdarzeniu (S3)}
+\begin{opisrysunku}
+\duzyrysunek{figures/fig-orientacja-szukanie.pdf}
 
-Włamanie i wymuszone otwarcie drzwi omawia rozdział 4, pożar rozdział 5, a działania po utracie zasilania rozdziały 14 i 16. Szczegółowe reguły i próby analityki opisują rozdziały 11 i 18.
+Po zgłoszeniu, na przykład pozostawionego bagażu, dyżurny wybiera klip z osobą do sprawdzenia, zakres czasu i \odsylografiki{plan:monitoring}{kamery terminalu}. System AXIS Camera Station Pro szereguje wyniki według podobieństwa wyglądu i pokazuje miniatury klipów.
 
-\clearpage
-\subsection*{Jedno zgłoszenie, dwie możliwe reakcje}
+Dyżurny porównuje sylwetkę, ubiór i kolejność ujęć, odtwarza trasę na \odsylografiki{plan:terminal}{rzucie terminalu} i w razie potrzeby eksportuje materiał zgodnie z procedurą. Podobny ubiór może wskazać kilka osób, więc każdy wynik wymaga oceny człowieka. Wyszukiwanie uruchamia operator na zarejestrowanym materiale~\cite{S-VMS,S-SS2}.
 
-\lead{Pasażer wyszedł już z kontroli. Po chwili odwraca się i przekracza linię w kierunku, z którego przyszedł. Kamera zgłasza ruch pod prąd. Dyżurny sprawdza, co wydarzyło się tuż przed zgłoszeniem i co dzieje się dalej.}
-
-\begin{center}
-\includegraphics[width=\linewidth]{figures/fig-orientacja-zgloszenie.pdf}
-\captionof*{figure}{Schemat kierunków ruchu przy wyjściu z kontroli. Przecięcie linii w niewłaściwą stronę uruchamia zgłoszenie.}
-\end{center}
-
-\begin{center}
-\begin{tabularx}{\linewidth}{@{}YY@{}}
-\toprule
-\textbf{Podróżny cofa się na chwilę} & \textbf{Podróżny idzie dalej w stronę kontroli} \\
-\midrule
-Na nagraniu widać, że podróżny podnosi pozostawiony przedmiot i wraca do holu. Dyżurny może zakończyć sprawdzenie, jeśli obraz tłumaczy zdarzenie. &
-Na nagraniu widać dalszy ruch w stronę stanowisk. Dyżurny informuje kierownika zmiany, który decyduje o reakcji na miejscu. \\
-\bottomrule
-\end{tabularx}
-\end{center}
-
-\subsection*{Kiedy potrzebne jest drugie ujęcie?}
-Walizka lub tłum mogą zasłonić moment przecięcia linii. Dyżurny może wtedy sprawdzić obraz z innego kierunku, zanim oceni zdarzenie. Przykład pokazuje, po co projekt przewiduje kilka ujęć tego samego przejścia. Ich rozmieszczenie opisuje rozdział 10.
+Warunki i ograniczenia reguł analityki opisuje rozdział~11, a próby odbiorowe rozdział~18.
+\end{opisrysunku}

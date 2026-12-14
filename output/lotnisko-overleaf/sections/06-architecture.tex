@@ -1,0 +1,8 @@
+\section{Architektura i integracja}
+CCTV i KD korzystają z jednej gwiazdy Ethernet w N0. SW-0 zasila kamery oraz pięć kontrolerów przez PoE. SOC-0 uruchamia AXIS Camera Station Pro z Secure Entry, zapisuje obraz na NAS-0 i pokazuje zdarzenia KD oraz alarm analityki C08. Przy alarmie drzwi operator otrzymuje identyfikator przejścia i przypisany obraz: D01 -- C01, D02 -- C04, D03/D04 -- przegląd C05, G01 -- C08. Kadr C05 nie zastępuje obrazu wnętrza SOC/IT.\cite{S-VMS}
+
+Integracja SSWiN z obsługą jest lokalna: KP-I01 w SOC pokazuje nazwę linii i strefę, a dyżurny wybiera właściwy kadr. Nie zakłada się nieudokumentowanej natywnej integracji protokołu VERSA z VMS. ETHM-1 Plus służy serwisowi lokalnemu DLOADX w wydzielonym VLAN; nie jest bramką SSP. Alarmy KD i CCTV są w aplikacji, alarmy SSWiN na manipulatorze, a SSP na panelu CSP w tym samym pomieszczeniu. To jawny zakres integracji funkcjonalnej małego obiektu.
+
+CSP-0 ma własne zasilanie i pętlę. OUT1/OUT8 przekazują przez dwa nadzorowane przewody tylko wspólny pożar i uszkodzenie do Z11/Z12 SSWiN. Szczegółowy adres pożaru dyżurny czyta bezpośrednio z CSP. Nie zaprojektowano kasowania, blokowania ani konfigurowania SSP z komputera SOC. Nie dodano bramki IP o niepotwierdzonym interfejsie.
+
+Wszystkie informacje odnoszą się do jednoznacznych ID. Rejestr zawiera \DeviceCount{} urządzeń lub zespołów, wraz z dyskami, kartami i bateriami, i \ConnectionCount{} połączeń. Akcesoria mechaniczne bez własnego przewodu pozostają składnikami przejść. Fabryczne połączenia wewnętrzne są oznaczone osobno od kabla kupowanego na metry. Źródłem modelu jest wyłącznie \texttt{data/design.json}; eksport do tekstu nie stanowi drugiego projektu.

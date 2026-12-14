@@ -1,0 +1,13 @@
+\section{Ryzyka i wymagane zachowanie}
+Podział publiczny, pracowniczy i ograniczonego dostępu służy organizacji tego modelu; nie jest formalnym podziałem lotniczych stref zastrzeżonych. Przyjęto jedną strefę pożarową SP0 i kategorię ZL III: niski budynek, bez noclegów i bez pomieszczenia dla ponad 50 osób niebędących stałymi użytkownikami. IT jest zwykłym zamykanym pomieszczeniem, bez odrębnej strefy pożarowej i systemu gaszenia.
+
+\begin{tabularx}{\linewidth}{@{}P{32mm}Y Y@{}}
+\toprule Zdarzenie & Ochrona i jej granica & Reakcja przy awarii\\\midrule
+Dostęp bez uprawnienia & Karta, PIN w SOC/IT, stan drzwi, przypisany obraz. Karta nie dowodzi, kto fizycznie przeszedł. & Lokalna lista uprawnień; bez sieci unieważniona karta wymaga potwierdzenia aktualizacji lub dozoru.\\
+Włamanie lub napad & Dwie strefy SSWiN, linie 2EOL i przycisk napadowy; nie projektuje się pełnego dozoru ogrodzenia. & Lokalny alarm i klawiatura; patrol zastępuje niedostępny wspólny podgląd.\\
+Pożar & Wykrywanie i sygnalizacja we wszystkich pomieszczeniach; bez opóźnienia na weryfikację obrazu. & Własna bateria CSP i mechaniczne wyjścia; LAN oraz AI nie uczestniczą w torze bezpieczeństwa.\\
+Utrata IT lub energii & UPS, lokalne listy KD i zapis kamer na kartach przy zachowanym PoE. & Po utracie PoE obraz i KD przestają działać; swobodne wyjście pozostaje.\\
+Błędny alarm analityki & Jedna reguła w jednej kamerze, ocena TP/FP/FN i czasu pracy operatora. & Wyłączenie analityki nie ogranicza SSP ani fizycznej ochrony przejść.\\\bottomrule
+\end{tabularx}
+
+Przyjęte cele odbiorowe: zdarzenie KD/SSWiN z identyfikatorem w SOC do 5 s przy sprawnej sieci; siedem dni zapisu przy ograniczeniu bitrate; 30 min pracy IT/KD z UPS; 24 h dozoru i następnie 30 min alarmu SSP, a dla SSWiN 24 h i 15 min alarmu. Są to cele własne, nie przytoczone bez dostępu wymagania norm. Jedna gwiazda LAN i jeden komputer SOC pozostają pojedynczymi punktami awarii; nie deklaruje się rekonwergencji ani redundancji serwera.

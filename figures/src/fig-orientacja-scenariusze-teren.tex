@@ -1,0 +1,36 @@
+\documentclass[tikz,border=1mm]{standalone}
+\input{style}
+\input{site}
+\input{orientacja-uklad}
+
+\begin{document}
+\begin{tikzpicture}[x=0.040cm,y=0.040cm]
+  \begin{scope}
+    \clip (148,12) rectangle (555,137);
+    \SiteZones
+    \SitePavement
+    \SiteTerminalOutline
+    \OdcinekIOtworBramy
+    \draw[lineL1,line width=1.7pt] (240,40) -- (540,40);
+    \draw[lineL2,line width=1.7pt] (240,50) -- (355,50) (369,50) -- (540,50);
+    \draw[lineL3,line width=1.7pt] (250,80) -- (540,80);
+  \end{scope}
+  \node[kod] at (194,111) {Płyta\\postojowa};
+  \node[kod,biale] at (210,34) {Terminal};
+  \node[kod] at (404,126) {Strefa operacyjna};
+  \draw[powrot] (360,57) -- (360,96);
+  \node[podpis,biale,anchor=west] at (376,100) {Ruch za bramą (S5)};
+  \draw[wskazanie] (360,50) -- (345,25);
+  \node[etykieta,biale,anchor=east] at (345,25) {Brama (B1)};
+  \node[kod,biale] at (453,63) {Ogrodzenie (OG1) i alarm (S4)};
+  \draw[wskazanie] (509,59) -- (509,50);
+  \node[etykieta,biale] at (447,26) {Teren ogólnodostępny};
+
+  \draw[lineL1,line width=1.7pt] (151,-4) -- (189,-4);
+  \node[etykieta,anchor=west] at (197,-4) {Linia ostrzeżenia (L1) przed ogrodzeniem};
+  \draw[lineL2,line width=1.7pt] (151,-20) -- (189,-20);
+  \node[etykieta,anchor=west] at (197,-20) {Linia alarmu (L2) na chronionym ogrodzeniu};
+  \draw[lineL3,line width=1.7pt] (151,-36) -- (189,-36);
+  \node[etykieta,anchor=west] at (197,-36) {Linia za bramą (L3) u wejścia do strefy operacyjnej};
+\end{tikzpicture}
+\end{document}
