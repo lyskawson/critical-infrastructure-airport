@@ -1,0 +1,43 @@
+\documentclass[tikz,border=1mm]{standalone}
+\input{style}
+
+\begin{document}
+\begin{tikzpicture}[x=0.265cm,y=0.207cm,
+  podpis/.style={font=\sffamily\small\bfseries,text=black,align=center,inner sep=2pt},
+  pokoj/.style={podpis,font=\sffamily\footnotesize}]
+  % Proporcje stref i położenie przejść według układu T w site.tex.
+  \path[paved] (0,-6) rectangle (60,0) (0,30) rectangle (60,38);
+  \path[zlsin] (0,0) rectangle (40,12);
+  \path[zkb] (0,12) rectangle (40,20);
+  \path[zasin] (0,20) rectangle (40,30);
+  \path[tech] (40,0) rectangle (60,30);
+  \draw[wall] (0,0) -- (8,0) (12,0) -- (26,0) (30,0) -- (41,0) (43,0) -- (60,0)
+    -- (60,30) -- (10,30) (6,30) -- (0,30) -- (0,0);
+  \draw[partition] (0,12) -- (4,12) (12,12) -- (40,12);
+  \draw[partition] (0,20) -- (23,20) (25,20) -- (40,20);
+  \draw[partition] (40,0) -- (40,24) (40,25.2) -- (40,30);
+  \draw[partition] (44,0) -- (44,7) (44,8) -- (44,10);
+  \draw[partition] (40,10) -- (41,10) (43,10) -- (60,10);
+  \draw[partition] (50,10) -- (50,14) (50,15) -- (50,24) (50,25) -- (50,30);
+  \draw[partition] (50,18) -- (60,18);
+
+  \draw[teal!85!black,line width=1.25pt,rounded corners=3pt,-{Stealth[length=5pt]}]
+    (10,-3) -- (10,8) -- (8,10) -- (8,15.2) -- (24,15.2)
+    -- (24,28) -- (8,28) -- (8,35);
+  \node[podpis] at (25,35) {Płyta postojowa};
+  \node[podpis] at (12,23.2) {Hol po kontroli};
+  \node[podpis] at (14,17.8) {Kontrola bezpieczeństwa};
+  \node[podpis] at (26,5) {Hol publiczny};
+  \node[podpis] at (26,-3) {Plac przed terminalem};
+
+  \node[pokoj] at (45,17) {Korytarz\\techniczny};
+  \node[pokoj] at (52,5) {Stanowisko\\ochrony};
+  \node[pokoj] at (55,14.2) {Pomieszczenie\\informatyczne};
+  \node[pokoj] at (55,24) {Zaplecze\\techniczne};
+  \draw[navy!70] (42,0) -- (42,-2) -- (44,-2);
+  \node[pokoj,anchor=west] at (44,-2) {Wejście pracowników};
+  \fill[navy] (40,24.6) circle[radius=2pt];
+  \draw[navy!70] (40,24.6) -- (44,34.2) -- (46,34.2);
+  \node[pokoj,anchor=west] at (46,34.2) {Drzwi techniczne};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,24 @@
+\documentclass[tikz,border=2mm]{standalone}
+\input{style}
+
+\begin{document}
+\begin{tikzpicture}[
+  podpis/.style={font=\sffamily\small\bfseries,text=black,align=center},
+  kamera/.style={circle,fill=navy!86,draw=white,inner sep=0pt,minimum size=7pt},
+  widok/.style={muted,line width=0.8pt,densely dashed}]
+  \path[fill=mist,rounded corners=3pt] (-0.8,-1.7) rectangle (0.8,1.7);
+  \draw[teal!85!black,line width=1.2pt,-{Stealth[length=5pt]}] (0.49,-1.4) -- (0.49,1.4);
+  \draw[widok] (-3,0) -- (-0.32,0) (0.32,0) -- (3,0) (0,0.3) -- (0,1.39) (0,-1.39) -- (0,-0.3);
+
+  \fill[navy] (0,0.13) circle[radius=0.12];
+  \draw[navy,line width=2.2pt,line cap=round] (-0.25,-0.1) -- (0.25,-0.1);
+  \node[kamera] at (-3,0) {};
+  \node[kamera] at (3,0) {};
+  \node[kamera] at (0,1.39) {};
+  \node[kamera] at (0,-1.39) {};
+  \node[podpis,anchor=east] at (-3.15,0) {Ujęcie z boku};
+  \node[podpis,anchor=west] at (3.15,0) {Ujęcie z boku};
+  \node[podpis,anchor=south] at (0,1.82) {Ujęcie od przodu};
+  \node[podpis,anchor=north] at (0,-1.82) {Ujęcie od tyłu};
+\end{tikzpicture}
+\end{document}

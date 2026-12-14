@@ -1,53 +1,39 @@
 \section{Monitoring CCTV i rola analityki}
-Kamery stałe pokazują określone miejsca i kierunki ruchu. Termowizja sygnalizuje obecność obiektu przy granicy, a kamera obrotowa z regulacją pochylenia i zbliżenia (PTZ, \emph{pan, tilt, zoom}) pomaga operatorowi sprawdzić szczegóły. W rozdziale 8 rysunek „Plan sytuacyjny” pokazuje kamery terenowe, a rysunek „Terminal” rozmieszczenie kamer wewnątrz budynku.
+\lead{Monitoring wizyjny (CCTV) daje operatorowi obraz potrzebny do oceny zdarzenia. W holu przydaje się szeroki widok, przy przejściu kilka kierunków obserwacji, a wzdłuż ogrodzenia możliwość wykrywania po zmroku.}
 
-\subsection*{Kamery i cele obrazu}
+\subsection*{Która kamera do którego zadania?}
+
 \begin{center}
-\small
-\begin{tabularx}{\linewidth}{@{}P{2.55cm}P{3.1cm}Y P{3.55cm}@{}}
+\begin{tabularx}{\linewidth}{@{}P{3.55cm}Y@{}}
 \toprule
-Kamery & Miejsce & Zadanie & Model odniesienia \\
+Zadanie & Dobór sprzętu \\
 \midrule
-KT01, KT02 & Hol Z-LS & Przegląd ruchu przed kontrolą, od wejść z placu do podejścia do PK1. & AXIS P3265-LVE \\
-KT03--KT06 & PATH1 przy wyjściu z PK1 & Ujęcia z przodu, z tyłu i z obu boków. KT03 obsługuje regułę S2. & AXIS P3265-LVE \\
-KT07 & Hol Z-AS przy DT1 & Podgląd drzwi i strefy czasowej S1. & AXIS P3265-LVE \\
-KT08 & Hol Z-AS & Przegląd ruchu po kontroli, w tym w rejonie wyjścia na płytę. & AXIS P3265-LVE \\
-KT09, KT10 & PK1 & Stoły podania i odbiór przy linii CT oraz kontrola dodatkowa z ETD (rozdział 13). & AXIS P3265-LVE \\
-KP01, KP02 & Końce OG1 & Obserwacja termowizyjna i strefy detekcji dla S4 wzdłuż ogrodzenia. & AXIS Q1972-E, 19 mm \\
-KP03 & Droga serwisowa przy B1 & Obraz dla oceny przejazdów w kierunku linii L3 (S5). & AXIS P3265-LVE \\
-PTZ1 & Przy B1 & Zbliżenie obiektu podczas weryfikacji przez operatora SOC. & AXIS Q6355-LE \\
+\textbf{Zobaczyć sytuację w terminalu i przy bramie} & \textbf{11 kamer stałych w świetle widzialnym.} Przykładowa AXIS P3265-LVE ma regulowany kąt widzenia. Dwie z tych kamer pokazują przebieg obsługi tac i kontroli dodatkowej (rozdział 13)~\cite{S-CAM}. \\
+\textbf{Dostrzec ruch wzdłuż ogrodzenia po ciemku} & \textbf{2 kamery termowizyjne.} AXIS Q1972-E wykorzystuje różnice temperatur. Dla odcinka ogrodzenia przyjęto węższy kąt widzenia, żeby zachować więcej szczegółów z daleka. Zasięg analityki wymaga potwierdzenia w próbach~\cite{S-Q1972,S-PD}. \\
+\textbf{Sprawdzić szczegóły po alarmie} & \textbf{1 kamera obrotowa ze zbliżeniem.} Operator kieruje kamerę AXIS Q6355-LE na wskazane miejsce i wybiera kadr. Automatyczne prowadzenie obiektu wymaga potwierdzenia położenia kamer i ich współpracy~\cite{S-Q6355,S-PDPTZ}. \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
-P3265-LVE jest modelem odniesienia dla stałego obrazu w świetle widzialnym. Wersja z obiektywem do 9~mm pozwala dobrać szerokość kadru do holu lub przejścia i ma wbudowaną aplikację AXIS Object Analytics. Cztery kierunki na PATH1 zwiększają szansę na użyteczne ujęcie przy chwilowym zasłonięciu osoby. Rozdział 10 sprawdza gęstość obrazu KT03 pod kątem oceny sylwetki i ruchu. W regule S2 punktem odniesienia są stopy. Trzeba sprawdzić działanie reguły przy linii, także gdy stopy zasłania bagaż lub inny podróżny~\cite{S-CAM,S-AOA,S-PXD}.
+\subsection*{Dlaczego cztery ujęcia przy wyjściu z kontroli?}
+W przejściu jedna osoba może zasłonić drugą albo walizka może zasłonić część sylwetki. Cztery kamery stałe oglądają to samo przejście z przodu, z tyłu i z obu boków. Gdy jedno ujęcie jest nieczytelne, operator może sięgnąć po inne. Rozdział 10 pokazuje rzut tego przejścia i obliczenie wymaganej szczegółowości obrazu~\cite{S-PXD}.
 
-Q1972-E rejestruje kontrast cieplny także w ciemności. Obiektyw 19~mm zapewnia więcej szczegółów odległego obiektu niż wariant 10~mm, przy węższym polu widzenia. Rozdział 11 szacuje rozmiar celu w pikselach. Zasięg skutecznej detekcji wymaga osobnego sprawdzenia~\cite{S-Q1972,S-PD}.
-
-W scenariuszu S4 linie L1 i L2 są granicami odniesienia na planie. L1 wyznacza granicę dla ostrzeżenia o zbliżaniu się, a L2 biegnie wzdłuż OG1 i wyznacza granicę dla alarmu o naruszeniu. Licencjonowany AXIS Perimeter Defender zgłasza wejście do wyznaczonej strefy lub przejście przez strefy w określonej kolejności, zależnie od reguły. Przypisanie stref i reguł do ostrzeżenia i alarmu oraz zasięg detekcji pozostają do uzgodnienia w części II~\cite{S-PD}.
-
-Operator SOC ręcznie weryfikuje alarm na obrazie z kamer stałych. W razie potrzeby używa zbliżenia optycznego PTZ1 (AXIS Q6355-LE) i sam ustawia kadr lub wybiera zapamiętaną pozycję. Automatyczne prowadzenie obiektu przez licencjonowany Perimeter Defender PTZ Autotracking pozostaje wariantem do uzgodnienia w części II po sprawdzeniu warunków rozmieszczenia i parowania kamer~\cite{S-Q6355,S-PDPTZ,S-PD}.
+\begin{center}
+\includegraphics[width=0.88\linewidth]{figures/fig-orientacja-ujecia.pdf}
+\captionof*{figure}{Cztery ujęcia tego samego przejścia. Strzałka pokazuje zwykły kierunek ruchu.}
+\end{center}
 
 \clearpage
-\subsection*{Od detekcji do decyzji}
-Detektor klasyfikuje obiekt w obrazie, a śledzenie wiąże jego położenia w kolejnych klatkach z jednej kamery. Reguła interpretuje ten ruch w kontekście miejsca. KT07 zgłasza przekroczenie czasu przy DT1, a KT03 zgłasza przecięcie linii w kierunku PK1. Operator ocenia zgłoszenie na podstawie kadru, czasu i dostępnych danych KD~\cite{S-AOA,S-AOA2}.
+\subsection*{Co robi algorytm, a co operator?}
+\begin{note}{Przykład: osoba wraca w kierunku kontroli}
+Kamera wykrywa osobę i śledzi jej ruch we własnym kadrze. Ustawiona reguła nadaje temu ruchowi znaczenie. Gdy osoba przecina wirtualną linię w kierunku stanowisk kontroli, dyżurny dostaje zgłoszenie wraz z obrazem. To dyżurny ocenia ujęcie i w razie potrzeby kontaktuje się z kierownikiem zmiany~\cite{S-AOA,S-AOA2}.
+\end{note}
 
-System zarządzania obrazem (VMS, \emph{Video Management System}) AXIS Camera Station Pro udostępnia obraz, nagrania i zdarzenia na stanowisku SOC. W scenariuszu S3 funkcja Smart search 2 filtruje nagrania po klasie obiektu, kolorze ubioru i podobieństwie wizualnym. Podobny wygląd służy do wytypowania klipów. Operator przegląda wyniki po zdarzeniu i na podstawie czasu, miejsca oraz obrazu odtwarza kolejność ujęć~\cite{S-VMS,S-SS2}.
+\textbf{Na żywo} analiza działa w kamerze. Obserwacja czasu albo kierunku ruchu daje sygnał do sprawdzenia. Tłok lub osoba zasłonięta przez bagaż utrudniają działanie reguły. Dla ogrodzenia reguły odnoszą się do stref wyznaczonych w obrazie. Rozdział 11 pokazuje ich działanie i kryteria prób~\cite{S-PD}.
 
-\subsection*{Zapis ciągły i retencja}
-Dla 14 kamer przyjęto siedem dni zapisu ciągłego. Zgodnie z rozdziałem 7 zapis obejmuje 12 strumieni obrazu widzialnego 1080p w H.265 po 6~Mb/s oraz dwa termowizyjne 640 $\times$ 480 po 2~Mb/s. Do objętości liczy się wyłącznie strumienie zapisu. Podgląd i odczyt obciążają łącza ujęte w osobnym bilansie pasma.
+\textbf{Po zdarzeniu} dyżurny przeszukuje zapis. W AXIS Camera Station Pro można zawęzić wyniki według czasu, koloru ubrania i podobieństwa wyglądu. Podobny ubiór jest wskazówką. Operator porównuje ujęcia, ocenia, czy widzi tę samą osobę, i układa klipy w kolejności, żeby odtworzyć przebieg zdarzenia~\cite{S-VMS,S-SS2}.
 
-Objętość $S$ to suma szybkości zapisu pomnożona przez czas i podzielona przez osiem. Dla $t=7\cdot24\cdot3600=604\,800$~s i strumienia $12\cdot6+2\cdot2=76$~Mb/s w jednostkach dziesiętnych ($1~\mathrm{TB}=10^{12}$~B) otrzymuje się
-\[
- S=\frac{76\cdot10^6~\mathrm{bit/s}\cdot604\,800~\mathrm{s}}{8~\mathrm{bit/B}}
- =5{,}7456~\mathrm{TB},\qquad
- S_{25\%}=1{,}25\,S=7{,}182~\mathrm{TB}.
-\]
-Dla tego zakresu koncepcja przewiduje przydział 8~TB pojemności użytkowej na nagrania na sieciowym magazynie danych (NAS, \emph{Network Attached Storage}), po uwzględnieniu narzutu macierzy, systemu plików i pozostałych danych. Macierz dyskowa z nadmiarowością (RAID) wspiera dostępność nagrań przy awarii dysku. Materiał z incydentu wymaga odrębnej, kontrolowanej kopii.
+\subsection*{Ile nagrań trzeba pomieścić?}
+Projekt zakłada \textbf{7 dni zapisu ciągłego z 14 kamer}. Dwanaście strumieni obrazu widzialnego po 6 Mb/s i dwa termowizyjne po 2 Mb/s dają razem 76 Mb/s. W ciągu tygodnia powstaje 5,7456 TB nagrań, czyli \textbf{7,182 TB z rezerwą 25\%}. Stąd przydział \textbf{8 TB użytkowych} na nagrania. Szczegółowy bilans łączy znajduje się w rozdziale 7.
 
-Czternaście kamer obejmuje terminal, PK1 i teren według zestawienia. Dwie kamery nad linią CT (KT09, KT10) zwiększają objętość z rezerwą o 1,134~TB względem dwunastu kamer terminalu i terenu. Nagrania z PK1 mają ten sam profil i okres przechowywania co pozostałe (rozdział 17).
-
-\subsection*{Zapis przy przerwie łączności}
-P3265-LVE i Q1972-E obsługują karty microSD i zasilanie przez Ethernet (PoE) klasy 3. Q1972-E może także pracować z lokalnego zasilania 12--28~V DC. Q6355-LE ma gniazdo SD i wymaga PoE IEEE 802.3bt klasy 6. Dla PTZ1 trzeba potwierdzić zgodność portu w SP1 z tą klasą~\cite{S-CAM,S-Q1972,S-Q6355,S-T8504}.
-
-Zapis awaryjny w VMS wymaga karty pamięci i włączenia tej funkcji. Przy utracie łączności z serwerem działająca kamera może zapisywać lokalnie, dopóki zachowuje zasilanie i miejsce na karcie. Utrata PoE zatrzymuje rejestrację kamery zasilanej wyłącznie tą drogą. SOC ustala, które źródła obrazu nadal działają, a po przywróceniu połączenia sprawdza odzyskane fragmenty i ewentualne luki. Awaria samego NAS wymaga osobnej próby, ponieważ warunkiem zapisu awaryjnego jest utrata łączności kamery z VMS~\cite{S-SS2}.
+Po przerwaniu łączności z serwerem zasilona kamera może nagrywać na kartę pamięci, jeśli włączono zapis awaryjny. Utrata zasilania zatrzymuje zapis. Samą awarię magazynu nagrań trzeba sprawdzić osobno~\cite{S-SS2}.

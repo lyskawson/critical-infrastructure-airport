@@ -1,21 +1,44 @@
 \section{Zagrożenia i cele ochrony}
-Każde zgłoszenie powinno wskazywać miejsce i źródło zdarzenia, aby operator mógł szybko dobrać reakcję. Poniższe zestawienie łączy obserwowalne sytuacje z działaniami personelu. Warunek czasowy S1 jest założeniem koncepcji. Szczegółowe reguły i kryteria oceny analityki podano w rozdziale 11.
+\lead{Operator zaczyna od konkretnego pytania: co się wydarzyło i czy trzeba zareagować? Samo wykrycie ruchu może oznaczać zwykłe zachowanie albo incydent. Znaczenie nadają mu miejsce i okoliczności.}
+
+\subsection*{W terminalu}
+
+\textbf{Ktoś długo stoi przy drzwiach technicznych (S1).} Poza godzinami obsługi zaplecza kamera zgłasza pobyt dłuższy niż dwie minuty w wyznaczonym miejscu. Dyżurny sprawdza obraz i zapis otwarć drzwi. Może poprosić patrol, żeby podszedł na miejsce. Dwie minuty to próg przyjęty w koncepcji do sprawdzenia w próbach.
+
+\textbf{Ktoś idzie pod prąd w stronę kontroli (S2).} Kamera zgłasza ruch z holu po kontroli w kierunku stanowisk kontroli. Dyżurny sprawdza, czy to krótkie cofnięcie się pasażera, przejście pracownika czy zdarzenie wymagające reakcji. W razie potrzeby powiadamia kierownika zmiany.
+
+\subsection*{Przy ogrodzeniu i wjeździe służbowym}
+
+\textbf{Ktoś zbliża się do ogrodzenia albo je przekracza (S4).} Termowizja pomaga dostrzec człowieka również po zmroku. Ostrzeżenie zwraca uwagę dyżurnego na fragment ogrodzenia. Przy alarmie sprawdza on obraz i po potwierdzeniu kieruje patrol na miejsce. Jeżeli sytuacja dotyczy ruchu w rejonie płyty lub drogi kołowania, przekazuje informację służbie operacyjnej.
+
+\textbf{Za bramą pojawia się pojazd bez wyraźnego potwierdzenia wjazdu (S5).} Dyżurny porównuje ujęcie z drogi serwisowej z zapisem dostępu. Rozbieżność sprawdza patrol. Zgodność godzin ułatwia weryfikację, a wątpliwości ocenia człowiek.
+
+\begin{note}{Po incydencie}
+Po zgłoszeniu pozostawionego bagażu dyżurny może przejrzeć nagrania z danego miejsca i czasu. Wyszukiwanie podobnego wyglądu pomaga znaleźć kolejne ujęcia do sprawdzenia. W projekcie jest to scenariusz analizy nagrania (S3).
+\end{note}
+
+Włamanie i wymuszone otwarcie drzwi omawia rozdział 4, pożar rozdział 5, a działania po utracie zasilania rozdziały 14 i 16. Szczegółowe reguły i próby analityki opisują rozdziały 11 i 18.
+
+\clearpage
+\subsection*{Jedno zgłoszenie, dwie możliwe reakcje}
+
+\lead{Pasażer wyszedł już z kontroli. Po chwili odwraca się i przekracza linię w kierunku, z którego przyszedł. Kamera zgłasza ruch pod prąd. Dyżurny sprawdza, co wydarzyło się tuż przed zgłoszeniem i co dzieje się dalej.}
 
 \begin{center}
-\small
-\begin{tabularx}{\linewidth}{@{}P{2.95cm}P{2.1cm}P{3.05cm}YY@{}}
+\includegraphics[width=\linewidth]{figures/fig-orientacja-zgloszenie.pdf}
+\captionof*{figure}{Schemat kierunków ruchu przy wyjściu z kontroli. Przecięcie linii w niewłaściwą stronę uruchamia zgłoszenie.}
+\end{center}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}YY@{}}
 \toprule
-Zdarzenie & Miejsce & Technologia & Reakcja & Ograniczenie \\
+\textbf{Podróżny cofa się na chwilę} & \textbf{Podróżny idzie dalej w stronę kontroli} \\
 \midrule
-Pozostawanie ponad 120~s poza godzinami obsługi zaplecza (S1) & Hol Z-AS przy DT1 & KT07, pomiar czasu w wyznaczonym obszarze & SOC sprawdza obraz i zdarzenia KD, w razie potrzeby kieruje patrol. & Oczekiwanie w kolejce jest zwykłym zachowaniem. Reguła dotyczy sąsiedztwa drzwi technicznych. \\
-Ruch pod prąd (S2) & PATH1 w stronę PK1 & KT03, linia z kierunkiem przecięcia & SOC sprawdza ujęcia i informuje kierownika zmiany PK1. & Cofnięcie się podróżnego lub ruch personelu może wywołać zgłoszenie. \\
-Zbliżenie lub naruszenie granicy (S4) & OG1 i sąsiedni teren & KP01 i KP02, strefy detekcji z odniesieniem do granic L1 i L2 na planie & SOC obserwuje po ostrzeżeniu. Alarm weryfikuje ręcznie. Po potwierdzeniu kieruje patrol i w razie potrzeby powiadamia służbę operacyjną. & Pogoda i kontrast termiczny wpływają na detekcję. \\
-Podejrzenie nieuprawnionego ruchu (S5) & Droga za B1, linia L3 & KP03, reguła kierunkowa i zdarzenia KD & SOC porównuje obraz z zapisem dostępu. Patrol sprawdza sytuację na miejscu. & Zbieżność czasowa obrazu i zapisu KD wymaga oceny. \\
-Wymuszenie wejścia, włamanie, sabotaż lub napad & Wejścia i zaplecze, przycisk w SOC & KD, czujniki otwarcia i ruchu, nadzór sabotażu i alarm napadowy SSWiN & SOC odczytuje miejsce zdarzenia i kieruje pomoc zgodnie z procedurą ochrony. & Czujki ruchu służą do nadzoru obszarów zamkniętych. \\
-Pożar & Terminal & Czujki, ręczne ostrzegacze i sygnalizacja SSP & SSP ostrzega osoby w budynku. Personel uruchamia procedurę ewakuacji. & Obraz z kamer może uzupełnić informację o sytuacji. Dyżurny reaguje na alarm SSP od razu. \\
-Awaria sieci, rejestracji lub zasilania & Terminal lub szafa polowa & Nadzór łączności i zapisu, zgłoszenia zasilania rezerwowego & SOC ustala zakres utraty funkcji, organizuje dozór zastępczy i zawiadamia obsługę techniczną. & Czas pracy zależy od dostępnego zasilania i rodzaju awarii. \\
+Na nagraniu widać, że podróżny podnosi pozostawiony przedmiot i wraca do holu. Dyżurny może zakończyć sprawdzenie, jeśli obraz tłumaczy zdarzenie. &
+Na nagraniu widać dalszy ruch w stronę stanowisk. Dyżurny informuje kierownika zmiany, który decyduje o reakcji na miejscu. \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
-S3 służy wyjaśnianiu incydentu. Po zgłoszeniu, na przykład pozostawienia bagażu, operator szuka ujęć osoby w wybranym przedziale czasu. Kolor ubrania zawęża wyniki wyszukiwania. Ocenę zdarzenia operator opiera na zachowaniu, miejscu i przebiegu sytuacji (rozdziały 3, 10 i 11).
+\subsection*{Kiedy potrzebne jest drugie ujęcie?}
+Walizka lub tłum mogą zasłonić moment przecięcia linii. Dyżurny może wtedy sprawdzić obraz z innego kierunku, zanim oceni zdarzenie. Przykład pokazuje, po co projekt przewiduje kilka ujęć tego samego przejścia. Ich rozmieszczenie opisuje rozdział 10.

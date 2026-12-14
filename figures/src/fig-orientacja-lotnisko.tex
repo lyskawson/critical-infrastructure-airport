@@ -1,0 +1,32 @@
+\documentclass[tikz,border=1mm]{standalone}
+\input{style}
+\input{site}
+
+\begin{document}
+\begin{tikzpicture}[x=0.024cm,y=0.024cm,
+  podpis/.style={font=\sffamily\small\bfseries,text=black,align=center},
+  wskazanie/.style={draw=navy!75,line width=0.65pt}]
+  \SiteZones
+  \SitePavement
+  \SiteTerminalOutline
+
+  \draw[densely dashed,muted] (0,50) -- (180,50) (540,50) -- (700,50);
+  \draw[teal!85!black,line width=1.5pt] (240,50) -- (355,50) (369,50) -- (540,50);
+  \fill[navy] (362,50) circle[radius=2.4pt];
+
+  \node[podpis,runway,text=white,inner sep=3pt] at (375,237.5) {Fragment pasa startowego};
+  \node[podpis,paved,inner sep=2pt] at (367,177.5) {Droga kołowania};
+  \node[podpis] at (174,92) {Płyta postojowa};
+  \node[podpis] at (92,30) {Parking};
+  \node[podpis,font=\sffamily\footnotesize] at (210,34) {Terminal};
+
+  \draw[wskazanie] (362,51) -- (385,100) -- (421,100);
+  \node[podpis,anchor=west] at (421,100) {Wjazd służbowy};
+  \draw[wskazanie] (473,50) -- (473,61);
+  \node[podpis,anchor=south] at (473,61) {Chronione ogrodzenie};
+  \node[podpis,road,font=\sffamily\footnotesize\bfseries,inner sep=1.5pt] at (580,6) {Droga dojazdowa};
+
+  \draw[navy,-{Stealth[length=4pt]}] (672,117) -- (672,137);
+  \node[podpis,anchor=south,inner sep=1pt] at (672,137) {N};
+\end{tikzpicture}
+\end{document}

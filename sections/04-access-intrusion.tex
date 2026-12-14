@@ -1,43 +1,41 @@
 \section{Kontrola dostępu i SSWiN}
-\subsection*{Uwierzytelnianie i decyzja o dostępie}
-Pracownik posługuje się imienną kartą kryptograficzną. Przy wejściu do SOC i pomieszczenia IT podaje również osobisty kod (PIN, \emph{Personal Identification Number}). Dodatkowy składnik ogranicza ryzyko użycia zgubionej karty w pomieszczeniach, z których można zarządzać systemami bezpieczeństwa. Kontroler sprawdza uprawnienia do konkretnego przejścia i zapisuje wynik.
+\lead{Pracownik otwiera kartą tylko te przejścia, na które ma uprawnienie. Przy wejściu do centrum nadzoru lub pomieszczenia IT wpisuje dodatkowo kod PIN. W kierunku wyjścia drzwi można otworzyć mechanicznie.}
 
-Przykładowy zestaw to karta HID Seos, czytnik HID Signo 40K z klawiaturą i kontroler AXIS A1210. Karta i czytnik wzajemnie się uwierzytelniają, a wymiana danych po radiu jest chroniona kryptograficznie. Odcinek od czytnika do kontrolera chroni osobny szyfrowany kanał OSDP Secure Channel (\emph{Open Supervised Device Protocol}). Obsługę karty i PIN-u oraz współpracę czytnika z kontrolerem trzeba zweryfikować dla wybranych wersji oprogramowania. Biometria wiązałaby dostęp z cechą osoby, lecz wymagałaby dodatkowego uzasadnienia i przetwarzania takich danych. Koncepcja przyjmuje kartę z PIN-em w miejscach wymagających dodatkowej kontroli~\cite{S-CARD,S-READER,S-KD,S-KD-WIRING}.
+\subsection*{Jak działa wejście do holu po kontroli?}
+Pracownik może wejść z placu przez wejście pracownicze do korytarza technicznego. Jeżeli chce dalej wejść do holu po kontroli, przykłada kartę do czytnika \textbf{od strony korytarza}. Kontroler otwiera drzwi tylko osobie z odrębnym uprawnieniem do holu. Od strony holu drzwi otwierają się mechanicznie w kierunku korytarza.
 
-\subsection*{Przejścia w terminalu}
-Rysunek „Terminal” w rozdziale 8 wskazuje sześć przejść KD. Tabela podaje kierunek kontroli wejścia i stronę mechanicznego wyjścia.
+W terminalu przewidziano sześć kontrolowanych przejść. Dwa prowadzą od placu do korytarza, dwa do centrum nadzoru i pomieszczenia informatycznego (karta i PIN), a pozostałe do zaplecza i do holu po kontroli. Rzut terminalu w rozdziale 8 pokazuje te przejścia. Zasady ewakuacji opisuje rozdział 5.
+
+\textbf{Jak dobrano sprzęt?} Przykładowy zestaw to imienna karta HID Seos, czytnik HID Signo 40K z klawiaturą i kontroler AXIS A1210. Każde z sześciu przejść ma własny kontroler. Wymiana danych jest szyfrowana. Przy utracie połączenia z serwerem zasilony kontroler nadal sprawdza zapisane uprawnienia i zachowuje zdarzenia. Gdy drzwi do holu są otwarte za długo, dyżurny może porównać wpis z obrazem kamery~\cite{S-CARD,S-READER,S-KD,S-KD-WIRING,S-VMS}.
+
+\subsection*{Wjazd służbowy: brama i furtka}
+Brama służy pojazdom, furtka pieszym. Przy zwykłym ruchu wymagane są karta i PIN po obu stronach. Projekt przewiduje osobne sterowanie napędem bramy i zamkiem furtki. Sposób wyboru jednego z dwóch przejść przy wspólnym czytniku oraz działanie układu bez sieci wymagają ustalenia. Wariant z drugim kontrolerem i osobnymi czytnikami zwiększa zapotrzebowanie na port i moc w szafie przy bramie (rozdziały 7 i 12). Po zaniku zasilania napęd bramy można ręcznie odblokować~\cite{S-GATE,S-KD}.
+
+Jeśli furtka znajdzie się na drodze ewakuacji, od strony wyjścia musi otwierać się mechanicznie.
+
+\subsection*{Co się dzieje, gdy ktoś forsuje drzwi?}
+System sygnalizacji włamania i napadu (SSWiN) korzysta z czujników otwarcia, czujek ruchu i przycisku napadowego w centrum nadzoru. Czujki ruchu chronią zaplecze po zamknięciu. Panel centrali, np. SATEL VERSA 15, wskazuje miejsce alarmu. Dyżurny sprawdza dostępny obraz na osobnym stanowisku lub wysyła patrol~\cite{S-SSWIN,S-PIR,S-LCD}.
+
+\clearpage
+\subsection*{Te same drzwi, dwie różne zasady}
+
+\lead{Przejście między korytarzem technicznym a holem po kontroli ma chronić strefę zastrzeżoną i pozostawić możliwość swobodnego wyjścia z holu. Każdy kierunek ma inną funkcję.}
 
 \begin{center}
-\small
-\begin{tabularx}{\linewidth}{@{}lY P{2.35cm} P{2.55cm} P{3.6cm}@{}}
+\includegraphics[width=\linewidth]{figures/fig-orientacja-drzwi.pdf}
+\captionof*{figure}{Drzwi techniczne między holem po kontroli a korytarzem, oznaczone na szczegółowym rzucie jako DT1.}
+\end{center}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}P{5.5cm}Y@{}}
 \toprule
-ID & Kierunek kontroli wejścia & Wymagania & Wyjście mechaniczne & Powiązanie z CCTV \\
+\textbf{Sytuacja} & \textbf{Co robi system?} \\
 \midrule
-KD01 & Plac przed terminalem do wejścia pracowników & Karta & Na plac & Brak przypisanego kadru \\
-KD02 & Wejście pracowników do korytarza technicznego & Karta & Do wejścia pracowników & Brak przypisanego kadru \\
-KD03 & Wejście pracowników do SOC & Karta i PIN & Do wejścia pracowników & Brak przypisanego kadru \\
-KD04 & Korytarz techniczny do pomieszczenia IT z N0 & Karta i PIN & Na korytarz techniczny & Brak przypisanego kadru \\
-KD05 & Korytarz techniczny do zaplecza technicznego & Karta & Na korytarz techniczny & Brak przypisanego kadru \\
-DT1 & Korytarz techniczny do holu Z-AS & Karta z uprawnieniem do Z-AS & Z holu Z-AS na korytarz & KT07 pokazuje drzwi i strefę S1 od strony holu. \\
+Pracownik ma dostęp do korytarza & Kontroler na podstawie odczytu karty sprawdza osobne uprawnienie do holu. Sam dostęp do korytarza nie wystarcza. \\
+Pracownik ma uprawnienie do holu & Kontroler akceptuje kartę i zapisuje zdarzenie. Zasilony kontroler może sprawdzić zapisane uprawnienia także podczas przerwy w łączności z serwerem. \\
+Osoba wychodzi z holu & Od strony holu drzwi otwierają się mechanicznie, także podczas zaniku zasilania. \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
-Dostęp przez KD01 i KD02 pozwala dojść z placu do korytarza. Przejście przez DT1 do holu Z-AS wymaga odrębnego uprawnienia nadanego personelowi dopuszczonemu do tej strefy i sprawdzanego na czytniku od strony korytarza. W koncepcji ewakuacji z holu Z-AS droga przez DT1 prowadzi do korytarza, a dalej przez KD02 i KD01 na plac. Wskazane wyjścia otwiera się mechanicznie bez karty, PIN-u, zasilania ani sieci. Przebieg i kierunek ewakuacji przez DT1 wymagają potwierdzenia w scenariuszu pożarowym (rozdział 5).
-
-Jeden kontroler A1210 obsługuje jedno z tych przejść, więc terminal potrzebuje sześciu kontrolerów i sześciu portów PoE w N0 zgodnie z rozdziałami 7 i 12. Przy utracie łączności z serwerem zasilony kontroler decyduje na podstawie lokalnie zapisanych uprawnień i buforuje zdarzenia. Kontroler sygnalizuje także wymuszone lub przedłużone otwarcie. Operator w module Secure Entry oprogramowania VMS sprawdza czas, stan drzwi i dostępny obraz. Przy DT1 może zestawić zdarzenie z widokiem KT07. Każdy kontroler Axis w VMS wymaga licencji Core Device, podobnie jak każda z kamer Axis~\cite{S-KD,S-VMS,S-ACS-LIC}.
-
-\clearpage
-\subsection*{Wjazd służbowy B1}
-B1 łączy dwa fizyczne przejścia. Brama przesuwna służy pojazdom, a furtka pieszym. W zwykłym ruchu dostęp jest sprawdzany kartą i PIN-em w obu kierunkach. Przewidziano wspólny czytnik dla bramy i furtki po każdej stronie. Czytnik uwierzytelnia użytkownika, a układ lokalny w szafie polowej SP1 musi rozpoznać, którego przejścia dotyczy żądanie. Polecenie dla napędu bramy i zwolnienie zamka furtki są odrębnymi funkcjami, z osobnym nadzorem ich stanu.
-
-A1210 obsługuje jedno przejście przewodowe i do dwóch czytników. Przy dwóch odrębnych przejściach trzeba ustalić dobór kontrolera i sposób wyboru przejścia przy współdzieleniu czytnika. Należy sprawdzić, czy wybrany układ obsłuży odrębne uprawnienia i zdarzenia dla bramy oraz furtki również przy utracie sieci. Wariant z drugim A1210 i osobnymi czytnikami rozdziela przejścia. Względem bilansu z rozdziału 7 zajmuje dodatkowy port PoE+ w SP1 z przydziałem 30~W i zwiększa obciążenie zasilania rezerwowego~\cite{S-KD,S-KD-WIRING}.
-
-Plan zasilania w rozdziale 12 przewiduje osobne odgałęzienie dla napędu bramy (przykładowo FAAC 741) przed zasilaczem awaryjnym (UPS, \emph{Uninterruptible Power Supply}) szafy. Przy zaniku zasilania napędu patrol może otworzyć bramę po jego ręcznym odblokowaniu. Podtrzymanie zwykłej kontroli furtki zależy od zasilania kontrolera i zamka. W razie podejrzenia nieuprawnionego ruchu SOC sprawdza zdarzenia KD i obraz KP03 w rejonie linii L3. PTZ1 pozwala obejrzeć wybrany fragment terenu~\cite{S-GATE,S-KD}.
-
-Kontrola przejazdu służy dopuszczaniu ruchu służbowego. Jeżeli furtka znajdzie się na drodze ewakuacyjnej, musi umożliwiać mechaniczne wyjście od strony ewakuacji bez karty, PIN-u, zasilania, sieci lokalnej (LAN, \emph{Local Area Network}) i analityki. Szczegóły przebiegu dróg wyjścia wymagają potwierdzenia dla terminalu i terenu.
-
-\subsection*{Sygnalizacja włamania, sabotażu i napadu}
-Czujniki otwarcia nadzorują wejścia pracownicze i chronione pomieszczenia. Czujki ruchu służą do dozoru zamkniętego zaplecza i korytarza po zakończeniu pracy, z uzbrojeniem odpowiednim do użytkowania pomieszczeń. Stale obsadzony SOC pozostaje poza takim dozorem ruchu. Ma przycisk napadowy pozwalający dyskretnie wezwać pomoc według procedury ochrony. Stan obudów i linii alarmowych podlega nadzorowi sabotażu.
-
-Przykładowa centrala SATEL VERSA 15 z manipulatorem w SOC pozwala wydzielić strefy dozoru. Alarm i jego lokalizację operator odczytuje z manipulatora, a przy zdarzeniu wybiera dostępny obraz z osobnego stanowiska VMS. Jeżeli obraz nie obejmuje miejsca zdarzenia, ustalenie sytuacji należy do patrolu. Centrala ma własne podtrzymanie. Dobór liczby czujek i bilans akumulatora zależą od ostatecznej listy chronionych punktów~\cite{S-SSWIN,S-PIR,S-LCD}.
+\textbf{Co warto sprawdzić przy odbiorze?} Próba wejścia do holu z kartą dającą dostęp tylko do zaplecza powinna zakończyć się odmową. Osobna próba po odłączeniu zasilania powinna potwierdzić, że wyjście z holu w stronę korytarza nadal jest możliwe. Przebieg całej drogi ewakuacji wymaga potwierdzenia w scenariuszu pożarowym (rozdział 5).
